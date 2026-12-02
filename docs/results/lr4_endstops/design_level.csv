@@ -1,0 +1,22 @@
+view,source,what,group,runs,targets_with_pass,targets_with_pass_ids,passing_designs_with_end_k,passing_designs_with_end_n,passing_designs_with_end_pct,passing_designs_with_end_wilson_lo_pct,passing_designs_with_end_wilson_hi_pct,proposed_designs_with_end_k,proposed_designs_with_end_n,proposed_designs_with_end_pct,proposed_designs_with_end_wilson_lo_pct,proposed_designs_with_end_wilson_hi_pct,bootstrap_vs,bootstrap_diff,bootstrap_diff_lo,bootstrap_diff_hi,bootstrap_resamples,bootstrap_seed,bootstrap_skipped
+batch S subset targets,agent (batch S),"LLM, batch S, commit b0044e1",generated,48,8,G03 G04 G08 G12 G13 G16 G18 G25,23,31,74.2,56.8,86.3,164,320,51.2,45.8,56.7,random_catalog (full knobs),0.258,-0.036,0.61,10000,1201,3
+batch S subset targets,agent (batch S),"LLM, batch S, commit b0044e1",hand,3,1,H4,0,3,0.0,0.0,56.2,0,3,0.0,0.0,56.2,,,,,,,
+batch S subset targets,agent fixed-topology (batch S),"LLM, batch S, commit b0044e1",generated,48,7,G03 G04 G08 G12 G13 G16 G18,25,28,89.3,72.8,96.3,275,305,90.2,86.3,93.0,random_fixed_topology (full knobs),0.226,0.0,0.385,10000,1201,0
+batch S subset targets,agent fixed-topology (batch S),"LLM, batch S, commit b0044e1",hand,3,1,H4,0,3,0.0,0.0,56.2,0,4,0.0,0.0,49.0,,,,,,,
+batch S subset targets,random_catalog (full knobs),"full knob range [0, 1] with end stops",generated,220,6,G03 G04 G08 G12 G13 G16,15,31,48.4,32.0,65.2,1220,2244,54.4,52.3,56.4,,,,,,,
+batch S subset targets,random_catalog (full knobs),"full knob range [0, 1] with end stops",hand,20,1,H4,4,9,44.4,18.9,73.3,84,159,52.8,45.1,60.4,,,,,,,
+batch S subset targets,random_fixed_topology (full knobs),"full knob range [0, 1] with end stops",generated,220,8,G03 G04 G08 G12 G13 G16 G18 G25,20,30,66.7,48.8,80.8,1125,2248,50.0,48.0,52.1,,,,,,,
+batch S subset targets,random_fixed_topology (full knobs),"full knob range [0, 1] with end stops",hand,20,1,H4,4,20,20.0,8.1,41.6,27,63,42.9,31.4,55.1,,,,,,,
+batch S subset targets,oracle (full knobs),"full knob range [0, 1] with end stops",generated,200,10,G03 G04 G08 G12 G13 G16 G18 G23 G25 G26,35,117,29.9,22.4,38.7,774,1352,57.2,54.6,59.9,,,,,,,
+all 36 targets,agent (batch S),"LLM, batch S, commit b0044e1",generated,48,8,G03 G04 G08 G12 G13 G16 G18 G25,23,31,74.2,56.8,86.3,164,320,51.2,45.8,56.7,,,,,,,
+all 36 targets,agent (batch S),"LLM, batch S, commit b0044e1",hand,3,1,H4,0,3,0.0,0.0,56.2,0,3,0.0,0.0,56.2,,,,,,,
+all 36 targets,agent fixed-topology (batch S),"LLM, batch S, commit b0044e1",generated,48,7,G03 G04 G08 G12 G13 G16 G18,25,28,89.3,72.8,96.3,275,305,90.2,86.3,93.0,,,,,,,
+all 36 targets,agent fixed-topology (batch S),"LLM, batch S, commit b0044e1",hand,3,1,H4,0,3,0.0,0.0,56.2,0,4,0.0,0.0,49.0,,,,,,,
+all 36 targets,"agent (targeted, H5 only)","LLM, targeted run, commit 9d18848 (agent code as b0044e1)",hand,5,1,H5,1,4,25.0,4.6,69.9,9,37,24.3,13.4,40.1,,,,,,,
+all 36 targets,random_catalog (full knobs),"full knob range [0, 1] with end stops",generated,600,22,G01 G02 G03 G04 G05 G06 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G19 G20 G21 G22 G24,40,85,47.1,36.8,57.6,3323,6147,54.1,52.8,55.3,,,,,,,
+all 36 targets,random_catalog (full knobs),"full knob range [0, 1] with end stops",hand,120,5,H1 H3 H4 H5 H6,27,48,56.2,42.3,69.3,548,1030,53.2,50.2,56.2,,,,,,,
+all 36 targets,random_fixed_topology (full knobs),"full knob range [0, 1] with end stops",generated,600,19,G01 G02 G03 G04 G05 G06 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G18 G19 G25,42,94,44.7,35.0,54.7,3006,6021,49.9,48.7,51.2,,,,,,,
+all 36 targets,random_fixed_topology (full knobs),"full knob range [0, 1] with end stops",hand,120,4,H1 H3 H4 H6,16,32,50.0,33.6,66.4,554,1093,50.7,47.7,53.6,,,,,,,
+all 36 targets,oracle (full knobs),"full knob range [0, 1] with end stops",generated,520,26,G01 G02 G03 G04 G05 G06 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 G26,95,289,32.9,27.7,38.5,2051,3788,54.1,52.6,55.7,,,,,,,
+"all targets, pooled","agent, all LLM runs (batch S + targeted H5)",agent: batch S + targeted H5,generated,48,8,G03 G04 G08 G12 G13 G16 G18 G25,23,31,74.2,56.8,86.3,164,320,51.2,45.8,56.7,,,,,,,
+"all targets, pooled","agent, all LLM runs (batch S + targeted H5)",agent: batch S + targeted H5,hand,8,2,H4 H5,1,7,14.3,2.6,51.3,9,40,22.5,12.3,37.5,,,,,,,

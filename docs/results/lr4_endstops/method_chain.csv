@@ -1,0 +1,9 @@
+method,chain,designs,targets,fail_at_0.95_k,fail_at_0.95_n,fail_at_0.95_pct,fail_at_0.95_wilson_lo_pct,fail_at_0.95_wilson_hi_pct,fail_at_0.9_k,fail_at_0.9_n,fail_at_0.9_pct,fail_at_0.9_wilson_lo_pct,fail_at_0.9_wilson_hi_pct,fail_at_0.8_k,fail_at_0.8_n,fail_at_0.8_pct,fail_at_0.8_wilson_lo_pct,fail_at_0.8_wilson_hi_pct,first_fail_counts
+agent,hand-written (no hidden solution),1,1,0,1,0.0,0.0,79.3,0,1,0.0,0.0,79.3,0,1,0.0,0.0,79.3,
+agent,other chain,9,4,8,9,88.9,56.5,98.0,9,9,100.0,70.1,100.0,9,9,100.0,70.1,100.0,ac_peak_db low 10; gain_1k_db low 5; thd_pct low 5; out_pk_v low 2; ac_peak_db high 1
+agent,solution chain,11,5,2,11,18.2,5.1,47.7,6,11,54.5,28.0,78.7,7,11,63.6,35.4,84.8,ac_peak_db low 8; gain_1k_db low 2; even_odd high 1; even_odd low 1; thd_pct low 1; gain_1k_db high 1; ac_peak_db high 1
+fixed-topology agent,other chain,13,5,10,13,76.9,49.7,91.8,12,13,92.3,66.7,98.6,12,13,92.3,66.7,98.6,ac_peak_db low 13; thd_pct low 8; gain_1k_db low 4; even_odd high 1
+fixed-topology agent,solution chain,3,1,0,3,0.0,0.0,56.2,0,3,0.0,0.0,56.2,0,3,0.0,0.0,56.2,
+random/oracle sample,hand-written (no hidden solution),43,5,18,43,41.9,28.4,56.7,22,43,51.2,36.8,65.4,24,43,55.8,41.1,69.6,ac_peak_hz low 13; thd_pct low 13; ac_peak_hz high 3; thd_pct high 3; even_odd low 1
+random/oracle sample,other chain,50,19,27,50,54.0,40.4,67.0,32,50,64.0,50.1,75.9,37,50,74.0,60.4,84.1,ac_peak_db low 29; thd_pct low 11; gain_1k_db low 4; out_pk_v low 3; gain_1k_db high 2; even_odd high 2; ac_peak_hz low 1
+random/oracle sample,solution chain,110,21,27,110,24.5,17.5,33.4,45,110,40.9,32.2,50.3,77,110,70.0,60.9,77.8,gain_1k_db low 45; ac_peak_db low 32; ac_peak_hz low 9; out_pk_v low 6; gain_1k_db high 5; thd_pct high 4; ac_peak_db high 3
