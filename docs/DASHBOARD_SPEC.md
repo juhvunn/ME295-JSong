@@ -45,7 +45,7 @@ Human review points: spec approval, feedback/accept. The graph must pause there
 | Action | Effect |
 |---|---|
 | `create_project(name, genre, describe, reference)` | writes `Project`, starts run → Tone Analyst → `awaiting_spec_approval`; refused while another run is active (one active run at a time, simple lock) |
-| `approve_spec(run_id, edited_targets=None)` | stores approved `TargetSpec`, resumes graph |
+| `approve_spec(run_id, edited_targets=None)` | stores approved `TargetSpec` and keeps the Tone Analyst's draft in `spec.draft_targets` (record keeping for the review evaluation, never sent to the Planner), resumes graph |
 | `send_feedback(run_id, text)` | appends feedback step, resumes Planner |
 | `accept(run_id)` | `status=accepted`, then starts `render_audio` for every clip (if any) |
 | `export_design(run_id)` | accepted runs only, on the user's click: `exports/<run_id>/` with `netlist.cir` (the exact simulated netlist, SHA-256 checked against the Checker report; refused if it no longer reproduces), `bom.csv` (signal-path parts per block, pots with knob setting), `schematic_<n>_<block>.svg/.png` per block (pedal_agent/schematics, connections checked against the netlist, subcircuit verbatim in `netlist.cir`) and `summary.md` (with the demo-sound input assumption and the output level of each current render); never overwrites (`pedal_agent/export.py`) |

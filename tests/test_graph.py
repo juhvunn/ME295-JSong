@@ -104,6 +104,48 @@ def test_edited_targets_are_stored(tmp_path):
     assert final.spec.targets[0].lo == 12.0 and final.steps[1].title == "Target spec approved (edited)"
     assert (final.status, final.stop_reason) == ("stopped", "error")
     assert "exhausted" in final.steps[-1].why
+    # review #1 record keeping: the Tone Analyst's draft is kept next to the edited targets
+    draft = final.spec.draft_targets
+    assert draft is not None and draft[0].lo != 12.0
+    assert [t.name for t in draft] == [t.name for t in final.spec.targets]
+    assert draft[1:] == final.spec.targets[1:]
+
+
+def test_draft_targets_kept_when_approved_unedited_or_rejected(tmp_path):
+    for answer in ({"action": "approve"}, {"action": "reject", "why": "no"}):
+        llm = FakeLLM(script())
+        agent = Agent(llm, RunStore(tmp_path / answer["action"]))
+        run = new_run(GOAL, llm)
+        agent.start(run)
+        assert agent.store.load(run.run_id).spec.draft_targets is None     # set at review #1, not before
+        agent.resume(run.run_id, answer)
+        agent.close()
+        final = agent.store.load(run.run_id)
+        assert final.spec.draft_targets == final.spec.targets and final.spec.draft_targets
+
+
+def test_draft_targets_do_not_reach_the_planner(tmp_path):
+    llm = FakeLLM(script(*default_fake_script()["planner"]))
+    agent = Agent(llm, RunStore(tmp_path))
+    run = new_run(GOAL, llm)
+    spec = agent.start(run)["spec"]
+    spec["targets"][0]["lo"] = 12.3456
+    agent.resume(run.run_id, {"action": "approve", "targets": spec["targets"]})
+    agent.close()
+    final = agent.store.load(run.run_id)
+    draft_lo = final.spec.draft_targets[0].lo
+    planner_prompts_sent = [p for n, p in llm.calls if n == "planner"]
+    assert planner_prompts_sent and all("12.3456" in p for p in planner_prompts_sent)
+    assert not any("draft" in p for p in planner_prompts_sent)
+    assert draft_lo != 12.3456
+
+
+def test_old_run_files_without_draft_targets_still_load():
+    from pedal_agent.config import REPO_ROOT
+    runs = REPO_ROOT / "runs"     # gitignored except runs/example-*.json; local run files too where present
+    for p in sorted(runs.glob("*.json"))[:3] + sorted(runs.glob("example-*.json")):
+        run = RunRecord.model_validate_json(p.read_text(encoding="utf-8"))
+        assert run.spec is None or run.spec.draft_targets is None
 
 
 def test_baseline_mode_rejects_topology_change(tmp_path):

@@ -190,6 +190,8 @@ def build_graph(llm: LLM, store: RunStore, checkpointer, router_cfg: RouterConfi
         run = load(state)
         answer = interrupt({"kind": "approve_spec", "run_id": run.run_id,
                             "spec": run.spec.model_dump(mode="json")})
+        if run.spec.draft_targets is None:      # record keeping only: keep the draft the human reviewed
+            run.spec.draft_targets = [t.model_copy() for t in run.spec.targets]
         if answer.get("action") == "reject":
             add_step(run, agent="human", action="stop", title="Target spec rejected", why=answer.get("why", ""))
             run.status, run.stop_reason = "stopped", "human_review"

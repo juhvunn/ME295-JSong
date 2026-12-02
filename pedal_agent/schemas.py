@@ -40,6 +40,11 @@ class TargetSpec(BaseModel):
     test_signal: dict = Field(default_factory=lambda: {"f0_hz": 1000.0, "amp_v": 0.3})
     approved: bool = False
     approved_at: Optional[datetime] = None
+    # Record keeping for the human-review evaluation (LR4): the Tone Analyst's draft targets as they were
+    # when the human reviewed them (review #1), kept next to the approved `targets`. Set by the graph's
+    # approve_spec node; None for runs before 2026-12-01 and for benchmark runs (pre-approved spec).
+    # Never sent to the Planner (prompts.py reads only `targets`).
+    draft_targets: Optional[list[MetricTarget]] = None
 
 
 # ---------- Design candidate (Planner output) ----------
