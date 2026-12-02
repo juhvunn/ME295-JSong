@@ -24,3 +24,17 @@ I want a thick, creamy fuzz tone with lots of sustain, something that makes sing
 I want something a little gritty and raw, but not too heavy. It should sound good when I'm strumming open chords and have enough bite to cut through a band mix.
 5. Gated Fuzz
 I want a nasty, broken-sounding fuzz that almost sounds like a dying battery. I love that sputtering sound where notes suddenly cut off instead of fading out smoothly.
+
+---
+
+## Run ids (added after the session, 2026-12-01; prompts above unchanged)
+
+Dashboard (real LLM, http://127.0.0.1:8502) started on commit 107e247, clean tree.
+
+| Prompt | Run id | Session |
+|---|---|---|
+| 1. Warm Blues Overdrive | 20261201-223410-i-want-a-warm-f237 | main data |
+| 2. Heavy Distortion | 20261201-223752-i-m-looking-for-8957 | main data |
+| 3. Vintage Fuzz | 20261201-224041-i-want-a-thick-b810 | main data |
+| 4. Indie Rock Crunch | not run | extra session |
+| 5. Gated Fuzz | not run | extra session |
