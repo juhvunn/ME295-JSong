@@ -1,0 +1,1011 @@
+header:
+  version: v2
+  seed: 1203
+  git_commit: 1de27664a6ee1332083828d8c5543330965b9c45
+  generator_sha256:
+    scripts/make_benchmark_v2.py: 7bdf193419477f9e325c6317c5e078b23f134091a890960b41436cb88264473e
+    scripts/make_benchmarks.py: 4a474f44cb803e44531930515371fcf5570e1b8d22f3ec57354e8aba91a364ca
+    scripts/reachability.py: 6fc670852b9b30298a35ff419aee53bdda72add3e3bda357d6915499f0016387
+  generated_at: '2026-12-03T09:27:28+00:00'
+  model_files:
+  - path: models/opamps.lib
+    sha256: 385958e12a80ec29ea0392ed70ee3ad3ff1472e8cb7c18859b61e96868ed9e5a
+    status: validated
+  - path: models/diodes_fitted.lib
+    sha256: 06dade94cbf2fa2a935ac122350703b9223eaef8d7d35dd5f9b83c6de6fb8ec6
+    status: validated
+  - path: models/bjts_fitted.lib
+    sha256: b1458826f0eefa959e540684c7318ff22ee47a6c714ee6d2c7c699f424be4997
+    status: validated
+  start_chain:
+  - od_ts808
+  rules:
+    generator: scripts/make_benchmarks.py functions unchanged (v1 floors, eligibility,
+      calibration)
+    draws_per_chain: 250
+    quotas:
+      B: 7
+      C: 8
+    calibration: smallest factor in [1.0, 1.15, 1.3, 1.5, 1.75, 2.0, 2.3, 2.6, 3.0,
+      3.5, 4.0] with hit rate >= 0.05 on the solution's chain
+    floors: solution out_pk_v >= 0.05 V; thd_pct only if THD >= 0.0013 %; even_odd
+      only if THD >= 1 %
+    reachability: 'rejected if any od_ts808 design passes: corner grid, 2000 uniform
+      full-range samples per block, generator pool, single-block designs from D:\Users\jsong3\ME295-JSong\runs\bench,
+      local search (3 starts x <= 100 sims); C also requires every other single block
+      to fail the same check'
+  stats:
+    attempts: 621
+    dc_or_sim_failure: 125
+    too_quiet: 236
+    too_few_eligible_metrics: 0
+    calibration_capped: 157
+    excluded_default_passes: 4
+    self_check_failed: 0
+    start_chain_pool_passes: 56
+    start_chain_evidence_passes: 19
+    start_chain_search_passes: 5
+    category_full: 4
+    local_search_sims: 3007
+    evidence_designs:
+      dist_distplus: 7586
+      fuzz_ff_si: 3197
+      od_ts808: 24214
+    seconds: 2727
+  categories:
+    B: 7
+    C: 8
+targets:
+- id: G01
+  source: generated
+  category: B
+  label: generated target G01
+  targets:
+  - name: gain_1k_db
+    lo: 34.35
+    hi: 44.85
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 18.86
+    hi: 89.95
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_db
+    lo: 45.89
+    hi: 56.39
+    unit: dB
+    label: Response peak level
+  - name: out_pk_v
+    lo: 0.7982
+    hi: 2.86
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 17
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 19
+  calibration:
+    factor: 3.5
+    hit_rate: 0.068
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 232
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 60
+        best_score: 0.0102
+        found: null
+    passing_single_blocks:
+    - dist_distplus
+- id: G02
+  source: generated
+  category: B
+  label: generated target G02
+  targets:
+  - name: gain_1k_db
+    lo: 45.55
+    hi: 53.35
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 12.07
+    hi: 38.51
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_db
+    lo: 52.92
+    hi: 60.72
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.03723
+    hi: 0.3066
+    unit: ''
+    label: Even/odd harmonics
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 14
+  calibration:
+    factor: 2.6
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 4
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 51
+        best_score: 0.2306
+        found: null
+    passing_single_blocks:
+    - dist_distplus
+- id: G03
+  source: generated
+  category: B
+  label: generated target G03
+  targets:
+  - name: gain_1k_db
+    lo: -4.342
+    hi: 6.158
+    unit: dB
+    label: Gain at 1 kHz
+  - name: ac_peak_db
+    lo: 3.325
+    hi: 13.82
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.1359
+    hi: 2.323
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.06424
+    hi: 0.2302
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 1
+      fuzz_ff_si:
+      - 166
+      - 15
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 31
+  calibration:
+    factor: 3.5
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.004
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 4
+      fuzz_ff_si: 286
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 125
+        best_score: 0.0943
+        found: null
+    passing_single_blocks:
+    - dist_distplus
+    - fuzz_ff_si
+- id: G04
+  source: generated
+  category: B
+  label: generated target G04
+  targets:
+  - name: gain_1k_db
+    lo: 5.398
+    hi: 17.4
+    unit: dB
+    label: Gain at 1 kHz
+  - name: ac_peak_db
+    lo: 12.79
+    hi: 24.79
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.354
+    hi: 9.072
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.05499
+    hi: 0.2365
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 14
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 25
+  calibration:
+    factor: 4.0
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 243
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 156
+        best_score: 0.8687
+        found: null
+    passing_single_blocks:
+    - fuzz_ff_si
+- id: G05
+  source: generated
+  category: B
+  label: generated target G05
+  targets:
+  - name: gain_1k_db
+    lo: -6.09
+    hi: 4.41
+    unit: dB
+    label: Gain at 1 kHz
+  - name: ac_peak_db
+    lo: 1.746
+    hi: 12.25
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.2817
+    hi: 4.814
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.0415
+    hi: 0.1487
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 15
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 32
+  calibration:
+    factor: 3.5
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 278
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 235
+        best_score: 0.0317
+        found: null
+    passing_single_blocks:
+    - fuzz_ff_si
+- id: G06
+  source: generated
+  category: B
+  label: generated target G06
+  targets:
+  - name: gain_1k_db
+    lo: 42.96
+    hi: 54.96
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 11.1
+    hi: 66.14
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_db
+    lo: 54.17
+    hi: 66.17
+    unit: dB
+    label: Response peak level
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 3
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 20
+  calibration:
+    factor: 4.0
+    hit_rate: 0.064
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 114
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 53
+        best_score: 0.1954
+        found: null
+    passing_single_blocks:
+    - dist_distplus
+- id: G07
+  source: generated
+  category: B
+  label: generated target G07
+  targets:
+  - name: gain_1k_db
+    lo: 15.11
+    hi: 27.11
+    unit: dB
+    label: Gain at 1 kHz
+  - name: ac_peak_db
+    lo: 22.69
+    hi: 34.69
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.2003
+    hi: 5.133
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.2827
+    hi: 1.216
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 15
+  calibration:
+    factor: 4.0
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.004
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 1
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 123
+        best_score: 0.1732
+        found: null
+    passing_single_blocks:
+    - fuzz_ff_si
+- id: G08
+  source: generated
+  category: C
+  label: generated target G08
+  targets:
+  - name: gain_1k_db
+    lo: 50.13
+    hi: 62.13
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 6.784
+    hi: 40.43
+    unit: '%'
+    label: THD (300 mV)
+  - name: even_odd
+    lo: 0.006185
+    hi: 0.4363
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.3778
+    hi: 1.625
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 22
+  calibration:
+    factor: 4.0
+    hit_rate: 0.068
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 51
+        best_score: 0.1895
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 60
+        best_score: 0.0718
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 42
+        best_score: 0.3704
+        found: null
+    passing_single_blocks: []
+- id: G09
+  source: generated
+  category: C
+  label: generated target G09
+  targets:
+  - name: gain_1k_db
+    lo: 47.19
+    hi: 56.19
+    unit: dB
+    label: Gain at 1 kHz
+  - name: ac_peak_hz
+    lo: 468.1
+    hi: 1786.0
+    unit: Hz
+    label: Response peak
+  - name: ac_peak_db
+    lo: 47.25
+    hi: 56.25
+    unit: dB
+    label: Response peak level
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 18
+  calibration:
+    factor: 3.0
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.012
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 114
+        best_score: 0.2583
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 69
+        best_score: 0.4271
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 50
+        best_score: 0.0988
+        found: null
+    passing_single_blocks: []
+- id: G10
+  source: generated
+  category: C
+  label: generated target G10
+  targets:
+  - name: gain_1k_db
+    lo: 45.06
+    hi: 57.06
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 6.063
+    hi: 36.14
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_db
+    lo: 50.82
+    hi: 62.82
+    unit: dB
+    label: Response peak level
+  - name: even_odd
+    lo: 0.09433
+    hi: 2.418
+    unit: ''
+    label: Even/odd harmonics
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 16
+  calibration:
+    factor: 4.0
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 51
+        best_score: 0.1853
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 67
+        best_score: 0.2391
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 40
+        best_score: 0.2706
+        found: null
+    passing_single_blocks: []
+- id: G11
+  source: generated
+  category: C
+  label: generated target G11
+  targets:
+  - name: gain_1k_db
+    lo: 44.22
+    hi: 53.22
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 7.796
+    hi: 29.74
+    unit: '%'
+    label: THD (300 mV)
+  - name: out_pk_v
+    lo: 0.7903
+    hi: 2.36
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 16
+  calibration:
+    factor: 3.0
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.004
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 51
+        best_score: 0.0811
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 43
+        best_score: 0.0001
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 44
+        best_score: 1.0782
+        found: null
+    passing_single_blocks: []
+- id: G12
+  source: generated
+  category: C
+  label: generated target G12
+  targets:
+  - name: gain_1k_db
+    lo: 49.4
+    hi: 59.9
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 15.04
+    hi: 71.71
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_hz
+    lo: 663.5
+    hi: 3164.0
+    unit: Hz
+    label: Response peak
+  - name: ac_peak_db
+    lo: 50.29
+    hi: 60.79
+    unit: dB
+    label: Response peak level
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 17
+  calibration:
+    factor: 3.5
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 118
+        best_score: 0.3499
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 42
+        best_score: 0.0548
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 62
+        best_score: 0.1495
+        found: null
+    passing_single_blocks: []
+- id: G13
+  source: generated
+  category: C
+  label: generated target G13
+  targets:
+  - name: gain_1k_db
+    lo: 48.97
+    hi: 59.47
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 19.18
+    hi: 91.48
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_db
+    lo: 50.36
+    hi: 60.86
+    unit: dB
+    label: Response peak level
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 15
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.016
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 53
+        best_score: 0.2508
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 42
+        best_score: 0.0465
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 51
+        best_score: 0.1301
+        found: null
+    passing_single_blocks: []
+- id: G14
+  source: generated
+  category: C
+  label: generated target G14
+  targets:
+  - name: gain_1k_db
+    lo: 50.27
+    hi: 60.77
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 15.78
+    hi: 75.23
+    unit: '%'
+    label: THD (300 mV)
+  - name: ac_peak_hz
+    lo: 605.1
+    hi: 2885.0
+    unit: Hz
+    label: Response peak
+  - name: ac_peak_db
+    lo: 50.47
+    hi: 60.97
+    unit: dB
+    label: Response peak level
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 15
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.008
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 114
+        best_score: 0.3672
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 42
+        best_score: 0.0712
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 62
+        best_score: 0.2182
+        found: null
+    passing_single_blocks: []
+- id: G15
+  source: generated
+  category: C
+  label: generated target G15
+  targets:
+  - name: gain_1k_db
+    lo: 46.28
+    hi: 56.78
+    unit: dB
+    label: Gain at 1 kHz
+  - name: thd_pct
+    lo: 7.049
+    hi: 33.61
+    unit: '%'
+    label: THD (300 mV)
+  - name: even_odd
+    lo: 0.01754
+    hi: 0.3618
+    unit: ''
+    label: Even/odd harmonics
+  - name: out_pk_v
+    lo: 0.3481
+    hi: 1.247
+    unit: V
+    label: Output peak
+  evidence:
+    start_chain:
+    - 250
+    - 0
+    single_blocks:
+      dist_distplus:
+      - 250
+      - 0
+      fuzz_ff_si:
+      - 166
+      - 0
+      od_ts808:
+      - 250
+      - 0
+    pool_all:
+    - 1466
+    - 14
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.0
+    capped: false
+  reachability:
+    evidence_passes:
+      dist_distplus: 0
+      fuzz_ff_si: 0
+      od_ts808: 0
+    local_search:
+      od_ts808:
+        starts: 3
+        sims: 51
+        best_score: 0.122
+        found: null
+      dist_distplus:
+        starts: 3
+        sims: 65
+        best_score: 0.0642
+        found: null
+      fuzz_ff_si:
+        starts: 3
+        sims: 42
+        best_score: 0.4445
+        found: null
+    passing_single_blocks: []

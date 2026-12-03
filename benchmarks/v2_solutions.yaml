@@ -1,0 +1,570 @@
+# HIDDEN SOLUTIONS: for analysis only. No planner, baseline or runner may read this file
+# (except random_fixed_topology_oracle, which reads only the chain).
+G01:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 6.8e-08
+      C7: 1.5e-09
+      D_clip: led
+      gain: 0.854
+      level: 0.994
+  metrics:
+    gain_1k_db: 39.60039248320182
+    ac_peak_db: 51.1395231
+    ac_peak_hz: 2636.51348
+    thd_pct: 41.19382148044965
+    even_odd: 0.07456861535070539
+    out_pk_v: 1.5109577660098725
+  calibration:
+    factor: 3.5
+    hit_rate: 0.068
+    hit_rate_factor_1: 0.0
+    hits: 17
+    draws: 250
+    capped: false
+    chain: dist_distplus
+  hit_rates_by_chain:
+    dist_distplus: 0.068
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.008
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.0
+G02:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 4.7e-08
+      C7: 4.7e-09
+      D_clip: led
+      gain: 0.832
+      level: 0.832
+  - block_id: od_ts808
+    params:
+      C3: 1.0e-07
+      C4: 6.8e-11
+      D_clip: led
+      drive: 0.378
+      level: 0.548
+      tone: 0.986
+  metrics:
+    gain_1k_db: 49.45016318081752
+    ac_peak_db: 56.8182029
+    ac_peak_hz: 2517.85082
+    thd_pct: 21.559231757716343
+    even_odd: 0.10683241960029535
+    out_pk_v: 1.2061056013199456
+  calibration:
+    factor: 2.6
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.0
+    hits: 13
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.052
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.004
+G03:
+  chain:
+  - block_id: fuzz_ff_si
+    params:
+      C1: 1.5e-07
+      Q_model: QBC549C
+      R5: 5600.0
+      fuzz: 0.028
+      volume: 0.883
+  metrics:
+    gain_1k_db: 0.9081323595067141
+    ac_peak_db: 8.57473137
+    ac_peak_hz: 263.651348
+    thd_pct: 29.56129833937028
+    even_odd: 0.5619417001736465
+    out_pk_v: 0.12161021251746387
+  calibration:
+    factor: 3.5
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.004
+    hits: 15
+    draws: 250
+    capped: false
+    chain: fuzz_ff_si
+  hit_rates_by_chain:
+    dist_distplus: 0.004
+    fuzz_ff_si: 0.06
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.028
+    fuzz_ff_si -> od_ts808: 0.032
+    od_ts808 -> dist_distplus: 0.0
+G04:
+  chain:
+  - block_id: fuzz_ff_si
+    params:
+      C1: 6.8e-07
+      Q_model: Q2N3904
+      R5: 6800.0
+      fuzz: 0.753
+      volume: 0.87
+  metrics:
+    gain_1k_db: 11.398365873177585
+    ac_peak_db: 18.7936328
+    ac_peak_hz: 158.865647
+    thd_pct: 47.636193105441706
+    even_odd: 1.7920609687177294
+    out_pk_v: 0.11403304937375562
+  calibration:
+    factor: 4.0
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.0
+    hits: 14
+    draws: 250
+    capped: false
+    chain: fuzz_ff_si
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.056
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.024
+    fuzz_ff_si -> od_ts808: 0.02
+    od_ts808 -> dist_distplus: 0.0
+G05:
+  chain:
+  - block_id: fuzz_ff_si
+    params:
+      C1: 3.3e-07
+      Q_model: Q2N3904
+      R5: 5600.0
+      fuzz: 0.332
+      volume: 0.768
+  metrics:
+    gain_1k_db: -0.8400510182544404
+    ac_peak_db: 6.99597046
+    ac_peak_hz: 190.998517
+    thd_pct: 36.70774301084516
+    even_odd: 1.1645302349171558
+    out_pk_v: 0.07855324742963403
+  calibration:
+    factor: 3.5
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.0
+    hits: 15
+    draws: 250
+    capped: false
+    chain: fuzz_ff_si
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.06
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.032
+    fuzz_ff_si -> od_ts808: 0.036
+    od_ts808 -> dist_distplus: 0.0
+G06:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 1.5e-07
+      C7: 3.3e-09
+      D_clip: led
+      gain: 0.781
+      level: 0.465
+  - block_id: od_ts808
+    params:
+      C3: 3.3e-08
+      C4: 7.5e-11
+      D_clip: si
+      drive: 0.891
+      level: 0.998
+      tone: 0.998
+  metrics:
+    gain_1k_db: 48.95559386440035
+    ac_peak_db: 60.1673955
+    ac_peak_hz: 2636.51348
+    thd_pct: 27.08976250563336
+    even_odd: 0.057982967963258816
+    out_pk_v: 0.5996868681916395
+  calibration:
+    factor: 4.0
+    hit_rate: 0.064
+    hit_rate_factor_1: 0.0
+    hits: 16
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.012
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.064
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.004
+G07:
+  chain:
+  - block_id: fuzz_ff_si
+    params:
+      C1: 2.2e-06
+      Q_model: Q2N3904
+      R5: 6800.0
+      fuzz: 0.575
+      volume: 0.904
+  - block_id: od_ts808
+    params:
+      C3: 1.5e-07
+      C4: 3.6e-11
+      D_clip: none
+      drive: 0.183
+      level: 0.921
+      tone: 0.181
+  metrics:
+    gain_1k_db: 21.112288638624808
+    ac_peak_db: 28.6904001
+    ac_peak_hz: 276.076853
+    thd_pct: 18.489774299169135
+    even_odd: 1.0139229026458139
+    out_pk_v: 0.5863058003449013
+  calibration:
+    factor: 4.0
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.004
+    hits: 13
+    draws: 250
+    capped: false
+    chain: fuzz_ff_si -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.008
+    fuzz_ff_si -> od_ts808: 0.052
+    od_ts808 -> dist_distplus: 0.0
+G08:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 3.3e-08
+      C7: 1.5e-09
+      D_clip: si
+      gain: 0.822
+      level: 0.64
+  - block_id: od_ts808
+    params:
+      C3: 2.2e-07
+      C4: 2.7e-11
+      D_clip: led
+      drive: 0.99
+      level: 0.819
+      tone: 0.152
+  metrics:
+    gain_1k_db: 56.12791047907045
+    ac_peak_db: 62.0640398
+    ac_peak_hz: 2517.85082
+    thd_pct: 16.561501261292946
+    even_odd: 0.08618462361640197
+    out_pk_v: 0.7835045968494355
+  calibration:
+    factor: 4.0
+    hit_rate: 0.068
+    hit_rate_factor_1: 0.0
+    hits: 17
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.068
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.02
+G09:
+  chain:
+  - block_id: od_ts808
+    params:
+      C3: 1.5e-07
+      C4: 1.1e-10
+      D_clip: none
+      drive: 0.308
+      level: 0.777
+      tone: 0.975
+  - block_id: dist_distplus
+    params:
+      C4: 4.7e-08
+      C7: 1.0e-08
+      D_clip: led
+      gain: 0.952
+      level: 0.743
+  metrics:
+    gain_1k_db: 51.6888317869123
+    ac_peak_db: 51.7506495
+    ac_peak_hz: 914.176379
+    thd_pct: 30.369977774956258
+    even_odd: 0.22528609788421006
+    out_pk_v: 0.4892803732184081
+  calibration:
+    factor: 3.0
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.012
+    hits: 14
+    draws: 250
+    capped: false
+    chain: od_ts808 -> dist_distplus
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.004
+    fuzz_ff_si -> od_ts808: 0.012
+    od_ts808 -> dist_distplus: 0.056
+G10:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 3.3e-08
+      C7: 6.8e-10
+      D_clip: led
+      gain: 0.777
+      level: 0.979
+  - block_id: od_ts808
+    params:
+      C3: 2.2e-07
+      C4: 2.2e-11
+      D_clip: none
+      drive: 0.165
+      level: 0.824
+      tone: 0.749
+  metrics:
+    gain_1k_db: 51.06460969094214
+    ac_peak_db: 56.8244281
+    ac_peak_hz: 2517.85082
+    thd_pct: 14.802994991851309
+    even_odd: 0.4775521763872205
+    out_pk_v: 1.6577389957140767
+  calibration:
+    factor: 4.0
+    hit_rate: 0.06
+    hit_rate_factor_1: 0.0
+    hits: 15
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.06
+    fuzz_ff_si -> dist_distplus: 0.004
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.0
+G11:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 4.7e-08
+      C7: 1.5e-09
+      D_clip: none
+      gain: 1.0
+      level: 0.697
+  - block_id: od_ts808
+    params:
+      C3: 2.2e-07
+      C4: 2.2e-10
+      D_clip: led
+      drive: 0.057
+      level: 0.74
+      tone: 0.899
+  metrics:
+    gain_1k_db: 48.72283583083329
+    ac_peak_db: 54.6895226
+    ac_peak_hz: 2517.85082
+    thd_pct: 15.226330128506417
+    even_odd: 0.1654229262159913
+    out_pk_v: 1.3655913378825675
+  calibration:
+    factor: 3.0
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.004
+    hits: 13
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.052
+    fuzz_ff_si -> dist_distplus: 0.004
+    fuzz_ff_si -> od_ts808: 0.004
+    od_ts808 -> dist_distplus: 0.004
+G12:
+  chain:
+  - block_id: od_ts808
+    params:
+      C3: 3.3e-08
+      C4: 6.2e-11
+      D_clip: si
+      drive: 0.523
+      level: 0.436
+      tone: 0.697
+  - block_id: dist_distplus
+    params:
+      C4: 3.3e-08
+      C7: 3.3e-09
+      D_clip: none
+      gain: 0.998
+      level: 0.994
+  metrics:
+    gain_1k_db: 54.645683501521006
+    ac_peak_db: 55.5443795
+    ac_peak_hz: 1448.87192
+    thd_pct: 32.84020140471874
+    even_odd: 0.08339288966118152
+    out_pk_v: 2.5564196842145215
+  calibration:
+    factor: 3.5
+    hit_rate: 0.052
+    hit_rate_factor_1: 0.0
+    hits: 13
+    draws: 250
+    capped: false
+    chain: od_ts808 -> dist_distplus
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.016
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.052
+G13:
+  chain:
+  - block_id: od_ts808
+    params:
+      C3: 1.5e-07
+      C4: 5.6e-11
+      D_clip: si
+      drive: 0.007
+      level: 0.857
+      tone: 0.345
+  - block_id: dist_distplus
+    params:
+      C4: 2.2e-07
+      C7: 1.0e-09
+      D_clip: led
+      gain: 0.932
+      level: 0.946
+  metrics:
+    gain_1k_db: 54.21706059665204
+    ac_peak_db: 55.60979
+    ac_peak_hz: 502.377286
+    thd_pct: 41.89289765032347
+    even_odd: 0.06600419360636522
+    out_pk_v: 1.207678796215946
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.016
+    hits: 14
+    draws: 250
+    capped: false
+    chain: od_ts808 -> dist_distplus
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.0
+    fuzz_ff_si -> dist_distplus: 0.004
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.056
+G14:
+  chain:
+  - block_id: od_ts808
+    params:
+      C3: 1.5e-07
+      C4: 2.0e-10
+      D_clip: none
+      drive: 0.022
+      level: 0.483
+      tone: 0.996
+  - block_id: dist_distplus
+    params:
+      C4: 6.8e-08
+      C7: 3.3e-09
+      D_clip: none
+      gain: 0.914
+      level: 1.0
+  metrics:
+    gain_1k_db: 55.52076504204795
+    ac_peak_db: 55.7233426
+    ac_peak_hz: 1321.3869
+    thd_pct: 34.453262828054605
+    even_odd: 0.07773071712706944
+    out_pk_v: 2.6278855632931766
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.008
+    hits: 14
+    draws: 250
+    capped: false
+    chain: od_ts808 -> dist_distplus
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.004
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.056
+G15:
+  chain:
+  - block_id: dist_distplus
+    params:
+      C4: 4.7e-08
+      C7: 6.8e-09
+      D_clip: si
+      gain: 0.92
+      level: 0.926
+  - block_id: od_ts808
+    params:
+      C3: 6.8e-08
+      C4: 2.0e-10
+      D_clip: led
+      drive: 0.427
+      level: 0.556
+      tone: 0.331
+  metrics:
+    gain_1k_db: 51.52935510474332
+    ac_peak_db: 55.6866173
+    ac_peak_hz: 2517.85082
+    thd_pct: 15.392538415542548
+    even_odd: 0.08753610604148096
+    out_pk_v: 0.6589504411884354
+  calibration:
+    factor: 3.5
+    hit_rate: 0.056
+    hit_rate_factor_1: 0.0
+    hits: 14
+    draws: 250
+    capped: false
+    chain: dist_distplus -> od_ts808
+  hit_rates_by_chain:
+    dist_distplus: 0.0
+    fuzz_ff_si: 0.0
+    od_ts808: 0.0
+    dist_distplus -> od_ts808: 0.056
+    fuzz_ff_si -> dist_distplus: 0.0
+    fuzz_ff_si -> od_ts808: 0.0
+    od_ts808 -> dist_distplus: 0.0
