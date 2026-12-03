@@ -4,7 +4,8 @@ Review #1, spec approval: per target metric, whether the human kept, edited, cle
 the dashboard and CLI can only change lo/hi, so this is how a metric is dropped), added or removed it, with
 the window before (Tone Analyst draft, RunRecord spec.draft_targets) and after (approved spec.targets).
 Review #2, after the agent stops: accept or feedback at each pause, feedback rounds until accept, and the
-Checker score before and after each feedback round. Reads RunRecords only; makes no LLM calls.
+Checker score before and after each feedback round. Scores count only DC-valid steps (DC checks pass, no
+error; router.valid_score), so a DC-failing step never counts as score 0. Reads RunRecords only; makes no LLM calls.
 
 Runs written before spec.draft_targets existed (2026-12-01) only say whether the spec was edited (step
 title "Target spec approved (edited)"); their per-metric changes are reported as "draft not recorded".
@@ -23,6 +24,7 @@ import sys
 from pathlib import Path
 
 from pedal_agent.config import REPO_ROOT
+from pedal_agent.router import valid_score
 from pedal_agent.schemas import MetricTarget, RunRecord
 from scripts.summarize_benchmark import wilson
 
@@ -112,23 +114,33 @@ def review1(run: RunRecord) -> tuple[dict, list[dict]]:
             "n_removed": count("removed")}, rows
 
 
+def checked_steps(steps) -> list:
+    return [s for s in steps if s.report is not None]
+
+
+def scores(steps) -> list[float]:
+    """Scores of the valid designs among the steps (router.valid_score: DC checks pass, no error); a DC-failing
+    step never counts as score 0."""
+    return [v for s in steps if (v := valid_score(s)) is not None]
+
+
 def review2(run: RunRecord) -> tuple[dict, list[dict]]:
     """Each router stop is a review #2 pause; the next human step (feedback or accept) is the decision."""
     steps = run.steps
     pauses = [i for i, s in enumerate(steps) if s.agent == "router" and s.action == "stop"]
     rows = []
     for k, i in enumerate(pauses):
-        before = [s.report.score for s in steps[:i] if s.report is not None]
+        before = scores(steps[:i])
         nxt = next((s for s in steps[i + 1:] if s.agent == "human"), None)
         decision = "open" if nxt is None else ("accept" if nxt.action == "human_accept" else "feedback")
         row = {"run_id": run.run_id, "pause": k + 1, "stop": steps[i].title.removeprefix("Stopped: "),
-               "best_score_at_pause": min(before) if before else None, "sims_at_pause": len(before),
+               "best_score_at_pause": min(before) if before else None, "sims_at_pause": len(checked_steps(steps[:i])),
                "decision": decision, "feedback_text": nxt.why if decision == "feedback" else ""}
         if decision == "feedback":
             end = pauses[k + 1] if k + 1 < len(pauses) else len(steps)
             j = steps.index(nxt)
-            in_round = [s.report.score for s in steps[j + 1:end] if s.report is not None]
-            row.update({"round_sims": len(in_round), "round_best_score": min(in_round) if in_round else None,
+            in_round = scores(steps[j + 1:end])
+            row.update({"round_sims": len(checked_steps(steps[j + 1:end])), "round_best_score": min(in_round) if in_round else None,
                         "best_score_after_round": min(before + in_round) if before + in_round else None})
         rows.append(row)
     decisions = [r["decision"] for r in rows]
@@ -138,7 +150,7 @@ def review2(run: RunRecord) -> tuple[dict, list[dict]]:
                                                     ("stopped" if run.status == "stopped" else "no review #2")),
             "rounds_until_accept": decisions.index("accept") if accepted else None,
             "accepted_first_time": decisions[:1] == ["accept"],
-            "final_best_score": min((s.report.score for s in steps if s.report is not None), default=None)}, rows
+            "final_best_score": min(scores(steps), default=None)}, rows
 
 
 def frac(k: int, n: int) -> str:
@@ -190,7 +202,8 @@ def summary_md(runs: list[dict], targets: list[dict], rounds: list[dict], source
           f"{', '.join(str(r['rounds_until_accept']) for r in acc) or '–'}"
           + (f" (median {statistics.median(r['rounds_until_accept'] for r in acc):g})" if acc else "") + ".",
           f"- Feedback rounds: {len(fb)}; round found a lower (better) score than the best before it: "
-          f"{frac(len(improved), len(fb))}.", ""]
+          f"{frac(len(improved), len(fb))}.",
+          "- Scores: lowest score among DC-valid steps (DC checks pass, no error); a DC-failing step never counts.", ""]
     if fb:
         L += ["| Run | Pause | Stop before | Best score at pause | Sims in round | Best score in round | Best after |",
               "|---|---|---|---|---|---|---|"]

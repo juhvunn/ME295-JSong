@@ -279,7 +279,7 @@ with center:
             st.info("This run has no simulated step yet.")
         refresh_while_working(run)
         st.stop()
-    labels = {s.n: f"Step {s.n}: {s.title}" + (" (best)" if s.n == run.best_step else "") for s in steps}
+    labels = {s.n: f"Step {s.n}: {s.title}" + (" (design)" if s.n == default.n else "") for s in steps}
     shown_n = st.selectbox("Shown step", list(labels), index=list(labels).index(default.n),
                            format_func=labels.get, label_visibility="collapsed")
     step = data.display_step(run, shown_n)

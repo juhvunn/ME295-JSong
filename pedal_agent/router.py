@@ -59,6 +59,28 @@ def all_pass(step: Step) -> bool:
     return r.dc_ok and not r.errors and bool(r.results) and all(m.status == "pass" for m in r.results)
 
 
+def design_step(run: RunRecord) -> Step | None:
+    """The design of record after the agent stops: what the dashboard shows by default and what accept,
+    export and the demo sound use. The last checked step that passes every target window AND the DC checks
+    (all_pass); if there is none, best_step. Not used by the Planner, its prompts or the stop rules, which
+    keep best_step (frozen agent behaviour). best_step alone can pick a DC-failing step: score covers the
+    windows only and ties at 0 go to the earlier step."""
+    passing = [s for s in checked_steps(run) if all_pass(s)]
+    return passing[-1] if passing else best_step(run)
+
+
+def valid_score(step: Step) -> float | None:
+    """The step's score for reporting, or None if the design is not valid (a DC check failed or the check
+    reported an error), so a DC-failing step can never count as score 0 in a summary."""
+    r = step.report
+    return r.score if r is not None and r.dc_ok and not r.errors else None
+
+
+def best_valid_score(steps: list[Step]) -> float | None:
+    """Lowest valid_score over the steps; None if no step is a valid design."""
+    return min((v for s in steps if (v := valid_score(s)) is not None), default=None)
+
+
 def route(run: RunRecord, cfg: RouterConfig) -> str | None:
     """Return a stop_reason, or None to continue with the Planner."""
     recent = since_feedback(run)

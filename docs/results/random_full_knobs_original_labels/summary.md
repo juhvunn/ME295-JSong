@@ -74,12 +74,12 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 
 | Method | Group | Runs | Success | Median sims to success | Median best score | Mean topology changes | Median wall s | Flagged runs | Tokens in/out | API-equivalent cost USD (no per-token billing) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| random catalog | A | 140 | 29 % | 6 | 0.101 | 7.77 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | B | 180 | 17 % | 7 | 0.213 | 8.52 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | C | 200 | 7 % | 8 | 0.462 | 8.96 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | D | 80 | 0 % | – | 0.794 | 9.20 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | Hand | 120 | 40 % | 5.5 | 0.0463 | 7.26 | 4.8 | 0 | 0/0 | 0.00 |
-| random catalog | All | 720 | 18 % | 7 | 0.323 | 8.36 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | A | 140 | 29 % | 6 | 0.102 | 7.77 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | B | 180 | 17 % | 7 | 0.232 | 8.52 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | C | 200 | 7 % | 8 | 0.465 | 8.96 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | D | 80 | 0 % | – | 0.8 | 9.20 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | Hand | 120 | 40 % | 5.5 | 0.101 | 7.26 | 4.8 | 0 | 0/0 | 0.00 |
+| random catalog | All | 720 | 18 % | 7 | 0.34 | 8.36 | 5.2 | 0 | 0/0 | 0.00 |
 | random fixed-topo | A | 140 | 56 % | 5 | 0 | 0.00 | 4.1 | 0 | 0/0 | 0.00 |
 | random fixed-topo | B | 180 | 7 % | 6 | 0.362 | 0.00 | 4.7 | 0 | 0/0 | 0.00 |
 | random fixed-topo | C | 200 | 2 % | 6 | 0.482 | 0.00 | 4.7 | 0 | 0/0 | 0.00 |
@@ -90,6 +90,8 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 | oracle | B | 180 | 49 % | 7 | 0.00249 | 0.00 | 4.0 | 0 | 0/0 | 0.00 |
 | oracle | C | 200 | 61 % | 2 | 0 | 0.00 | 3.9 | 0 | 0/0 | 0.00 |
 | oracle | All | 520 | 56 % | 5 | 0 | 0.00 | 4.0 | 0 | 0/0 | 0.00 |
+
+Median best score: per run, the lowest score among steps whose DC checks pass and whose check reported no error (a DC-failing step never counts as score 0); runs without such a step are left out of the median and counted in brackets.
 
 ## Per target (successes / runs; median sims to success)
 

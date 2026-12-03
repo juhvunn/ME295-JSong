@@ -86,12 +86,12 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 | agent fixed-topo | D | 2 | 0 % | – | 0.175 | 0.00 | 167.8 | 0 | 253603/24500 | 1.50 |
 | agent fixed-topo | Hand | 3 | 100 % | 2 | 0 | 0.00 | 7.4 | 0 | 18975/1511 | 0.11 |
 | agent fixed-topo | All | 51 | 61 % | 3 | 0 | 0.00 | 39.3 | 0 | 2361702/257025 | 14.59 |
-| random catalog | A | 460 | 21 % | 7 | 0.204 | 7.99 | 5.1 | 0 | 0/0 | 0.00 |
+| random catalog | A | 460 | 21 % | 7 | 0.212 | 7.99 | 5.1 | 0 | 0/0 | 0.00 |
 | random catalog | B | 40 | 0 % | – | 0.541 | 8.90 | 4.9 | 0 | 0/0 | 0.00 |
 | random catalog | C | 20 | 5 % | 6 | 0.549 | 8.60 | 5.0 | 0 | 0/0 | 0.00 |
 | random catalog | D | 80 | 0 % | – | 0.8 | 8.90 | 5.0 | 0 | 0/0 | 0.00 |
-| random catalog | Hand | 120 | 31 % | 5 | 0.121 | 7.41 | 4.8 | 0 | 0/0 | 0.00 |
-| random catalog | All | 720 | 19 % | 6 | 0.297 | 8.06 | 5.0 | 0 | 0/0 | 0.00 |
+| random catalog | Hand | 120 | 31 % | 5 | 0.195 | 7.41 | 4.8 | 0 | 0/0 | 0.00 |
+| random catalog | All | 720 | 19 % | 6 | 0.306 | 8.06 | 5.0 | 0 | 0/0 | 0.00 |
 | random fixed-topo | A | 460 | 18 % | 5 | 0.407 | 0.00 | 4.4 | 0 | 0/0 | 0.00 |
 | random fixed-topo | B | 40 | 0 % | – | 0.611 | 0.00 | 4.5 | 0 | 0/0 | 0.00 |
 | random fixed-topo | C | 20 | 0 % | – | 0.52 | 0.00 | 4.4 | 0 | 0/0 | 0.00 |
@@ -102,6 +102,8 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 | oracle | B | 40 | 38 % | 5 | 0.0995 | 0.00 | 6.5 | 0 | 0/0 | 0.00 |
 | oracle | C | 20 | 50 % | 5 | 0.00646 | 0.00 | 6.4 | 0 | 0/0 | 0.00 |
 | oracle | All | 520 | 61 % | 5 | 0 | 0.00 | 3.6 | 0 | 0/0 | 0.00 |
+
+Median best score: per run, the lowest score among steps whose DC checks pass and whose check reported no error (a DC-failing step never counts as score 0); runs without such a step are left out of the median and counted in brackets.
 
 ## Per target (successes / runs; median sims to success)
 

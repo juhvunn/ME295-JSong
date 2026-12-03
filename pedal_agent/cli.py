@@ -5,6 +5,7 @@ import sys
 from pedal_agent.graph import Agent, RunStore, new_run
 from pedal_agent.llm import FakeLLM
 from pedal_agent.prompts import report_table
+from pedal_agent.router import all_pass
 from pedal_agent.schemas import MetricTarget, RunRecord
 
 
@@ -58,9 +59,11 @@ def print_summary(run: RunRecord, path, out) -> None:
         print(f"  {s.n:>2}. [{s.agent}] {s.action}: {s.title}", file=out)
         for e in s.validation_errors:
             print(f"        rejected: {e}", file=out)
-    best = run.best
+    best = run.design          # last step passing every target and the DC checks, else the best-score step
     if best:
-        print(f"\nBest: step {best.n}, chain {' → '.join(b.block_id for b in best.candidate.chain)}, "
+        how = ("passes every target and the DC checks" if all_pass(best)
+               else "best score; no step passes every target and the DC checks")
+        print(f"\nDesign: step {best.n} ({how}), chain {' → '.join(b.block_id for b in best.candidate.chain)}, "
               f"score {best.report.score:.3g}", file=out)
         for b in best.candidate.chain:
             print(f"  {b.block_id}: {b.params or 'defaults'}", file=out)

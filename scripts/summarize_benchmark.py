@@ -3,7 +3,7 @@
 Outputs in --out (default results/bench_<set>/):
   summary.md            success per method x group (A, B, C, D generated; Hand; All) with run counts, for the
                         full set and the SUBSET view (all methods on exactly the subset targets), plus details
-                        (median sims to success, median best score, topology changes, wall time, flagged runs,
+                        (median sims to success, median best score over DC-valid steps, topology changes, wall time, flagged runs,
                         tokens, cost) and a per-target table
   per_target.csv        successes / runs and median sims to success per target x method
   success_vs_sims.csv   cumulative fraction of runs solved by simulation k = 1..budget, per view x group x method
@@ -25,6 +25,7 @@ import yaml
 
 from pedal_agent.build import load_block
 from pedal_agent.config import REPO_ROOT
+from pedal_agent.router import best_valid_score, checked_steps
 from pedal_agent.schemas import RunRecord
 
 B = REPO_ROOT / "benchmarks"
@@ -201,14 +202,17 @@ def details_table(title, groups, methods):
             if not rs:
                 continue
             ok = [r for r in rs if success(r)]
-            best = [r.best.report.score for r in rs if r.best and r.best.report]
+            best = [v for r in rs if (v := best_valid_score(checked_steps(r))) is not None]
+            no_valid = f" ({len(rs) - len(best)} without a DC-valid step)" if len(best) < len(rs) else ""
             L.append(f"| {SHORT[m]} | {grp} | {len(rs)} | {100 * len(ok) / len(rs):.0f} % | "
-                     f"{fmt(median([r.sims_used for r in ok]))} | {fmt(median(best))} | "
+                     f"{fmt(median([r.sims_used for r in ok]))} | {fmt(median(best))}{no_valid} | "
                      f"{statistics.mean(r.topology_changes for r in rs):.2f} | {fmt(median([wall_s(r) for r in rs]), '.1f')} | "
                      f"{sum(bool(r.placeholder_or_unvalidated) for r in rs)} | "
                      f"{sum(r.input_tokens for r in rs)}/{sum(r.output_tokens for r in rs)} | "
                      f"{sum(r.api_equivalent_cost_usd for r in rs):.2f} |")
-    return L + [""]
+    return L + ["", "Median best score: per run, the lowest score among steps whose DC checks pass and whose check "
+                "reported no error (a DC-failing step never counts as score 0); runs without such a step are left "
+                "out of the median and counted in brackets.", ""]
 
 
 def plot(path, groups, methods, budget, title):

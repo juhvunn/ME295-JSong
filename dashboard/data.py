@@ -34,8 +34,20 @@ def run_files(root: Path | None = None) -> list[Path]:
     return sorted(files)
 
 
+INDEX_VERSION = 2      # bump when index_entry changes, so cached entries are re-read (2: design step, F1)
+
+
+def _all_pass(s: dict) -> bool:
+    """router.all_pass on a raw step dict."""
+    r = s.get("report") or {}
+    res = r.get("results") or []
+    return bool(r.get("dc_ok")) and not r.get("errors") and bool(res) and all(x["status"] == "pass" for x in res)
+
+
 def _best(d: dict) -> dict | None:
-    return next((s for s in d.get("steps", []) if s["n"] == d.get("best_step")), None)
+    """RunRecord.design on the raw JSON: last step that passes every target and the DC checks, else best_step."""
+    passing = [s for s in d.get("steps", []) if _all_pass(s)]
+    return passing[-1] if passing else next((s for s in d.get("steps", []) if s["n"] == d.get("best_step")), None)
 
 
 def index_entry(path: Path) -> dict | None:
@@ -79,7 +91,7 @@ def build_index(root: Path | None = None, cache: Path | None = None) -> list[dic
     new, entries = {}, []
     for p in run_files(root):
         st = p.stat()
-        key, stamp = str(p), [st.st_size, st.st_mtime_ns]
+        key, stamp = str(p), [st.st_size, st.st_mtime_ns, INDEX_VERSION]
         hit = old.get(key)
         e = hit["entry"] if hit and hit["stamp"] == stamp else index_entry(p)
         new[key] = {"stamp": stamp, "entry": e}
@@ -100,11 +112,12 @@ def simulated_steps(run: RunRecord) -> list[Step]:
 
 
 def display_step(run: RunRecord, n: int | None = None) -> Step | None:
-    """The step shown in the centre column: step n, else the best step, else the last simulated one."""
+    """The step shown in the centre column: step n, else run.design (last step passing every target and the DC
+    checks, else the best step), else the last simulated one."""
     steps = simulated_steps(run)
     if n is not None:
         return next((s for s in steps if s.n == n), None)
-    return run.best if run.best and run.best.report else (steps[-1] if steps else None)
+    return run.design if run.design and run.design.report else (steps[-1] if steps else None)
 
 
 ILLUSTRATIVE_BADGE = "Illustrative example - not an experimental result"

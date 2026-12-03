@@ -74,12 +74,12 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 
 | Method | Group | Runs | Success | Median sims to success | Median best score | Mean topology changes | Median wall s | Flagged runs | Tokens in/out | API-equivalent cost USD (no per-token billing) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| random catalog | A | 460 | 17 % | 7 | 0.276 | 8.44 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | A | 460 | 17 % | 7 | 0.312 | 8.44 | 5.2 | 0 | 0/0 | 0.00 |
 | random catalog | B | 40 | 12 % | 8 | 0.399 | 8.75 | 5.2 | 0 | 0/0 | 0.00 |
 | random catalog | C | 20 | 10 % | 10.5 | 0.457 | 9.10 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | D | 80 | 0 % | – | 0.794 | 9.20 | 5.2 | 0 | 0/0 | 0.00 |
-| random catalog | Hand | 120 | 40 % | 5.5 | 0.0463 | 7.26 | 4.8 | 0 | 0/0 | 0.00 |
-| random catalog | All | 720 | 18 % | 7 | 0.323 | 8.36 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | D | 80 | 0 % | – | 0.8 | 9.20 | 5.2 | 0 | 0/0 | 0.00 |
+| random catalog | Hand | 120 | 40 % | 5.5 | 0.101 | 7.26 | 4.8 | 0 | 0/0 | 0.00 |
+| random catalog | All | 720 | 18 % | 7 | 0.34 | 8.36 | 5.2 | 0 | 0/0 | 0.00 |
 | random fixed-topo | A | 460 | 20 % | 6 | 0.301 | 0.00 | 4.7 | 0 | 0/0 | 0.00 |
 | random fixed-topo | B | 40 | 0 % | – | 0.383 | 0.00 | 4.7 | 0 | 0/0 | 0.00 |
 | random fixed-topo | C | 20 | 0 % | – | 0.447 | 0.00 | 4.8 | 0 | 0/0 | 0.00 |
@@ -90,6 +90,8 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 | oracle | B | 40 | 40 % | 6.5 | 0.0322 | 0.00 | 7.1 | 0 | 0/0 | 0.00 |
 | oracle | C | 20 | 50 % | 6.5 | 0.00691 | 0.00 | 6.3 | 0 | 0/0 | 0.00 |
 | oracle | All | 520 | 56 % | 5 | 0 | 0.00 | 4.0 | 0 | 0/0 | 0.00 |
+
+Median best score: per run, the lowest score among steps whose DC checks pass and whose check reported no error (a DC-failing step never counts as score 0); runs without such a step are left out of the median and counted in brackets.
 
 ## Per target (successes / runs; median sims to success)
 

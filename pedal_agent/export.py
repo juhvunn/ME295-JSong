@@ -1,6 +1,6 @@
 """Export an accepted design: exports/<run_id>/{netlist.cir, bom.csv, summary.md, schematic_<n>_<block>.svg/.png}.
 
-Only for runs the human accepted; the exported design is the run's best step (the one shown for review).
+Only for runs the human accepted; the exported design is run.design (the last step that passes every window and the DC checks, else the best step; the one shown for review).
 netlist.cir is the exact netlist the Checker simulated: it is rebuilt from the candidate and must match the
 SHA-256 recorded in that step's CheckReport, otherwise the export is refused (blocks or models changed since).
 bom.csv lists the parts of the simulated signal path, read from the rendered block subcircuits.
@@ -31,7 +31,7 @@ BOM_COLUMNS = ["block_pos", "block_id", "designator", "kind", "value", "setting"
 
 
 class NotExportable(RuntimeError):
-    """The run is not accepted, has no simulated best step, or its netlist cannot be reproduced."""
+    """The run is not accepted, has no simulated design, or its netlist cannot be reproduced."""
 
 
 def exports_dir(store: RunStore) -> Path:
@@ -138,7 +138,7 @@ def schematic_files(chain: list[BlockInstance], net: str) -> tuple[dict[str, byt
 
 def summary_md(run: RunRecord, sha: str, project_name: str | None, schematic_names=(), schematic_notes=(),
                audio_renders=()) -> str:
-    step = run.best
+    step = run.design
     rep = step.report
     measured = {r.name: r for r in rep.results}
     L = [f"# Exported design: {project_name or run.project_id}", "",
@@ -153,7 +153,7 @@ def summary_md(run: RunRecord, sha: str, project_name: str | None, schematic_nam
               f"({', '.join(rep.unvalidated_choices) or 'see model files'}). Do not use it for reported results.**", ""]
     L += ["## Signal chain", "",
           f"Pickup model (R {PICKUP['R']}, L {PICKUP['L']} H, cable {PICKUP['C_cable']}F) → "
-          + " → ".join(f"{i}. `{b.block_id}`" for i, b in enumerate(run.best.candidate.chain, start=1))
+          + " → ".join(f"{i}. `{b.block_id}`" for i, b in enumerate(step.candidate.chain, start=1))
           + f" → {LOAD} load (amp input). Supply {VCC:g} V.", ""]
     for i, b in enumerate(step.candidate.chain, start=1):
         _, meta = load_block(b.block_id)
@@ -195,7 +195,7 @@ def export_run(run_id: str, store: RunStore | None = None, project_name: str | N
     run = store.load(run_id)
     if run.status != "accepted":
         raise NotExportable(f"run {run_id} is {run.status}; only accepted designs are exported")
-    step = run.best
+    step = run.design
     if step is None or step.report is None or not step.report.netlist_sha256:
         raise NotExportable(f"run {run_id} has no simulated design to export")
     net, _ = build_netlist(step.candidate, run.spec.test_signal["f0_hz"], run.spec.test_signal["amp_v"])

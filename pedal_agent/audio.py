@@ -12,7 +12,7 @@ processed.wav are both normalized to out_dbfs for listening; meta.json keeps the
 Aliasing: with oversample 1 (default) the circuit is simulated at the clip's rate, so output content above half the
 sample rate (hard fuzz harmonics) can fold back as aliasing. oversample 2 simulates at twice the rate and low-pass
 filters (scipy resample_poly) back to the clip's rate; measured about 1.5x the render time.
-Cache: <runs>/audio/<run_id>/<clip>/ for the run's best step and the clip file's SHA-256.
+Cache: <runs>/audio/<run_id>/<clip>/ for the run's design (run.design) and the clip file's SHA-256.
 
     python -m pedal_agent.audio synth      # (re)writes the synthetic test clip audio/synthetic_plucks.wav
 """
@@ -111,16 +111,16 @@ def folder(runs_dir: Path, run_id: str, clip: Path) -> Path:
 
 
 def _key(run: RunRecord, clip: Path) -> dict:
-    step = run.best
+    step = run.design
     return {"run_id": run.run_id, "step": step.n, "design_sha256": step.report.netlist_sha256,
             "clip": clip.name, "clip_sha256": sha256(clip)}
 
 
 def rendered(runs_dir: Path, run: RunRecord, clip: Path) -> dict | None:
-    """meta.json of this clip for the run's best step if it is current (same design, same clip file), else None.
+    """meta.json of this clip for the run's design (run.design) if it is current (same design, same clip file), else None.
     A failed render is current too: its meta has an "error"."""
     p = folder(runs_dir, run.run_id, clip) / "meta.json"
-    if run.best is None or run.best.report is None or not p.exists():
+    if run.design is None or run.design.report is None or not p.exists():
         return None
     meta = json.loads(p.read_text(encoding="utf-8"))
     key = _key(run, clip) | {"oversample": oversample()}
@@ -128,7 +128,7 @@ def rendered(runs_dir: Path, run: RunRecord, clip: Path) -> dict | None:
 
 
 def render_clip(runs_dir: Path, run: RunRecord, clip: Path) -> dict:
-    """Simulate one clip through the run's best step; writes dry.wav, processed.wav, meta.json. Returns meta."""
+    """Simulate one clip through the run's design (run.design: last all-pass step, else best); writes dry.wav, processed.wav, meta.json. Returns meta."""
     out = folder(runs_dir, run.run_id, clip)
     out.mkdir(parents=True, exist_ok=True)
     k = oversample()
@@ -141,7 +141,7 @@ def render_clip(runs_dir: Path, run: RunRecord, clip: Path) -> dict:
         buf = io.StringIO()
         np.savetxt(buf, np.c_[t, x], fmt="%.9g")
         t0 = time.perf_counter()
-        r = simulate(design_netlist(run.best.candidate, fs, len(x), k), clip=buf.getvalue(),
+        r = simulate(design_netlist(run.design.candidate, fs, len(x), k), clip=buf.getvalue(),
                      timeout_s=cfg()["timeout_s"])
         render_s = time.perf_counter() - t0
         if not r.ok or not (r.run_dir / "out.txt").exists():

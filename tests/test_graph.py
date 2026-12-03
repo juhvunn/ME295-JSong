@@ -143,7 +143,8 @@ def test_draft_targets_do_not_reach_the_planner(tmp_path):
 def test_old_run_files_without_draft_targets_still_load():
     from pedal_agent.config import REPO_ROOT
     runs = REPO_ROOT / "runs"     # gitignored except runs/example-*.json; local run files too where present
-    for p in sorted(runs.glob("*.json"))[:3] + sorted(runs.glob("example-*.json")):
+    old = [p for p in sorted(runs.glob("2026*.json")) if p.name < "20261201"][:3]   # written before draft_targets
+    for p in old + sorted(runs.glob("example-*.json")):
         run = RunRecord.model_validate_json(p.read_text(encoding="utf-8"))
         assert run.spec is None or run.spec.draft_targets is None
 

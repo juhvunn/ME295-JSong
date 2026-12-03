@@ -255,7 +255,15 @@ class RunRecord(BaseModel):
 
     @property
     def best(self) -> Optional[Step]:
+        """Lowest-score step (what the Planner sees; may fail a DC check). For the design of record use .design."""
         return next((s for s in self.steps if s.n == self.best_step), None)
+
+    @property
+    def design(self) -> Optional[Step]:
+        """Design of record after the agent stops (display, accept, export, audio): the last step that passes
+        every window and the DC checks, else the best step (router.design_step)."""
+        from pedal_agent.router import design_step     # router imports this module
+        return design_step(self)
 
 
 class Project(BaseModel):

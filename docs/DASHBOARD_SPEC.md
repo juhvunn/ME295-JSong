@@ -4,6 +4,8 @@ The dashboard mockup (claude.ai canvas "Pedal Agent Dashboard") is the final
 target. Backend work is "done" when every panel below can be filled from
 `runs/<run_id>.json` (a `RunRecord`, see `schemas.py`) plus the block library.
 
+`design` = `RunRecord.design` (`router.design_step`, 2026-12-02): the last step that passes every target window AND the DC checks, else `best` (lowest score). The dashboard's default step, accept, export and the demo sound use it; the Planner and the stop rules keep `best_step` (frozen agent). `best_step` alone can pick a DC-failing step, because the score covers the windows only.
+
 Rule: the UI only READS run files and calls the five actions in section 3.
 All agent logic lives in the backend and runs (and is testable) without the UI.
 
@@ -16,14 +18,14 @@ Demo sound | Feedback (side by side, equal height; Export design with Feedback),
 | Panel | Field(s) | Producer |
 |---|---|---|
 | Create new project | `Project.name/genre/describe/reference` | UI input |
-| Saved circuits | `projects/*.json`, best `Step` of latest run: `n_pass / len(results)`, chain | store |
-| Selected project header | `Project.name`, `spec.goal_text`, `status`, `best.report.n_pass` | graph |
-| Signal chain | `best.candidate.chain[*].block_id/params` | Planner |
+| Saved circuits | `projects/*.json`, `design` step of latest run: `n_pass / len(results)`, chain | store |
+| Selected project header | `Project.name`, `spec.goal_text`, `status`, `design.report.n_pass` | graph |
+| Signal chain | `design.candidate.chain[*].block_id/params` | Planner |
 | Block schematic | `pedal_agent/schematics/<id>.py` rendered with resolved params, one per block; fitted to the column, full size in an expander, PNG/SVG download | schematic (Phase 4) |
-| Demo sound | every WAV in `audio/` as a clip; Dry/Processed player of the accepted design (best step) from `runs/audio/<run_id>/<clip>/{dry,processed}.wav` + `meta.json`; real output level and the 0.3 V input assumption under the player; Render button for clips not rendered yet | `pedal_agent/audio.py` (Phase 6) |
+| Demo sound | every WAV in `audio/` as a clip; Dry/Processed player of the accepted design (`design` step) from `runs/audio/<run_id>/<clip>/{dry,processed}.wav` + `meta.json`; real output level and the 0.3 V input assumption under the player; Render button for clips not rendered yet | `pedal_agent/audio.py` (Phase 6) |
 | Feedback | appends `Step(action="human_feedback")`, resumes graph; also Accept and Export design | graph, export |
-| Test result: waveform, freq. response | `best.report.plots`; dashboard/charts.py: Vega-Lite charts drawn by the page as SVG, same height (400 px), legend at the top inside the plot, padded y range; two-line subtitles (waveform: actual peaks; response: peak gain and frequency); waveform toggle Normalized (default: each trace scaled to its own peak) / Volts (mV below 1 V) in the waveform column, with an equal-height spacer above the response so both plots align, log x 20 Hz-20 kHz, hover guide line with exact values, width follows the column | Checker |
-| Test result: target table | `spec.targets` + `best.report.results` | Checker |
+| Test result: waveform, freq. response | `design.report.plots`; dashboard/charts.py: Vega-Lite charts drawn by the page as SVG, same height (400 px), legend at the top inside the plot, padded y range; two-line subtitles (waveform: actual peaks; response: peak gain and frequency); waveform toggle Normalized (default: each trace scaled to its own peak) / Volts (mV below 1 V) in the waveform column, with an equal-height spacer above the response so both plots align, log x 20 Hz-20 kHz, hover guide line with exact values, width follows the column | Checker |
+| Test result: target table | `spec.targets` + `design.report.results` | Checker |
 | Design choices | `steps[*].n/action/title/why`; timeline in a fixed-height (400 px) scrolling box that opens at the newest step | Tone Analyst, Planner, human |
 | Component list | `build.render_context(block_id, params)` + `block.yaml` (highlight = keys of `params`); per block, in one fixed-height (400 px) scrolling box | build |
 | Reference models | `blocks/*/block.yaml`: `category, name, character, source` | library |
@@ -49,7 +51,7 @@ Human review points: spec approval, feedback/accept. The graph must pause there
 | `send_feedback(run_id, text)` | appends feedback step, resumes Planner |
 | `accept(run_id)` | `status=accepted`, then starts `render_audio` for every clip (if any) |
 | `export_design(run_id)` | accepted runs only, on the user's click: `exports/<run_id>/` with `netlist.cir` (the exact simulated netlist, SHA-256 checked against the Checker report; refused if it no longer reproduces), `bom.csv` (signal-path parts per block, pots with knob setting), `schematic_<n>_<block>.svg/.png` per block (pedal_agent/schematics, connections checked against the netlist, subcircuit verbatim in `netlist.cir`) and `summary.md` (with the demo-sound input assumption and the output level of each current render); never overwrites (`pedal_agent/export.py`) |
-| `render_audio(run_id, clip=None)` | accepted runs only; a worker under the same one-run lock (task `audio`, so never alongside an agent run's simulations) simulates the clip(s) through the best step: transient at the clip's rate, input from an XSPICE filesource reading a data file that `simulate()` writes (the only file reference the filter allows, audio renders only); cached per design and clip file (SHA-256) |
+| `render_audio(run_id, clip=None)` | accepted runs only; a worker under the same one-run lock (task `audio`, so never alongside an agent run's simulations) simulates the clip(s) through the `design` step: transient at the clip's rate, input from an XSPICE filesource reading a data file that `simulate()` writes (the only file reference the filter allows, audio renders only); cached per design and clip file (SHA-256) |
 
 ## 4. Fixed choices
 
