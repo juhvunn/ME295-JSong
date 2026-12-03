@@ -165,3 +165,16 @@ def test_design_step_scan_counts_dc_failing_best_and_moved_design(tmp_path):
         (tmp_path / f"{name}.json").write_text(run.model_dump_json(), encoding="utf-8")
     n, dc_best, moved = design_step_scan.scan(tmp_path)
     assert n == 3 and sum(dc_best.values()) == 2 and sum(moved.values()) == 1    # c: no all-pass step, design = best
+
+
+def test_accept_warning_and_note_at_review2():
+    run = make_run((0.69, ("low", "pass"), True), (0.0, ("pass", "pass"), False), accepted=False)
+    assert run.design.n == 4                                               # no all-pass step: DC-failing best
+    w = data.accept_warning(run)
+    assert w.startswith("Step 4, the design Accept would take, fails a DC check") and DC_ERR in w
+    assert data.accept_note(run, 3) == ("Accept and the preview sound use step 4 (the design of record), "
+                                        "not the step shown (3).") and data.accept_note(run, 4) is None
+    ok = make_run(*PROMPT3, accepted=False)                                # step 5 passes everything
+    assert data.accept_warning(ok) is None and data.accept_note(ok, 4).startswith("Accept and the preview sound use step 5")
+    done = make_run((0.0, ("pass", "pass"), False))                        # accepted: no review-2 messages
+    assert data.accept_warning(done) is None and data.accept_note(done, 1) is None

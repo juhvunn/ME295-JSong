@@ -174,3 +174,36 @@ def test_accept_starts_the_render(clips, tmp_path, monkeypatch):
     monkeypatch.setattr(actions, "render_audio", lambda rid, store=None: calls.append(rid))
     actions.accept(run.run_id, store=store)
     assert calls == [run.run_id] and actions.active(store) is None
+
+
+# ---------- F4: preview at review #2 (same render path and cache as after accept) ----------
+def test_preview_audio_needs_review2_and_uses_the_render_worker(clips, tmp_path, monkeypatch):
+    store = RunStore(tmp_path / "runs")
+    run = example_run("accepted")
+    store.save(run)
+    with pytest.raises(actions.WrongState):
+        actions.preview_audio(run.run_id, store=store)
+    run.status = "awaiting_feedback"
+    store.save(run)
+    tone(clips / "riff.wav")
+    started = []
+    monkeypatch.setattr(actions, "_start", lambda s, rid, args, task="agent": started.append((rid, args, task)))
+    actions.preview_audio(run.run_id, "riff.wav", store=store)
+    assert started == [(run.run_id, ["audio", run.run_id, "--runs-dir", str(store.dir), "--clip", "riff.wav"], "audio")]
+
+
+def test_preview_is_the_render_accept_would_give_and_leaves_the_run_unchanged(clips, tmp_path):
+    store = RunStore(tmp_path / "runs")
+    run = example_run("awaiting_feedback")
+    store.save(run)
+    path = store.dir / f"{run.run_id}.json"
+    before = path.read_bytes()
+    clip = tone(clips / "riff.wav", seconds=0.5)
+    actions._acquire(store, run.run_id, pid=os.getpid(), task="audio")    # as preview_audio's worker holds it
+    assert actions.work_audio(store, run.run_id, ["riff.wav"]) == 0 and actions.active(store) is None
+    assert path.read_bytes() == before                                      # run state untouched
+    meta = json.loads((audio.folder(store.dir, run.run_id, clip) / "meta.json").read_text(encoding="utf-8"))
+    assert "error" not in meta and meta["step"] == run.design.n
+    run.status = "accepted"                                                 # after accept: the preview is current,
+    assert audio.rendered(store.dir, run, clip) == meta                     # so render_all does not render it again
+    assert audio.render_all(store.dir, run, ["riff.wav"]) == []

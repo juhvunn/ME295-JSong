@@ -120,7 +120,28 @@ def display_step(run: RunRecord, n: int | None = None) -> Step | None:
     return run.design if run.design and run.design.report else (steps[-1] if steps else None)
 
 
-ILLUSTRATIVE_BADGE = "Illustrative example - not an experimental result"
+def accept_warning(run: RunRecord) -> str | None:
+    """Review #2: warning next to Accept when the design that Accept would take (run.design) fails a DC check
+    or its check reported an error. A warning only: accepting stays allowed."""
+    d = run.design
+    if run.status != "awaiting_feedback" or d is None or d.report is None:
+        return None
+    if d.report.dc_ok and not d.report.errors:
+        return None
+    return (f"Step {d.n}, the design Accept would take, fails a DC check: {'; '.join(d.report.errors) or 'DC not OK'}. "
+            "No step of this run passes every target and the DC checks. You can still accept it, but the circuit "
+            "may not be biased as intended.")
+
+
+def accept_note(run: RunRecord, shown_n: int | None) -> str | None:
+    """Review #2: when another step is shown, say which step Accept (and the preview sound) use."""
+    d = run.design
+    if run.status != "awaiting_feedback" or d is None or shown_n is None or shown_n == d.n:
+        return None
+    return f"Accept and the preview sound use step {d.n} (the design of record), not the step shown ({shown_n})."
+
+
+ILLUSTRATIVE_BADGE ="Illustrative example - not an experimental result"
 
 
 def is_illustrative(run_id: str) -> bool:

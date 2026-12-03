@@ -164,6 +164,7 @@ def accepted_with_clip(monkeypatch, tmp_path):
     wavfile.write(clips / "di_riff.wav", 48000, (np.sin(np.arange(48000) / 20) * 9000).astype(np.int16))
     at, store, _, calls = live_app(monkeypatch, tmp_path)
     monkeypatch.setattr(actions, "render_audio", lambda *a, **k: calls.append(("render_audio", a, k)))
+    monkeypatch.setattr(actions, "preview_audio", lambda *a, **k: calls.append(("preview_audio", a, k)))
     run = data.load_run(next(REPO_ROOT.glob("runs/example-jazz-christmas*.json")))
     run.run_id, run.status = "20261118-jazz-accepted", "accepted"
     store.save(run)
@@ -192,11 +193,57 @@ def test_demo_sound_offers_render_then_plays_with_level_and_assumption(monkeypat
     assert "about 1 V" in captions
 
 
-def test_demo_sound_waits_for_acceptance(monkeypatch, tmp_path):
+def fake_render(store, run, clip, audio, peak=0.05):
+    """What the audio worker would have written for this run's design and clip."""
+    out = audio.folder(store.dir, run.run_id, clip)
+    out.mkdir(parents=True, exist_ok=True)
+    for f in ("dry.wav", "processed.wav"):
+        (out / f).write_bytes(clip.read_bytes())
+    meta = audio._key(run, clip) | {"input_peak_v": 0.3, "out_dbfs": -1.0, "oversample": 1, "fs": 48000,
+                                    "seconds": 1.0, "output_peak_v": peak}
+    (out / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+
+def test_review2_offers_a_preview_sound_before_accept(monkeypatch, tmp_path):
     at, store, run, calls, audio, clip = accepted_with_clip(monkeypatch, tmp_path)
-    run.status = "awaiting_feedback"
+    run.status, run.stop_reason = "awaiting_feedback", "all_pass"
     store.save(run)
     at.run()
     assert not at.exception, at.exception
-    assert "The demo sound is rendered when the design is accepted." in [c.value for c in at.caption]
-    assert not at.get("audio") and not [b for b in at.button if "demo sound" in b.label]
+    assert not at.get("audio") and not [b for b in at.button if b.label == "Render demo sound"]
+    next(b for b in at.button if b.label == "Preview sound before accept").click().run()
+    assert calls[-1][0] == "preview_audio" and calls[-1][1] == (run.run_id, "di_riff.wav")
+    fake_render(store, run, clip, audio)
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert len(at.get("audio")) == 1 and not [b for b in at.button if b.label == "Preview sound before accept"]
+    captions = " ".join(c.value for c in at.caption)
+    assert f"Sound of step {run.design.n} (preview of the design for review, not accepted yet)" in captions
+    assert not next(b for b in at.button if b.label == "Accept design").disabled
+
+
+def test_running_run_offers_no_sound(monkeypatch, tmp_path):
+    at, store, run, calls, audio, clip = accepted_with_clip(monkeypatch, tmp_path)
+    run.status = "running"
+    store.save(run)
+    at.run()
+    assert not at.exception, at.exception
+    assert "The demo sound is rendered at review #2 (preview) or when the design is accepted." in [c.value for c in at.caption]
+    assert not at.get("audio") and not [b for b in at.button if "sound" in b.label]
+
+
+def test_accept_warns_but_allows_a_dc_failing_design(monkeypatch, tmp_path):
+    at, store, run, calls, audio, clip = accepted_with_clip(monkeypatch, tmp_path)
+    run.status, run.stop_reason = "awaiting_feedback", "budget"
+    for s in run.steps:                                   # every simulated step fails DC: no all-pass step
+        if s.report is not None:
+            s.report.dc_ok, s.report.errors = False, ["DC c2=1.07 V outside [2.0, 7.0]"]
+    store.save(run)
+    at.run()
+    assert not at.exception, at.exception
+    warn = [w.value for w in at.warning if "the design Accept would take" in w.value]
+    assert len(warn) == 1 and "DC c2=1.07 V outside [2.0, 7.0]" in warn[0]
+    accept = next(b for b in at.button if b.label == "Accept design")
+    assert not accept.disabled
+    accept.click().run()
+    assert calls[-1][0] == "accept"

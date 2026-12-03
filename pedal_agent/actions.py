@@ -249,6 +249,19 @@ def render_audio(run_id: str, clip: str | None = None, store: RunStore | None = 
     process under the one-run lock (pedal_agent/audio.py; cached in runs/audio/<run_id>/<clip>/)."""
     store = store or RunStore()
     _need(store, run_id, "accepted")
+    _render(store, run_id, clip)
+
+
+def preview_audio(run_id: str, clip: str | None = None, store: RunStore | None = None) -> None:
+    """Preview at review #2 (run awaiting feedback): the demo sound of the design shown for review (run.design),
+    before accept. Same render path, lock and cache as render_audio, so the files are exactly what accept would
+    give (accept then skips clips already current). Changes nothing in the run file."""
+    store = store or RunStore()
+    _need(store, run_id, "awaiting_feedback")
+    _render(store, run_id, clip)
+
+
+def _render(store: RunStore, run_id: str, clip: str | None) -> None:
     names = [c.name for c in audio.clips()]
     if clip is not None and clip not in names:
         raise ValueError(f"no clip {clip!r} in {audio.clips_dir()}")
@@ -265,7 +278,7 @@ def main(argv=None) -> int:
     w.add_argument("--llm", choices=["real", "fake"], default="real")
     w.add_argument("--runs-dir")
     w.add_argument("--answer", default="{}")
-    a = sub.add_parser("audio", help="internal: render demo sounds of an accepted run")
+    a = sub.add_parser("audio", help="internal: render demo sounds (accepted run, or preview at review #2)")
     a.add_argument("run_id")
     a.add_argument("--runs-dir")
     a.add_argument("--clip", action="append")

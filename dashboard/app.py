@@ -106,29 +106,32 @@ def show_schematic(pos: int, block_id: str, params: dict, n: int) -> None:
 
 
 def show_demo_sound(run, step, live: bool, working: bool) -> None:
-    """Clip selector and Dry/Processed player for the accepted design (pedal_agent/audio.py, cached renders)."""
+    """Clip selector and Dry/Processed player for the design of record (run.design; pedal_agent/audio.py, cached
+    renders): after accept, or as a preview at review #2 (same render path and cache)."""
     files = {c.name: c for c in audio.clips()}
     if not files:
         st.caption(f"No clips yet: put a mono WAV (44.1 or 48 kHz) in {audio.clips_dir()}.")
         return
     clip = files[st.selectbox("Clip", list(files), format_func=lambda n: Path(n).stem.replace("_", " "), key="clip")]
-    meta = audio.rendered(STORE.dir, run, clip) if run.status == "accepted" else None
-    if run.status != "accepted":
-        st.caption("The demo sound is rendered when the design is accepted.")
+    review = run.status == "awaiting_feedback" and live
+    meta = audio.rendered(STORE.dir, run, clip) if run.status == "accepted" or review else None
+    if run.status != "accepted" and not review:
+        st.caption("The demo sound is rendered at review #2 (preview) or when the design is accepted.")
     elif working and BUSY.get("task") == "audio":
         st.caption("Rendering demo sound…")
     elif meta is None or "error" in meta:
         if meta:
             st.error(f"Render failed: {meta['error']}")
-        if st.button("Render demo sound" if meta is None else "Render again", disabled=bool(BUSY) or not live,
-                     width="stretch"):
-            do(actions.render_audio, run.run_id, clip.name, store=STORE)
+        label = ("Preview sound before accept" if review else "Render demo sound") if meta is None else "Render again"
+        if st.button(label, disabled=bool(BUSY) or not live, width="stretch"):
+            do(actions.preview_audio if review else actions.render_audio, run.run_id, clip.name, store=STORE)
             st.rerun()
     else:
         sig = st.segmented_control("Signal", ["Dry", "Processed"], default="Processed", key="signal") or "Processed"
         st.audio((audio.folder(STORE.dir, run.run_id, clip) / f"{sig.lower()}.wav").read_bytes(), format="audio/wav")
+        what = "preview of the design for review, not accepted yet" if review else "the accepted design"
         st.caption(f"Real level: {audio.level_text(meta)}."
-                   + (f" Sound of step {meta['step']} (the accepted design)." if meta["step"] != step.n else ""))
+                   + (f" Sound of step {meta['step']} ({what})." if meta["step"] != step.n or review else ""))
     st.caption(audio.assumption_text())
 
 
@@ -318,6 +321,10 @@ with center:
         st.markdown("**Feedback**")
         can = live and run.status == "awaiting_feedback" and not BUSY
         text = st.text_area("Tell the Planner what to change", disabled=not can, height=80, key=f"fb-{run.run_id}")
+        if live and (warn := data.accept_warning(run)):
+            st.warning(warn, icon="⚠️")
+        if live and (note := data.accept_note(run, step.n)):
+            st.caption(note)
         b1, b2 = st.columns(2)
         if b1.button("Send to Planner", disabled=not can, width="stretch"):
             do(actions.send_feedback, run.run_id, text, llm=LLM, store=STORE)

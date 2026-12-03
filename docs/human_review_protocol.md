@@ -44,7 +44,9 @@ run file keeps the Tone Analyst's draft (`spec.draft_targets`) next to the appro
 (`spec.targets`), from 2026-12-01 on.
 
 **Review #2 (after the agent stops).** Look at the result as you would for a real design: Test result,
-schematics, demo sound. Accept if you would build it; otherwise give feedback in your own words. Stop at
+schematics, demo sound. From 2026-12-02 (F4) the dashboard can render the demo sound at this
+pause ("Preview sound before accept") and warns next to Accept when the design fails a DC check; the
+sessions of 2026-12-01 (prompts 1-3) did not have this (see LOG.md). Accept if you would build it; otherwise give feedback in your own words. Stop at
 the round cap R: after R feedback rounds, the run's review ends with the next decision (accept, or leave it
 open and note that the cap was reached). Feedback text is stored in the run file
 (`human_feedback` steps) and goes into the summary tables.
