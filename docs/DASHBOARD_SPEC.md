@@ -6,6 +6,8 @@ target. Backend work is "done" when every panel below can be filled from
 
 `design` = `RunRecord.design` (`router.design_step`, 2026-12-02): the last step that passes every target window AND the DC checks, else `best` (lowest score). The dashboard's default step, accept, export and the demo sound use it; the Planner and the stop rules keep `best_step` (frozen agent). `best_step` alone can pick a DC-failing step, because the score covers the windows only.
 
+`reason` (all review actions): the reviewer's optional free text, stored on the human step (`Step.reason`), never sent to the LLM. `create_project` records the session listening clip (`config.yaml audio.default_clip`) in `RunRecord.review_clip`.
+
 Rule: the UI only READS run files and calls the five actions in section 3.
 All agent logic lives in the backend and runs (and is testable) without the UI.
 
@@ -47,9 +49,10 @@ Human review points: spec approval, feedback/accept. The graph must pause there
 | Action | Effect |
 |---|---|
 | `create_project(name, genre, describe, reference)` | writes `Project`, starts run → Tone Analyst → `awaiting_spec_approval`; refused while another run is active (one active run at a time, simple lock) |
-| `approve_spec(run_id, edited_targets=None)` | stores approved `TargetSpec` and keeps the Tone Analyst's draft in `spec.draft_targets` (record keeping for the review evaluation, never sent to the Planner), resumes graph |
-| `send_feedback(run_id, text)` | appends feedback step, resumes Planner |
-| `accept(run_id)` | `status=accepted`, then starts `render_audio` for every clip (if any) |
+| `approve_spec(run_id, edited_targets=None, reason=None)` | stores approved `TargetSpec` and keeps the Tone Analyst's draft in `spec.draft_targets` (record keeping for the review evaluation, never sent to the Planner), resumes graph |
+| `send_feedback(run_id, text, reason=None)` | appends feedback step, resumes Planner |
+| `stop_review(run_id, reason=None)` | review #2: ends the run without accepting (`status=stopped`, `stop_reason=human_review`); no LLM call |
+| `accept(run_id, reason=None)` | `status=accepted`, then starts `render_audio` for every clip (if any) |
 | `export_design(run_id)` | accepted runs only, on the user's click: `exports/<run_id>/` with `netlist.cir` (the exact simulated netlist, SHA-256 checked against the Checker report; refused if it no longer reproduces), `bom.csv` (signal-path parts per block, pots with knob setting), `schematic_<n>_<block>.svg/.png` per block (pedal_agent/schematics, connections checked against the netlist, subcircuit verbatim in `netlist.cir`) and `summary.md` (with the demo-sound input assumption and the output level of each current render); never overwrites (`pedal_agent/export.py`) |
 | `preview_audio(run_id, clip=None)` | runs awaiting feedback (review #2) only: same worker, lock, render path and cache as `render_audio`, so the preview files are exactly what accept gives (accept then skips clips already current); the run file is not changed |
 | `render_audio(run_id, clip=None)` | accepted runs only; a worker under the same one-run lock (task `audio`, so never alongside an agent run's simulations) simulates the clip(s) through the `design` step: transient at the clip's rate, input from an XSPICE filesource reading a data file that `simulate()` writes (the only file reference the filter allows, audio renders only); cached per design and clip file (SHA-256) |

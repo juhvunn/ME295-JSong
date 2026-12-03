@@ -264,6 +264,7 @@ with center:
                                     column_config={"lo": st.column_config.NumberColumn("lo", format="%g"),
                                                    "hi": st.column_config.NumberColumn("hi", format="%g")})
             st.caption("Edit lo/hi if needed (empty = no bound), then approve. The agent starts designing after approval.")
+            reason1 = st.text_input("Reason (optional; kept in the review record, never sent to the agent)", key=f"r1-{run.run_id}")
             a1, a2 = st.columns(2)
             if a1.button("Approve targets", type="primary", width="stretch", disabled=bool(BUSY)):
                 targets = None
@@ -271,10 +272,10 @@ with center:
                     targets = [t.model_dump(mode="json") | {"lo": None if pd.isna(r.lo) else float(r.lo),
                                                             "hi": None if pd.isna(r.hi) else float(r.hi)}
                                for t, r in zip(run.spec.targets, edited.itertuples())]
-                do(actions.approve_spec, run.run_id, targets, llm=LLM, store=STORE)
+                do(actions.approve_spec, run.run_id, targets, llm=LLM, store=STORE, reason=reason1)
                 st.rerun()
             if a2.button("Reject", width="stretch", disabled=bool(BUSY)):
-                do(actions.reject_spec, run.run_id, llm=LLM, store=STORE)
+                do(actions.reject_spec, run.run_id, llm=LLM, store=STORE, reason=reason1)
                 st.rerun()
     default = data.display_step(run)
     if not steps:
@@ -321,17 +322,23 @@ with center:
         st.markdown("**Feedback**")
         can = live and run.status == "awaiting_feedback" and not BUSY
         text = st.text_area("Tell the Planner what to change", disabled=not can, height=80, key=f"fb-{run.run_id}")
+        reason2 = st.text_input("Reason (optional; kept in the review record, never sent to the agent)", disabled=not can, key=f"r2-{run.run_id}-{len(run.steps)}")
         if live and (warn := data.accept_warning(run)):
             st.warning(warn, icon="⚠️")
         if live and (note := data.accept_note(run, step.n)):
             st.caption(note)
-        b1, b2 = st.columns(2)
+        b1, b2, b3 = st.columns(3)
         if b1.button("Send to Planner", disabled=not can, width="stretch"):
-            do(actions.send_feedback, run.run_id, text, llm=LLM, store=STORE)
+            do(actions.send_feedback, run.run_id, text, llm=LLM, store=STORE, reason=reason2)
             st.rerun()
         if b2.button("Accept design", disabled=not can, width="stretch"):
-            do(actions.accept, run.run_id, store=STORE)
+            do(actions.accept, run.run_id, store=STORE, reason=reason2)
             st.rerun()
+        if b3.button("Stop without accepting", disabled=not can, width="stretch"):
+            do(actions.stop_review, run.run_id, store=STORE, reason=reason2)
+            st.rerun()
+        if live and run.review_clip:
+            st.caption(f"Session listening clip: {run.review_clip['file']} (SHA-256 {run.review_clip['sha256'][:12]}…)")
         if not live:
             st.caption("Read-only: " + ("benchmark run." if run.benchmark else "illustrative example."))
         elif run.status == "accepted":

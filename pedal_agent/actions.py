@@ -172,8 +172,10 @@ def create_project(name: str, genre: str | None, describe: str, reference: str |
     if not goal:
         raise ValueError("describe the tone first")
     from pedal_agent.cli import make_llm as cli_make_llm
+    clip = audio.default_clip_record()           # fails early if the configured session clip is missing or changed
     probe = cli_make_llm(llm)                     # fails early (e.g. no token) before anything is written
     run = new_run(goal, probe, genre=genre or None)
+    run.review_clip = clip                        # record keeping only (human-review sessions)
     pdir = projects_dir(store)
     project_id = slug(name or goal)
     path = pdir / f"{project_id}.json"
@@ -195,38 +197,53 @@ def _need(store: RunStore, run_id: str, status: str):
     return run
 
 
+def _reason(reason: str | None) -> dict:
+    """The reviewer's optional reason, stored on the human step (Step.reason); never sent to the LLM."""
+    return {"reason": reason.strip()} if reason and reason.strip() else {}
+
+
 def approve_spec(run_id: str, edited_targets: list[dict] | None = None, llm: str = "real",
-                 store: RunStore | None = None) -> None:
+                 store: RunStore | None = None, reason: str | None = None) -> None:
     store = store or RunStore()
     _need(store, run_id, "awaiting_spec_approval")
-    answer = {"action": "approve"} | ({"targets": edited_targets} if edited_targets is not None else {})
+    answer = {"action": "approve"} | ({"targets": edited_targets} if edited_targets is not None else {}) | _reason(reason)
     _spawn(store, run_id, "resume", answer, llm)
 
 
-def reject_spec(run_id: str, why: str = "", llm: str = "real", store: RunStore | None = None) -> None:
+def reject_spec(run_id: str, why: str = "", llm: str = "real", store: RunStore | None = None,
+                reason: str | None = None) -> None:
     store = store or RunStore()
     _need(store, run_id, "awaiting_spec_approval")
-    _spawn(store, run_id, "resume", {"action": "reject", "why": why}, llm)
+    _spawn(store, run_id, "resume", {"action": "reject", "why": why} | _reason(reason), llm)
 
 
-def send_feedback(run_id: str, text: str, llm: str = "real", store: RunStore | None = None) -> None:
+def send_feedback(run_id: str, text: str, llm: str = "real", store: RunStore | None = None,
+                  reason: str | None = None) -> None:
     store = store or RunStore()
     _need(store, run_id, "awaiting_feedback")
     if not text.strip():
         raise ValueError("feedback text is empty")
-    _spawn(store, run_id, "resume", {"action": "feedback", "text": text.strip()}, llm)
+    _spawn(store, run_id, "resume", {"action": "feedback", "text": text.strip()} | _reason(reason), llm)
 
 
-def accept(run_id: str, llm: str = "real", store: RunStore | None = None) -> None:
+def accept(run_id: str, llm: str = "real", store: RunStore | None = None, reason: str | None = None) -> None:
     """status = accepted (no LLM call; runs in this process under the lock), then demo sounds render in a worker."""
     store = store or RunStore()
     _need(store, run_id, "awaiting_feedback")
     _acquire(store, run_id, pid=os.getpid())
-    work(store, run_id, "resume", {"action": "accept"}, "fake")   # the accept path makes no LLM call
+    work(store, run_id, "resume", {"action": "accept"} | _reason(reason), "fake")   # the accept path makes no LLM call
     try:
         render_audio(run_id, store=store)             # there is always a clip: the synthetic one is generated
     except Busy:                                      # another run took the lock first: render later from the page
         pass
+
+
+def stop_review(run_id: str, store: RunStore | None = None, reason: str | None = None) -> None:
+    """Review #2: end the run without accepting (status stopped, stop_reason human_review); no LLM call, no render."""
+    store = store or RunStore()
+    _need(store, run_id, "awaiting_feedback")
+    _acquire(store, run_id, pid=os.getpid())
+    work(store, run_id, "resume", {"action": "stop"} | _reason(reason), "fake")
 
 
 def export_folder(run_id: str, store: RunStore | None = None) -> Path:

@@ -72,7 +72,7 @@ def live_app(monkeypatch, tmp_path, status=None):
         run.status = status
         store.save(run)
     calls = []
-    for name in ("create_project", "approve_spec", "reject_spec", "send_feedback", "accept"):
+    for name in ("create_project", "approve_spec", "reject_spec", "send_feedback", "accept", "stop_review"):
         monkeypatch.setattr(actions, name, lambda *a, _n=name, **k: calls.append((_n, a, k)) or "new-run-id")
     return AppTest.from_file(APP, default_timeout=60), store, run, calls
 
@@ -83,8 +83,10 @@ def test_spec_approval_panel_calls_approve(monkeypatch, tmp_path):
     at.run()
     assert not at.exception, at.exception
     assert any("Approve the target spec" in m.value for m in at.markdown)
+    at.text_input(key=f"r1-{run.run_id}").input("windows look right for a warm tone")
     next(b for b in at.button if b.label == "Approve targets").click().run()
-    assert calls == [("approve_spec", (run.run_id, None), {"llm": "fake", "store": calls[0][2]["store"]})]
+    assert calls == [("approve_spec", (run.run_id, None), {"llm": "fake", "store": calls[0][2]["store"],
+                                                          "reason": "windows look right for a warm tone"})]
 
 
 def test_create_form_calls_create_project_and_lock_disables_it(monkeypatch, tmp_path):
@@ -247,3 +249,16 @@ def test_accept_warns_but_allows_a_dc_failing_design(monkeypatch, tmp_path):
     assert not accept.disabled
     accept.click().run()
     assert calls[-1][0] == "accept"
+
+def test_review2_reason_and_stop_without_accepting(monkeypatch, tmp_path):
+    at, store, run, calls, audio, clip = accepted_with_clip(monkeypatch, tmp_path)
+    run.status, run.stop_reason = "awaiting_feedback", "all_pass"
+    run.review_clip = {"file": "di_riff.wav", "sha256": "ab" * 32}
+    store.save(run)
+    at.run()
+    assert not at.exception, at.exception
+    assert any("Session listening clip: di_riff.wav" in c.value for c in at.caption)
+    at.text_input(key=f"r2-{run.run_id}-{len(run.steps)}").input("too thin on the low strings")
+    next(b for b in at.button if b.label == "Stop without accepting").click().run()
+    assert calls[-1] == ("stop_review", (run.run_id,), {"store": calls[-1][2]["store"],
+                                                        "reason": "too thin on the low strings"})

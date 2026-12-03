@@ -53,10 +53,32 @@ def clips_dir() -> Path:
 
 
 def clips() -> list[Path]:
-    """Every WAV in the clips folder; the synthetic test clip is generated there first if it is missing."""
+    """Every WAV in the clips folder, the default clip (config audio.default_clip) first; the synthetic test clip
+    is generated there first if it is missing."""
     if not (clips_dir() / SYNTH_NAME).exists():
         synth(clips_dir() / SYNTH_NAME)
-    return sorted(p for p in clips_dir().glob("*") if p.suffix.lower() == ".wav")
+    first = cfg().get("default_clip")
+    return sorted((p for p in clips_dir().glob("*") if p.suffix.lower() == ".wav"), key=lambda p: (p.name != first, p.name))
+
+
+def default_clip() -> Path | None:
+    """The clip fixed for human-review sessions: config audio.default_clip (a file name in the clips folder), checked
+    against audio.default_clip_sha256. None if not configured; ClipError if the file is missing or changed."""
+    name, want = cfg().get("default_clip"), cfg().get("default_clip_sha256")
+    if not name:
+        return None
+    path = clips_dir() / name
+    if not path.is_file():
+        raise ClipError(f"default clip {name} not found in {clips_dir()}")
+    if not want or sha256(path) != want:
+        raise ClipError(f"default clip {name}: SHA-256 differs from config audio.default_clip_sha256")
+    return path
+
+
+def default_clip_record() -> dict | None:
+    """{"file", "sha256"} of the default clip for RunRecord.review_clip, or None if not configured."""
+    path = default_clip()
+    return None if path is None else {"file": path.name, "sha256": sha256(path)}
 
 
 def oversample() -> int:

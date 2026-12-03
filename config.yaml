@@ -35,6 +35,11 @@ ngspice:
 audio:
   # Demo sound (Phase 6, pedal_agent/audio.py): every mono WAV in audio/ is a clip.
   clips_dir: "audio"
+  # Human-review sessions: the fixed listening clip (a file name in clips_dir) and its SHA-256. When set, it is
+  # listed first, recorded in each new project's run (RunRecord.review_clip), and project creation is refused if
+  # the file is missing or changed. null = not set (docs/human_review_prompts_s2.md).
+  default_clip: null
+  default_clip_sha256: null
   clip_s: 8                           # seconds used from each clip (8 s clip: TS-808 6.6 s, 3-block chain 9.8 s render)
   input_peak_v: 0.3                   # clip peak as EMF at the pickup (same as the test sine; hard picking ~1 V)
   out_dbfs: -1.0                      # dry and processed WAVs are normalized to this peak for listening

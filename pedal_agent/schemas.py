@@ -166,6 +166,10 @@ class Step(BaseModel):
     warnings: list[str] = Field(default_factory=list)            # e.g. E-series snapping, chain order
     duplicate_of: Optional[int] = None  # Step.n of an identical, already checked candidate (sim skipped)
     llm: Optional[LLMUsage] = None
+    # Human review steps only: the reviewer's optional free-text reason for the decision (review #1 approve/reject,
+    # review #2 feedback/accept/stop). Record keeping for the human-review study; never sent to the LLM
+    # (prompts.py reads only `why` of human_feedback steps, which is the feedback itself).
+    reason: Optional[str] = None
     at: datetime = Field(default_factory=now)
 
 
@@ -209,6 +213,9 @@ class RunRecord(BaseModel):
     price_in_per_mtok: float = 0.0      # USD per million tokens, copied from config.yaml at run start
     price_out_per_mtok: float = 0.0
     audio: Optional[dict] = None        # {"clip": ..., "dry": path, "processed": path}
+    # Human-review sessions: the listening clip fixed for the session ({"file": name, "sha256": ...}), copied from
+    # config.yaml audio.default_clip when the project is created. Record keeping only; never sent to the LLM.
+    review_clip: Optional[dict] = None
 
     @computed_field
     @property

@@ -193,7 +193,8 @@ def build_graph(llm: LLM, store: RunStore, checkpointer, router_cfg: RouterConfi
         if run.spec.draft_targets is None:      # record keeping only: keep the draft the human reviewed
             run.spec.draft_targets = [t.model_copy() for t in run.spec.targets]
         if answer.get("action") == "reject":
-            add_step(run, agent="human", action="stop", title="Target spec rejected", why=answer.get("why", ""))
+            add_step(run, agent="human", action="stop", title="Target spec rejected", why=answer.get("why", ""),
+                     reason=answer.get("reason"))
             run.status, run.stop_reason = "stopped", "human_review"
             return commit(run, "end")
         edited = answer.get("targets") is not None
@@ -201,7 +202,8 @@ def build_graph(llm: LLM, store: RunStore, checkpointer, router_cfg: RouterConfi
             run.spec.targets = [MetricTarget.model_validate(t) for t in answer["targets"]]
         run.spec.approved, run.spec.approved_at = True, now()
         add_step(run, agent="human", action="human_approve_spec",
-                 title="Target spec approved" + (" (edited)" if edited else ""), why=answer.get("why", ""))
+                 title="Target spec approved" + (" (edited)" if edited else ""), why=answer.get("why", ""),
+                 reason=answer.get("reason"))
         run.status = "running"
         return commit(run, "planner")
 
@@ -261,10 +263,17 @@ def build_graph(llm: LLM, store: RunStore, checkpointer, router_cfg: RouterConfi
         answer = interrupt({"kind": "feedback", "run_id": run.run_id, "stop_reason": run.stop_reason,
                             "best_step": run.best_step})
         if answer.get("action") == "accept":
-            add_step(run, agent="human", action="human_accept", title="Design accepted", why=answer.get("why", ""))
+            add_step(run, agent="human", action="human_accept", title="Design accepted", why=answer.get("why", ""),
+                     reason=answer.get("reason"))
             run.status, run.stop_reason = "accepted", "human_accept"
             return commit(run, "end")
-        add_step(run, agent="human", action="human_feedback", title="Feedback", why=answer["text"])
+        if answer.get("action") == "stop":      # review #2: end without accepting (human decision, no LLM call)
+            add_step(run, agent="human", action="stop", title="Stopped without accepting", why="",
+                     reason=answer.get("reason"))
+            run.status, run.stop_reason = "stopped", "human_review"
+            return commit(run, "end")
+        add_step(run, agent="human", action="human_feedback", title="Feedback", why=answer["text"],
+                 reason=answer.get("reason"))
         run.sim_budget += rcfg.feedback_extra_sims
         run.status, run.stop_reason = "running", None
         return commit(run, "planner")
