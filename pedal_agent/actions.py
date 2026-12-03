@@ -24,6 +24,8 @@ from pedal_agent.config import REPO_ROOT
 from pedal_agent.graph import Agent, RunStore, new_run, slug
 from pedal_agent.schemas import Project
 
+FAKE_MODEL_ID = "fake"                 # FakeLLM.model_id: runs created with it get a fake- run id
+
 LOCK_NAME = "active_run.lock"
 START_GRACE_S = 60                  # a lock still without a worker pid after this is stale
 
@@ -176,6 +178,8 @@ def create_project(name: str, genre: str | None, describe: str, reference: str |
     probe = cli_make_llm(llm)                     # fails early (e.g. no token) before anything is written
     run = new_run(goal, probe, genre=genre or None)
     run.review_clip = clip                        # record keeping only (human-review sessions)
+    if probe.model_id == FAKE_MODEL_ID:            # FakeLLM demo: marked so it is never counted as session data
+        run.run_id = f"fake-{run.run_id}"
     pdir = projects_dir(store)
     project_id = slug(name or goal)
     path = pdir / f"{project_id}.json"

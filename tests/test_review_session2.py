@@ -64,7 +64,7 @@ def test_review_summary_reports_pass_vs_accept_and_reasons(stopped, tmp_path):
     store_dir = tmp_path / "in"
     store_dir.mkdir()
     (store_dir / f"{run.run_id}.json").write_text(run.model_dump_json(), encoding="utf-8")
-    assert R.main([str(store_dir), "--out", str(tmp_path / "out")]) == 0
+    assert R.main([str(store_dir), "--out", str(tmp_path / "out"), "--include-fake"]) == 0
     md = (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
     assert "## Checker PASS vs human ACCEPT" in md and R3 in md and f"{run.run_id}: {R1}" in md
 
@@ -128,3 +128,19 @@ def test_default_clip_is_checked_listed_first_and_recorded(clipdir, tmp_path, mo
     set_clip(monkeypatch, "missing.wav", sha)
     with pytest.raises(audio.ClipError, match="not found"):
         audio.default_clip()
+
+
+def test_fake_llm_runs_are_marked_and_never_counted(tmp_path, monkeypatch):
+    monkeypatch.setattr(actions, "_spawn", lambda *a, **k: None)
+    store = RunStore(tmp_path / "runs")
+    rid = actions.create_project("Demo", None, "gritty and raw", llm="fake", store=store)
+    run = store.load(rid)
+    assert rid.startswith("fake-") and run.model_id == "fake" and R.is_fake(run)
+    from dashboard import data
+    assert data.is_fake(run)
+    skipped = []
+    assert R.load([store.dir], skipped=skipped) == [] and skipped == [rid]        # left out by default
+    assert [r.run_id for _, r in R.load([store.dir], include_fake=True)] == [rid]
+    assert R.main([str(store.dir), "--out", str(tmp_path / "out")]) == 0
+    md = (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
+    assert f"FakeLLM runs left out (not session data): 1 ({rid})." in md and "Runs: 0" in md

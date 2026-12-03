@@ -17,7 +17,8 @@ title "Target spec approved (edited)"); their per-metric changes are reported as
 Outputs (default results/lr4/review/): runs.csv (one row per run), review1_targets.csv (one row per run x
 metric), review2_rounds.csv (one row per review #2 pause), summary.md (counts with 95 % Wilson intervals).
 
-Usage: python -m scripts.review_summary [run files or folders ...] [--out DIR]
+Usage: python -m scripts.review_summary [run files or folders ...] [--out DIR] [--include-fake]
+  FakeLLM runs (model_id "fake", or a fake- run id) are never session data and are left out unless --include-fake.
   default input: runs/*.json without benchmark runs and illustrative examples (example-*.json)
 """
 import argparse
@@ -36,7 +37,14 @@ from scripts.summarize_benchmark import wilson
 LOG_METRICS = {"thd_pct", "ac_peak_hz", "out_pk_v"}      # windows compared in decades; the rest linear (dB, ratio)
 
 
-def load(paths: list[Path]) -> list[tuple[Path, RunRecord]]:
+def is_fake(r: RunRecord) -> bool:
+    """Runs made with the FakeLLM (model_id "fake", dashboard runs also "fake-" ids): never session data."""
+    return r.model_id == "fake" or r.run_id.startswith("fake-")
+
+
+def load(paths: list[Path], include_fake: bool = False, skipped: list | None = None) -> list[tuple[Path, RunRecord]]:
+    """Human-review runs: no benchmark runs, no illustrative examples, and no FakeLLM runs unless include_fake
+    (tests only); skipped FakeLLM runs are appended to `skipped`."""
     files = []
     for p in paths:
         files += sorted(p.glob("*.json")) if p.is_dir() else [p]
@@ -49,6 +57,10 @@ def load(paths: list[Path]) -> list[tuple[Path, RunRecord]]:
         except ValueError:
             continue                                     # not a RunRecord (e.g. a manifest)
         if r.benchmark is None and r.spec is not None:
+            if is_fake(r) and not include_fake:
+                if skipped is not None:
+                    skipped.append(r.run_id)
+                continue
             out.append((f, r))
     return out
 
@@ -281,8 +293,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="*", type=Path, default=[REPO_ROOT / "runs"])
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "lr4" / "review")
+    ap.add_argument("--include-fake", action="store_true", help="also FakeLLM runs (tests only; never session data)")
     args = ap.parse_args(argv)
-    loaded = load(args.paths)
+    skipped = []
+    loaded = load(args.paths, args.include_fake, skipped)
     runs, targets, rounds = [], [], []
     for _, r in loaded:
         s1, t = review1(r)
@@ -295,6 +309,8 @@ def main(argv=None) -> int:
     write_csv(args.out / "review1_targets.csv", targets)
     write_csv(args.out / "review2_rounds.csv", rounds)
     md = summary_md(runs, targets, rounds, [str(p) for p in args.paths])
+    md += (f"\nFakeLLM runs left out (not session data): {len(skipped)}" + (f" ({', '.join(skipped)})" if skipped else "")
+           + ("." if not args.include_fake else "; --include-fake: FakeLLM runs INCLUDED (tests only).") + "\n")
     (args.out / "summary.md").write_text(md + "\n", encoding="utf-8")
     sys.stdout.write(md + "\n")
     print("wrote", args.out)

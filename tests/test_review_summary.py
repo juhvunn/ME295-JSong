@@ -94,7 +94,7 @@ def test_old_runs_without_draft_are_reported_as_not_recorded(runs):
 
 def test_main_writes_tables_and_summary(runs, tmp_path):
     d, _ = runs
-    assert R.main([str(d), "--out", str(tmp_path)]) == 0
+    assert R.main([str(d), "--out", str(tmp_path), "--include-fake"]) == 0
     runs_csv = list(csv.DictReader((tmp_path / "runs.csv").open(encoding="utf-8")))
     assert len(runs_csv) == 4
     md = (tmp_path / "summary.md").read_text(encoding="utf-8")

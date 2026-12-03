@@ -141,7 +141,15 @@ def accept_note(run: RunRecord, shown_n: int | None) -> str | None:
     return f"Accept and the preview sound use step {d.n} (the design of record), not the step shown ({shown_n})."
 
 
-ILLUSTRATIVE_BADGE ="Illustrative example - not an experimental result"
+FAKE_BADGE = "Fake LLM run (FakeLLM, no Claude): not session data"
+
+
+def is_fake(run: RunRecord) -> bool:
+    """Created with the FakeLLM (model_id "fake"; dashboard runs also get a fake- run id)."""
+    return run.model_id == "fake" or run.run_id.startswith("fake-")
+
+
+ILLUSTRATIVE_BADGE = "Illustrative example - not an experimental result"
 
 
 def is_illustrative(run_id: str) -> bool:

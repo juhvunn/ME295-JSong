@@ -171,6 +171,9 @@ BUSY = actions.active(STORE)
 
 # ---------- title ----------
 cfg = load_config()
+if LLM == "fake":
+    st.warning("FakeLLM mode (PEDAL_DASHBOARD_LLM=fake): no Claude calls. Runs created here get a fake- run id and "
+               "are not session data; scripts/review_summary.py leaves them out.", icon="⚠️")
 t1, t2 = st.columns([3, 2])
 t1.markdown("## Guitar Pedal Agent\n<span class='muted'>Multi-agent analog pedal design with ngspice</span>",
             unsafe_allow_html=True)
@@ -294,6 +297,8 @@ with center:
         badges += f" <span class='badge badge-ill'>⚑ {data.ILLUSTRATIVE_BADGE}</span>"
     if h["flagged"]:
         badges += " <span class='badge badge-warn'>⚠ Placeholder or unvalidated models: not for reported results</span>"
+    if data.is_fake(run):
+        badges += f" <span class='badge badge-warn'>⚑ {data.FAKE_BADGE}</span>"
     chain = "".join(
         f"<span class='arrow'>→</span><div class='node block'><b>{esc(c['name'])}</b><br>"
         + "".join(f"<span class='knob{' changed' if s['changed'] else ''}'>{esc(s['name'])} <b>{esc(s['value'])}</b></span>"
