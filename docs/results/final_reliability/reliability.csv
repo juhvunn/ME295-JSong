@@ -1,0 +1,29 @@
+source,method,target,category,checked_category,repeats,successes,rate,wilson_lo,wilson_hi,outcomes_agree,final_chains,n_chains_success,same_chain_success,sims_to_pass_min,sims_to_pass_median,sims_to_pass_max,cost_median_usd,cost_min_usd,cost_max_usd,cost_total_usd,commits
+batch S,agent,G03,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,2,0.024056,0.023832,0.024196,0.072084,b0044e1
+batch S,agent,G04,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,2,0.029248,0.027984,0.029908,0.08714,b0044e1
+batch S,agent,G08,B,A,5,4,0.8,0.3755282641185388,0.9637768390302125,False,dist_distplus ×2; dist_distplus → od_ts808 ×1; fuzz_ff_si → od_ts808 ×1; od_ts808 → dist_distplus ×1,3,False,5,8.0,9,0.311784,0.206748,0.404868,1.524344,b0044e1
+batch S,agent,G12,B,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 → dist_distplus ×5,1,True,7,7,7,0.224016,0.19112,0.28266,1.165092,b0044e1
+batch S,agent,G13,B,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 ×5,1,True,3,3,3,0.060644,0.059392,0.063048,0.305296,b0044e1
+batch S,agent,G16,B,A,5,5,1.0,0.5655085052479191,1.0,True,dist_distplus ×4; dist_distplus → od_ts808 ×1,2,False,4,5,10,0.160876,0.104096,0.398288,1.137232,b0044e1
+batch S,agent,G18,C,A,5,4,0.8,0.3755282641185388,0.9637768390302125,False,od_ts808 ×4; dist_distplus ×1,1,True,4,4.0,5,0.12688,0.096632,0.51906,0.9692959999999999,b0044e1
+batch S,agent,G23,C,A,5,0,0.0,0.0,0.43449149475208104,True,dist_distplus ×5,0,,,,,0.471704,0.46796,0.503364,2.386512,b0044e1
+batch S,agent,G25,C,A,5,2,0.4,0.1176182311592533,0.769280067791163,False,od_ts808 ×3; od_ts808 → dist_distplus ×2,1,True,12,12.0,12,0.583384,0.465768,0.687364,2.957576,b0044e1
+batch S,agent,G26,C,A,5,0,0.0,0.0,0.43449149475208104,True,od_ts808 ×4; od_ts808 → dist_distplus ×1,0,,,,,0.577676,0.48528,0.581656,2.721772,b0044e1
+batch S,agent,U3,D,D,2,0,0.0,0.0,0.6576280471103807,True,dist_distplus ×1; od_ts808 → dist_distplus ×1,0,,,,,0.6907300000000001,0.656172,0.725288,1.3814600000000001,b0044e1
+batch S,agent,H4,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,2,0.025296,0.025272,0.025732,0.0763,b0044e1
+batch S,baseline_fixed_topology,G03,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,2,0.024416,0.023668,0.024636,0.07272,b0044e1
+batch S,baseline_fixed_topology,G04,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,2,0.029916,0.02832,0.030456,0.08869200000000001,b0044e1
+batch S,baseline_fixed_topology,G08,B,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 ×5,1,True,3,3,3,0.093464,0.064844,0.097028,0.441712,b0044e1
+batch S,baseline_fixed_topology,G12,B,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 ×5,1,True,5,5,9,0.188692,0.13052,0.377972,1.117272,b0044e1
+batch S,baseline_fixed_topology,G13,B,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 ×5,1,True,2,3,4,0.059464,0.032056,0.116016,0.327392,b0044e1
+batch S,baseline_fixed_topology,G16,B,A,5,2,0.4,0.1176182311592533,0.769280067791163,False,od_ts808 ×5,1,True,9,9.5,10,0.560448,0.413324,0.712692,2.806184,b0044e1
+batch S,baseline_fixed_topology,G18,C,A,5,5,1.0,0.5655085052479191,1.0,True,od_ts808 ×5,1,True,4,4,5,0.120884,0.094232,0.151252,0.61342,b0044e1
+batch S,baseline_fixed_topology,G23,C,A,5,0,0.0,0.0,0.43449149475208104,True,od_ts808 ×5,0,,,,,0.450716,0.431476,0.5397,2.315252,b0044e1
+batch S,baseline_fixed_topology,G25,C,A,5,0,0.0,0.0,0.43449149475208104,True,od_ts808 ×5,0,,,,,0.493432,0.427784,0.576468,2.481452,b0044e1
+batch S,baseline_fixed_topology,G26,C,A,5,0,0.0,0.0,0.43449149475208104,True,od_ts808 ×5,0,,,,,0.560264,0.414268,0.645976,2.71268,b0044e1
+batch S,baseline_fixed_topology,U3,D,D,2,0,0.0,0.0,0.6576280471103807,True,od_ts808 ×2,0,,,,,0.7522059999999999,0.585548,0.918864,1.5044119999999999,b0044e1
+batch S,baseline_fixed_topology,H4,A,A,3,3,1.0,0.43849391955098227,1.0,True,od_ts808 ×3,1,True,2,2,3,0.026432,0.02554,0.054148,0.10612,b0044e1
+targeted,agent,G21,C,B,5,5,1.0,0.5655085052479191,1.0,True,dist_distplus → od_ts808 ×2; dist_distplus ×1; fuzz_ff_si → od_ts808 ×1; od_ts808 → dist_distplus ×1,4,False,4,7,11,0.274088,0.131312,0.408276,1.2244,9d18848
+targeted,agent,G22,C,C,5,4,0.8,0.3755282641185388,0.9637768390302125,False,fuzz_ff_si → od_ts808 ×2; fuzz_ff_si → dist_distplus ×1; fuzz_ff_si → od_ts808 → dist_distplus ×1; od_ts808 → dist_distplus ×1,3,False,5,5.5,6,0.1643,0.136992,0.418292,1.073556,9d18848
+targeted,agent,G24,C,B,5,5,1.0,0.5655085052479191,1.0,True,dist_distplus → od_ts808 ×5,1,True,8,10,12,0.427608,0.308428,0.512992,2.159664,9d18848
+targeted,agent,H5,B,B,5,4,0.8,0.3755282641185388,0.9637768390302125,False,fuzz_ff_si ×5,1,True,6,7.5,9,0.248528,0.14876,0.404028,1.336996,9d18848
