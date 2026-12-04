@@ -59,3 +59,22 @@ Notes and limitations:
   A method that solves them on od_ts808 alone would show that the check missed a design; such cases are reported,
   not removed.
 - Windows were widened by the v1 calibration (factors 2.6-4.0), as in v1.
+
+## Run plan (pre-registered 2026-12-03 17:02 -0800, before any method run on v2)
+
+No run on v2 existed when this was recorded (no runs/bench/v2 folder).
+
+| Method | Targets | Repeats | Runs |
+|---|---|---|---|
+| random_catalog, full knob range | v2 (15) | 20 seeds (1-20) | 300 |
+| random_fixed_topology, full knob range | v2 | 20 seeds | 300 |
+| random_fixed_topology_oracle, full knob range | v2 | 20 seeds | 300 |
+| one_shot_llm | v2 + targeted set (G21, G22, G24, H5 of v1) | 5 | 75 + 20 |
+| agent (frozen agent) | v2 | 5 | 75 |
+| baseline_fixed_topology (fixed-topology agent) | v2 | **3** | **45** |
+
+Change from the first plan (5 repeats for every LLM method), decided by the reviewer before any run: the
+fixed-topology agent uses 3 repeats, because od_ts808, its locked chain, cannot reach these targets by construction
+(reachability check above). Agent and one-shot keep 5 repeats. Order: random baselines first (no LLM); the LLM
+batches only after the session-2 human review, in the order one-shot, agent, fixed-topology agent; the reviewer
+confirms each usage gate.
