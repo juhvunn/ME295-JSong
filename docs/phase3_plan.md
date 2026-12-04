@@ -259,12 +259,22 @@ deterministic "planner" stands in for the LLM. That gives the same budget accoun
 simulations; rejected and duplicate proposals are free), the same stop rules (P2), the same step
 format, and the same dashboard view. `model_id = "none"`, and `seed` is recorded.
 
-**Common start (P1).** In benchmark runs **every method starts from `[od_ts808]` at its defaults.**
-The first step simulates that chain and counts as 1 of the 12 simulations. It is recorded as
-`initial_chain` with the title "Benchmark start: od_ts808 (defaults)". Each method continues from
+**Common start (P1).** In benchmark runs **the agent, `baseline_fixed_topology`, `random_catalog` and
+`random_fixed_topology` start from `[od_ts808]` at its defaults; the oracle
+(`random_fixed_topology_oracle`) starts from the target's solution chain at its defaults.**
+The first step simulates that start chain and counts as 1 of the 12 simulations. It is recorded as
+`initial_chain` with the title "Benchmark start: <chain> (defaults)". Each method continues from
 there. For the agent's `baseline_fixed_topology` this **overrides decision C** (free choice of the
 first chain) in benchmark runs only: its chain stays `[od_ts808]`. A free-start experiment can be
-added later as a separate variant.
+added later as a separate variant. (`one_shot_llm`, added for the final report F7, has no start step: its single
+proposal is its only simulation, budget 1.)
+
+> Corrected 2026-12-03: this paragraph used to say "every method starts from `[od_ts808]` at its defaults". That
+> was never how the oracle was implemented or run: `scripts/run_benchmark.py` gives the oracle its solution chain
+> as the start chain, and every oracle run file (v1, v1 full knobs, v2) records the solution chain as its start
+> step, so in v1 the oracle passes G17, G23 and G26 at simulation 1 (60 runs; the three targets flagged as passing
+> at defaults). Section 4 (Tests, "Common start") already stated the exception.
+> The wording was corrected to match the code and the runs; no code or result changed.
 
 | Mode name (`RunRecord.mode`) | What it proposes after the common start |
 |---|---|
@@ -461,10 +471,12 @@ Each step ends with its tests, a short report and your OK before committing.
 
 ## Decisions (approved 2026-11-16)
 
-- **P1. Common start `[od_ts808]`** for **all** methods in benchmarks: the AI-free baselines, the agent,
-  and `baseline_fixed_topology` (overriding decision C for benchmark runs only). Categories A–D are
+- **P1. Common start `[od_ts808]`** in benchmarks for the agent, `baseline_fixed_topology` (overriding
+  decision C for benchmark runs only), `random_catalog` and `random_fixed_topology`. Categories A–D are
   defined relative to it. A free-start experiment may follow as a separate variant. The oracle variant
-  (`random_fixed_topology_oracle`) is included.
+  (`random_fixed_topology_oracle`) is included, but starts from the solution's chain at its defaults.
+  *Corrected 2026-12-03: this said "for **all** methods", contradicting the oracle's implementation and runs
+  (see the note under "Common start (P1)" above); wording only, no code or result changed.*
 - **P2. Benchmark stop rules:** `all_pass` and `budget` only (stall and duplicate off) for all methods.
   The Planner-call cap (2 × sims) stays on, as the cost safety net.
 - **P3. Size:** 30 targets, **A 7, B 9, C 10, D 4**; chains of 1–2 blocks. Agent runs use a stratified
