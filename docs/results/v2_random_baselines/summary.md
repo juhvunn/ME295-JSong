@@ -18,13 +18,13 @@ Success rate (successful runs / runs, 95 % Wilson interval).
 
 ## Block order, full set (2-block chains)
 
-Runs that simulated at least one 2-block chain; of those, runs that tried the same two blocks in both orders. C targets: runs that tried the solution's order vs only the reversed order (solution chain from the analysis file).
+Runs that simulated at least one 2-block chain; of those, runs that tried the same two blocks in both orders. C targets: runs that tried the solution's order vs only the reversed order (solution chain from `benchmarks/v2_solutions.yaml`).
 
 | Method | Runs | With a 2-block chain | Both orders of a pair | C runs | C: solution order tried | C: only reversed order tried |
 |---|---|---|---|---|---|---|
-| random catalog | 300 | 297 | 41 | 0 | 0 | 0 |
-| random fixed-topo | 300 | 0 | 0 | 0 | 0 | 0 |
-| oracle | 300 | 220 | 0 | 0 | 0 | 0 |
+| random catalog | 300 | 297 | 41 | 160 | 76 | 52 |
+| random fixed-topo | 300 | 0 | 0 | 160 | 0 | 0 |
+| oracle | 300 | 220 | 0 | 160 | 160 | 0 |
 
 ## Details (full set)
 

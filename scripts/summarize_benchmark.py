@@ -149,13 +149,30 @@ def two_block_chains(r: RunRecord) -> list[tuple[str, ...]]:
             if s.report is not None and s.candidate is not None and len(s.candidate.chain) == 2]
 
 
-def order_table(runs: list[RunRecord], methods, solution_chain: dict[str, str], title: str) -> list[str]:
+def solution_chains(version: str) -> tuple[dict[str, str], str]:
+    """Solution chain per target ("a -> b") and where it came from. v1: the analysis file
+    (<set>_solutions_analysis.yaml, unchanged behaviour); a set without one (v2): the hidden solutions file
+    <set>_solutions.yaml, block ids only (analysis use, as the file header allows)."""
+    flag_file = B / f"{version}_solutions_analysis.yaml"
+    if flag_file.exists():
+        return ({tid: v["chain"] for tid, v in yaml.safe_load(flag_file.read_text(encoding="utf-8"))["targets"].items()},
+                "the analysis file")
+    sol_file = B / f"{version}_solutions.yaml"
+    if sol_file.exists():
+        sols = yaml.safe_load(sol_file.read_text(encoding="utf-8"))
+        return ({tid: " -> ".join(b["block_id"] for b in v["chain"]) for tid, v in sols.items()},
+                f"`benchmarks/{sol_file.name}`")
+    return {}, "the analysis file"
+
+
+def order_table(runs: list[RunRecord], methods, solution_chain: dict[str, str], title: str,
+                source: str = "the analysis file") -> list[str]:
     """How often the same two blocks were tried in both orders; for C targets, whether the solution's order
-    (from the analysis file) or only the reversed order was tried."""
+    (from `source`) or only the reversed order was tried."""
     L = [f"## {title}", "",
          "Runs that simulated at least one 2-block chain; of those, runs that tried the same two blocks in both "
          "orders. C targets: runs that tried the solution's order vs only the reversed order (solution chain from "
-         "the analysis file).", "",
+         f"{source}).", "",
          "| Method | Runs | With a 2-block chain | Both orders of a pair | C runs | C: solution order tried | "
          "C: only reversed order tried |", "|---|---|---|---|---|---|---|"]
     for m in methods:
@@ -316,12 +333,11 @@ def main(argv=None) -> int:
         if subset:
             L += c_split_table("C split (subset)", [r for r in runs if r.benchmark.target_id in subset], methods,
                                defaults_pass)
-    solution_chain = ({tid: v["chain"] for tid, v in yaml.safe_load(flag_file.read_text(encoding="utf-8"))["targets"].items()}
-                      if flag_file.exists() else {})
-    L += order_table(runs, methods, solution_chain, "Block order, full set (2-block chains)")
+    solution_chain, chain_source = solution_chains(args.version)
+    L += order_table(runs, methods, solution_chain, "Block order, full set (2-block chains)", chain_source)
     if subset:
         L += order_table([r for r in runs if r.benchmark.target_id in subset], methods, solution_chain,
-                         "Block order, subset (2-block chains)")
+                         "Block order, subset (2-block chains)", chain_source)
     L += details_table("Details (full set)", full, methods)
 
     per = defaultdict(dict)
