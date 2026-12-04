@@ -10,6 +10,8 @@ random_fixed_topology_oracle (its chain). The oracle is not run on D or hand tar
 --llm real (agent methods) prints an estimated cost and asks for "yes" before any API call.
 
 Usage: python -m scripts.run_benchmark --set v1 --method random_catalog --seeds 5 [--targets all|subset|G01,H2]
+Method one_shot_llm (pedal_agent/baselines/one_shot.py): one Planner call from the targets alone, one simulation,
+no common start step; same usage gate (1 call per run) and the same refusal of real-LLM batches on uncommitted code.
 """
 import argparse
 import json
@@ -29,6 +31,7 @@ B = REPO_ROOT / "benchmarks"
 START = ["od_ts808"]
 RANDOM_METHODS = ("random_catalog", "random_fixed_topology", "random_fixed_topology_oracle")
 AGENT_METHODS = ("agent", "baseline_fixed_topology")
+LLM_METHODS = AGENT_METHODS + ("one_shot_llm",)      # one_shot_llm: one Planner call, one simulation, no start step
 SECONDS_PER_SIM = 0.4
 
 
@@ -73,21 +76,31 @@ def fake_llm() -> FakeLLM:
     return FakeLLM({"planner": script})
 
 
-def cost_estimate(n_runs: int, cfg: dict) -> tuple[float, float]:
-    """(expected, worst case) USD: one planner call per planner sim, or the planner-call cap."""
-    llm, b, run = cfg["llm"], cfg["benchmark"], cfg["run"]
+def calls_per_run(cfg: dict, method: str = "agent") -> tuple[int, int]:
+    """(expected, maximum) Planner calls per run: one per planner sim or the planner-call cap; one-shot: 1."""
+    run = cfg["run"]
+    if method == "one_shot_llm":
+        return 1, 1
+    return run["sim_budget"] - 1, run["max_planner_calls_per_sim"] * run["sim_budget"]
+
+
+def cost_estimate(n_runs: int, cfg: dict, method: str = "agent") -> tuple[float, float]:
+    """(expected, worst case) USD from the per-call token estimates in config.yaml."""
+    llm, b = cfg["llm"], cfg["benchmark"]
     per_call = (b["est_input_tokens_per_call"] * llm["price_in_per_mtok"] +
                 b["est_output_tokens_per_call"] * llm["price_out_per_mtok"]) / 1e6
-    return (n_runs * (run["sim_budget"] - 1) * per_call,
-            n_runs * run["max_planner_calls_per_sim"] * run["sim_budget"] * per_call)
+    exp, mx = calls_per_run(cfg, method)
+    return n_runs * exp * per_call, n_runs * mx * per_call
 
 
-def confirm_real(n_runs: int, cfg: dict, input_fn=input, out=print) -> bool:
+def confirm_real(n_runs: int, cfg: dict, input_fn=input, out=print, method: str = "agent") -> bool:
     """Usage gate: what a batch will use, then a typed "yes"."""
-    exp, worst = cost_estimate(n_runs, cfg)
+    exp, worst = cost_estimate(n_runs, cfg, method)
     b, run = cfg["benchmark"], cfg["run"]
-    calls, calls_max = n_runs * (run["sim_budget"] - 1), n_runs * run["max_planner_calls_per_sim"] * run["sim_budget"]
-    hours = (calls * b.get("est_seconds_per_call", 9) + n_runs * run["sim_budget"] * SECONDS_PER_SIM) / 3600
+    per, per_max = calls_per_run(cfg, method)
+    calls, calls_max = n_runs * per, n_runs * per_max
+    sims = 1 if method == "one_shot_llm" else run["sim_budget"]
+    hours = (calls * b.get("est_seconds_per_call", 9) + n_runs * sims * SECONDS_PER_SIM) / 3600
     out(f"REAL LLM RUN: {n_runs} runs with {cfg['llm']['model_id']} (effort {cfg['llm']['effort']}, "
         f"client {cfg['llm'].get('client', 'anthropic_api')}).")
     out(f"Planner calls: about {calls} expected, at most {calls_max}; tokens about "
@@ -119,6 +132,8 @@ def code_version() -> tuple[str, bool]:
 
 def run_one(version: str, t: dict, method: str, seed: int, store: RunStore, llm=None, oracle_chain=None,
             code: tuple[str, bool] | None = None):
+    if method == "one_shot_llm":
+        return run_one_shot_target(version, t, seed, store, llm, code)
     chain = list(oracle_chain) if method == "random_fixed_topology_oracle" else START
     planner = planner_for(method, seed, chain, llm)
     agent = Agent(planner, store)
@@ -133,6 +148,17 @@ def run_one(version: str, t: dict, method: str, seed: int, store: RunStore, llm=
     finally:
         agent.close()
     return store.load(run.run_id)
+
+
+def run_one_shot_target(version: str, t: dict, seed: int, store: RunStore, llm, code=None):
+    """One-shot LLM baseline (pedal_agent/baselines/one_shot.py): no Agent graph, no start step."""
+    from pedal_agent.baselines.one_shot import MODE, run_one_shot
+    ref = BenchmarkRef(set=version, target_id=t["id"], category=t["category"], start_chain=[])
+    spec = TargetSpec(goal_text=t["label"], targets=[MetricTarget(**x) for x in t["targets"]])
+    run = new_benchmark_run(spec, ref, llm, mode=MODE, seed=seed)
+    if code:
+        run.code_commit, run.code_dirty = code
+    return run_one_shot(run, llm, store)
 
 
 def parse_repeats(text: str) -> dict[str, int]:
@@ -170,7 +196,7 @@ def plan_runs(version: str, method: str, targets: list[dict], seeds: list[int] |
 def main(argv=None, input_fn=input) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", dest="version", default="v1")
-    ap.add_argument("--method", required=True, choices=RANDOM_METHODS + AGENT_METHODS)
+    ap.add_argument("--method", required=True, choices=RANDOM_METHODS + LLM_METHODS)
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--first-seed", type=int, default=1)
     ap.add_argument("--targets", default="all")
@@ -188,16 +214,16 @@ def main(argv=None, input_fn=input) -> int:
     code = code_version()
     print(f"{args.method}: {len(todo)} runs to do (targets {len(targets)}, "
           f"{'repeats ' + args.repeats if repeats else f'seeds {args.first_seed}-{args.first_seed + args.seeds - 1}'}), "
-          f"at most {len(todo) * cfg['run']['sim_budget']} sims; code {code[0][:10]}{' (modified)' if code[1] else ''}; "
+          f"at most {len(todo) * (1 if args.method == 'one_shot_llm' else cfg['run']['sim_budget'])} sims; code {code[0][:10]}{' (modified)' if code[1] else ''}; "
           f"out: {out_dir}")
-    if args.method in AGENT_METHODS and args.llm == "real" and code[1]:
+    if args.method in LLM_METHODS and args.llm == "real" and code[1]:
         print("Refusing a real-LLM batch: tracked files differ from the commit (the evaluated code must be committed).")
         return 1
 
     llm = None
-    if args.method in AGENT_METHODS:
+    if args.method in LLM_METHODS:
         if args.llm == "real":
-            if not todo or not confirm_real(len(todo), cfg, input_fn):
+            if not todo or not confirm_real(len(todo), cfg, input_fn, method=args.method):
                 print("Not confirmed: no API call made.")
                 return 1
             from pedal_agent.llm import make_real_llm       # client chosen in config.yaml llm.client
@@ -209,7 +235,7 @@ def main(argv=None, input_fn=input) -> int:
     store = RunStore(out_dir)
     t0 = time.time()
     for i, (t, seed, oracle_chain) in enumerate(todo, 1):
-        run_llm = fake_llm() if args.method in AGENT_METHODS and args.llm == "fake" else llm
+        run_llm = fake_llm() if args.method in LLM_METHODS and args.llm == "fake" else llm
         try:
             rec = run_one(args.version, t, args.method, seed, store, run_llm, oracle_chain, code)
         except LLMInfraError as e:                       # the run itself is saved as infra_error (re-run on resume)

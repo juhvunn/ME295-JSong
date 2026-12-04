@@ -176,7 +176,7 @@ class Step(BaseModel):
 TOPOLOGY_ACTIONS = {"swap_block", "add_block", "remove_block"}
 
 Mode = Literal["agent", "baseline_fixed_topology", "random_catalog", "random_fixed_topology",
-               "random_fixed_topology_oracle"]
+               "random_fixed_topology_oracle", "one_shot_llm"]   # one_shot_llm: pedal_agent/baselines/one_shot.py
 
 class BenchmarkRef(BaseModel):
     """Benchmark target a run belongs to (docs/phase3_plan.md). The hidden solution is never
