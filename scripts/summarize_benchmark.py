@@ -6,6 +6,8 @@ Outputs in --out (default results/bench_<set>/):
                         (median sims to success, median best score over DC-valid steps, topology changes, wall time, flagged runs,
                         tokens, cost) and a per-target table
   per_target.csv        successes / runs and median sims to success per target x method
+  solution_chain.csv    sets without an analysis file (v2): per target x method, runs that simulated the exact
+                        solution chain / only another order / neither, and the first simulation with the exact chain
   success_vs_sims.csv   cumulative fraction of runs solved by simulation k = 1..budget, per view x group x method
   success_vs_sims.png / success_vs_sims_subset.png
 
@@ -192,6 +194,70 @@ def order_table(runs: list[RunRecord], methods, solution_chain: dict[str, str], 
     return L + [""]
 
 
+def simulated_chains(r: RunRecord) -> list[tuple[str, ...]]:
+    """Ordered block ids of every simulated candidate, in simulation order (simulation k = k-th step with a
+    Checker report; the common start step counts as simulation 1, as in sims_used)."""
+    return [tuple(b.block_id for b in s.candidate.chain) for s in r.steps
+            if s.report is not None and s.candidate is not None]
+
+
+def solution_tried(r: RunRecord, sol: tuple[str, ...]) -> tuple[str, int | None]:
+    """("exact" | "other_order" | "neither", first simulation with the exact chain). exact: the solution's blocks
+    in the solution's order (knob values ignored); other_order: never exact, but the same blocks in another order
+    (possible only for chains of 2+ blocks)."""
+    chains = simulated_chains(r)
+    if sol in chains:
+        return "exact", chains.index(sol) + 1
+    if any(c != sol and sorted(c) == sorted(sol) for c in chains):
+        return "other_order", None
+    return "neither", None
+
+
+def solution_chain_rows(runs: list[RunRecord], methods, targets, solution_chain: dict[str, str]) -> list[dict]:
+    """One row per target x method (targets with a solution chain), plus a pooled row per method and category."""
+    def row(tid, cat, chain, m, rs):
+        res = [solution_tried(r, tuple(solution_chain[r.benchmark.target_id].split(" -> "))) for r in rs]
+        first = [k for kind, k in res if kind == "exact"]
+        return {"target": tid, "category": cat, "solution_chain": chain, "method": m, "runs": len(rs),
+                "exact": sum(k == "exact" for k, _ in res), "other_order": sum(k == "other_order" for k, _ in res),
+                "neither": sum(k == "neither" for k, _ in res), "first_sim_median": median(first),
+                "first_sim_min": min(first, default=None), "first_sim_max": max(first, default=None)}
+    rows = []
+    for t in targets:
+        if t["id"] not in solution_chain:
+            continue
+        for m in methods:
+            rs = [r for r in runs if r.mode == m and r.benchmark.target_id == t["id"]]
+            if rs:
+                rows.append(row(t["id"], t["category"], solution_chain[t["id"]], m, rs))
+    for cat in ("B", "C", "All"):
+        for m in methods:
+            rs = [r for r in runs if r.mode == m and r.benchmark.target_id in solution_chain
+                  and (cat == "All" or r.benchmark.category == cat)]
+            if rs:
+                rows.append(row(f"pooled {cat}", cat, "", m, rs))
+    return rows
+
+
+def solution_chain_table(title: str, rows: list[dict], source: str) -> list[str]:
+    L = [f"## {title}", "",
+         f"Per run, from the simulated candidates (solution chain from {source}; blocks and order only, knob values "
+         "ignored): exact = simulated the solution's chain in the solution's order at least once; other order = "
+         "never exact but simulated the same blocks in another order (possible only for 2-block solutions); "
+         "neither = never simulated those blocks in any order as a whole chain. First sim = the simulation (1 = "
+         "first, the common start step included, as in sims_used) at which the exact chain was first simulated, "
+         "over runs that did; median (min–max).", "",
+         "| Target | Cat. | Solution chain | Method | Runs | Exact | Other order | Neither | First sim with exact chain |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for x in rows:
+        first = (f"{fmt(x['first_sim_median'])} ({x['first_sim_min']}–{x['first_sim_max']})"
+                 if x["first_sim_median"] is not None else "–")
+        other = str(x["other_order"]) if " -> " in x["solution_chain"] or x["target"].startswith("pooled") else "n/a"
+        L.append(f"| {x['target']} | {x['category']} | {x['solution_chain']} | {SHORT[x['method']]} | {x['runs']} | "
+                 f"{x['exact']} | {other} | {x['neither']} | {first} |")
+    return L + [""]
+
+
 def c_split_table(title, runs, methods, defaults_pass):
     """C targets split by the analysis flag: the solution's chain at defaults already passes or not."""
     L = [f"## {title}", "", "C targets split by whether the solution's chain at its default settings already "
@@ -339,6 +405,10 @@ def main(argv=None) -> int:
         L += order_table([r for r in runs if r.benchmark.target_id in subset], methods, solution_chain,
                          "Block order, subset (2-block chains)", chain_source)
     L += details_table("Details (full set)", full, methods)
+    sol_rows = []
+    if solution_chain and chain_source != "the analysis file":   # sets without an analysis file (v2); v1 unchanged
+        sol_rows = solution_chain_rows(runs, methods, targets, solution_chain)
+        L += solution_chain_table("Solution chain tried (per target, all categories)", sol_rows, chain_source)
 
     per = defaultdict(dict)
     for r in runs:
@@ -375,6 +445,11 @@ def main(argv=None) -> int:
                     rs = groups.get(grp, {}).get(m, [])
                     if rs:
                         w.writerow([view, grp, m, len(rs), *[f"{x:.4f}" for x in cumulative(rs, budget)]])
+    if sol_rows:
+        with (out / "solution_chain.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(sol_rows[0]))
+            w.writeheader()
+            w.writerows(sol_rows)
     plot(out / "success_vs_sims.png", full, methods, budget, f"Benchmark {args.version}: cumulative success vs simulations (full set)")
     if subset:
         plot(out / "success_vs_sims_subset.png", sub, methods, budget,

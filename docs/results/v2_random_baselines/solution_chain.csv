@@ -1,0 +1,55 @@
+target,category,solution_chain,method,runs,exact,other_order,neither,first_sim_median,first_sim_min,first_sim_max
+G01,B,dist_distplus,random_catalog,20,15,0,5,4,2,11
+G01,B,dist_distplus,random_fixed_topology,20,0,0,20,,,
+G01,B,dist_distplus,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G02,B,dist_distplus -> od_ts808,random_catalog,20,12,4,4,5.0,3,11
+G02,B,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G02,B,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G03,B,fuzz_ff_si,random_catalog,20,18,0,2,5.0,2,12
+G03,B,fuzz_ff_si,random_fixed_topology,20,0,0,20,,,
+G03,B,fuzz_ff_si,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G04,B,fuzz_ff_si,random_catalog,20,19,0,1,5,2,12
+G04,B,fuzz_ff_si,random_fixed_topology,20,0,0,20,,,
+G04,B,fuzz_ff_si,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G05,B,fuzz_ff_si,random_catalog,20,19,0,1,5,2,12
+G05,B,fuzz_ff_si,random_fixed_topology,20,0,0,20,,,
+G05,B,fuzz_ff_si,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G06,B,dist_distplus -> od_ts808,random_catalog,20,11,4,5,4,3,10
+G06,B,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G06,B,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G07,B,fuzz_ff_si -> od_ts808,random_catalog,20,20,0,0,4.0,2,12
+G07,B,fuzz_ff_si -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G07,B,fuzz_ff_si -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G08,C,dist_distplus -> od_ts808,random_catalog,20,12,4,4,5.0,3,11
+G08,C,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G08,C,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G09,C,od_ts808 -> dist_distplus,random_catalog,20,7,9,4,6,5,12
+G09,C,od_ts808 -> dist_distplus,random_fixed_topology,20,0,0,20,,,
+G09,C,od_ts808 -> dist_distplus,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G10,C,dist_distplus -> od_ts808,random_catalog,20,12,4,4,5.0,3,11
+G10,C,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G10,C,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G11,C,dist_distplus -> od_ts808,random_catalog,20,12,4,4,5.0,3,11
+G11,C,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G11,C,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G12,C,od_ts808 -> dist_distplus,random_catalog,20,7,9,4,6,5,12
+G12,C,od_ts808 -> dist_distplus,random_fixed_topology,20,0,0,20,,,
+G12,C,od_ts808 -> dist_distplus,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G13,C,od_ts808 -> dist_distplus,random_catalog,20,7,9,4,6,5,12
+G13,C,od_ts808 -> dist_distplus,random_fixed_topology,20,0,0,20,,,
+G13,C,od_ts808 -> dist_distplus,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G14,C,od_ts808 -> dist_distplus,random_catalog,20,7,9,4,6,5,12
+G14,C,od_ts808 -> dist_distplus,random_fixed_topology,20,0,0,20,,,
+G14,C,od_ts808 -> dist_distplus,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+G15,C,dist_distplus -> od_ts808,random_catalog,20,12,4,4,5.0,3,11
+G15,C,dist_distplus -> od_ts808,random_fixed_topology,20,0,0,20,,,
+G15,C,dist_distplus -> od_ts808,random_fixed_topology_oracle,20,20,0,0,1.0,1,1
+pooled B,B,,random_catalog,140,114,8,18,5.0,2,12
+pooled B,B,,random_fixed_topology,140,0,0,140,,,
+pooled B,B,,random_fixed_topology_oracle,140,140,0,0,1.0,1,1
+pooled C,C,,random_catalog,160,76,52,32,6.0,3,12
+pooled C,C,,random_fixed_topology,160,0,0,160,,,
+pooled C,C,,random_fixed_topology_oracle,160,160,0,0,1.0,1,1
+pooled All,All,,random_catalog,300,190,60,50,5.0,2,12
+pooled All,All,,random_fixed_topology,300,0,0,300,,,
+pooled All,All,,random_fixed_topology_oracle,300,300,0,0,1.0,1,1

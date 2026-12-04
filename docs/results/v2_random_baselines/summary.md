@@ -42,6 +42,67 @@ Runs that simulated at least one 2-block chain; of those, runs that tried the sa
 
 Median best score: per run, the lowest score among steps whose DC checks pass and whose check reported no error (a DC-failing step never counts as score 0); runs without such a step are left out of the median and counted in brackets.
 
+## Solution chain tried (per target, all categories)
+
+Per run, from the simulated candidates (solution chain from `benchmarks/v2_solutions.yaml`; blocks and order only, knob values ignored): exact = simulated the solution's chain in the solution's order at least once; other order = never exact but simulated the same blocks in another order (possible only for 2-block solutions); neither = never simulated those blocks in any order as a whole chain. First sim = the simulation (1 = first, the common start step included, as in sims_used) at which the exact chain was first simulated, over runs that did; median (min–max).
+
+| Target | Cat. | Solution chain | Method | Runs | Exact | Other order | Neither | First sim with exact chain |
+|---|---|---|---|---|---|---|---|---|
+| G01 | B | dist_distplus | random catalog | 20 | 15 | n/a | 5 | 4 (2–11) |
+| G01 | B | dist_distplus | random fixed-topo | 20 | 0 | n/a | 20 | – |
+| G01 | B | dist_distplus | oracle | 20 | 20 | n/a | 0 | 1 (1–1) |
+| G02 | B | dist_distplus -> od_ts808 | random catalog | 20 | 12 | 4 | 4 | 5 (3–11) |
+| G02 | B | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G02 | B | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G03 | B | fuzz_ff_si | random catalog | 20 | 18 | n/a | 2 | 5 (2–12) |
+| G03 | B | fuzz_ff_si | random fixed-topo | 20 | 0 | n/a | 20 | – |
+| G03 | B | fuzz_ff_si | oracle | 20 | 20 | n/a | 0 | 1 (1–1) |
+| G04 | B | fuzz_ff_si | random catalog | 20 | 19 | n/a | 1 | 5 (2–12) |
+| G04 | B | fuzz_ff_si | random fixed-topo | 20 | 0 | n/a | 20 | – |
+| G04 | B | fuzz_ff_si | oracle | 20 | 20 | n/a | 0 | 1 (1–1) |
+| G05 | B | fuzz_ff_si | random catalog | 20 | 19 | n/a | 1 | 5 (2–12) |
+| G05 | B | fuzz_ff_si | random fixed-topo | 20 | 0 | n/a | 20 | – |
+| G05 | B | fuzz_ff_si | oracle | 20 | 20 | n/a | 0 | 1 (1–1) |
+| G06 | B | dist_distplus -> od_ts808 | random catalog | 20 | 11 | 4 | 5 | 4 (3–10) |
+| G06 | B | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G06 | B | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G07 | B | fuzz_ff_si -> od_ts808 | random catalog | 20 | 20 | 0 | 0 | 4 (2–12) |
+| G07 | B | fuzz_ff_si -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G07 | B | fuzz_ff_si -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G08 | C | dist_distplus -> od_ts808 | random catalog | 20 | 12 | 4 | 4 | 5 (3–11) |
+| G08 | C | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G08 | C | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G09 | C | od_ts808 -> dist_distplus | random catalog | 20 | 7 | 9 | 4 | 6 (5–12) |
+| G09 | C | od_ts808 -> dist_distplus | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G09 | C | od_ts808 -> dist_distplus | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G10 | C | dist_distplus -> od_ts808 | random catalog | 20 | 12 | 4 | 4 | 5 (3–11) |
+| G10 | C | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G10 | C | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G11 | C | dist_distplus -> od_ts808 | random catalog | 20 | 12 | 4 | 4 | 5 (3–11) |
+| G11 | C | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G11 | C | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G12 | C | od_ts808 -> dist_distplus | random catalog | 20 | 7 | 9 | 4 | 6 (5–12) |
+| G12 | C | od_ts808 -> dist_distplus | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G12 | C | od_ts808 -> dist_distplus | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G13 | C | od_ts808 -> dist_distplus | random catalog | 20 | 7 | 9 | 4 | 6 (5–12) |
+| G13 | C | od_ts808 -> dist_distplus | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G13 | C | od_ts808 -> dist_distplus | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G14 | C | od_ts808 -> dist_distplus | random catalog | 20 | 7 | 9 | 4 | 6 (5–12) |
+| G14 | C | od_ts808 -> dist_distplus | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G14 | C | od_ts808 -> dist_distplus | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| G15 | C | dist_distplus -> od_ts808 | random catalog | 20 | 12 | 4 | 4 | 5 (3–11) |
+| G15 | C | dist_distplus -> od_ts808 | random fixed-topo | 20 | 0 | 0 | 20 | – |
+| G15 | C | dist_distplus -> od_ts808 | oracle | 20 | 20 | 0 | 0 | 1 (1–1) |
+| pooled B | B |  | random catalog | 140 | 114 | 8 | 18 | 5 (2–12) |
+| pooled B | B |  | random fixed-topo | 140 | 0 | 0 | 140 | – |
+| pooled B | B |  | oracle | 140 | 140 | 0 | 0 | 1 (1–1) |
+| pooled C | C |  | random catalog | 160 | 76 | 52 | 32 | 6 (3–12) |
+| pooled C | C |  | random fixed-topo | 160 | 0 | 0 | 160 | – |
+| pooled C | C |  | oracle | 160 | 160 | 0 | 0 | 1 (1–1) |
+| pooled All | All |  | random catalog | 300 | 190 | 60 | 50 | 5 (2–12) |
+| pooled All | All |  | random fixed-topo | 300 | 0 | 0 | 300 | – |
+| pooled All | All |  | oracle | 300 | 300 | 0 | 0 | 1 (1–1) |
+
 ## Per target (successes / runs; median sims to success)
 
 Defaults pass = the solution's chain at default settings already passes (analysis flag).

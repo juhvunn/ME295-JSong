@@ -44,3 +44,40 @@ def test_order_table_counts_solution_order_and_reversed_only():
     row = S.order_table(runs, ["agent"], sol, "t", "`benchmarks/v2_solutions.yaml`")
     assert "solution chain from `benchmarks/v2_solutions.yaml`" in row[2]
     assert "| agent | 4 | 3 | 1 | 4 | 2 | 1 |" in row
+
+
+# ---------- solution chain tried (per target, all categories; sets without an analysis file) ----------
+def test_solution_tried_exact_other_order_neither_and_first_sim():
+    sol = ("dist_distplus", "od_ts808")
+    assert S.solution_tried(c_run("G02", [("od_ts808",), ("od_ts808", "dist_distplus"), sol, sol]), sol) == ("exact", 3)
+    assert S.solution_tried(c_run("G02", [("od_ts808", "dist_distplus")]), sol) == ("other_order", None)
+    assert S.solution_tried(c_run("G02", [("dist_distplus",), ("od_ts808", "dist_distplus", "fuzz_ff_si")]), sol) \
+        == ("neither", None)                                                # a longer chain containing both is not the chain
+    assert S.solution_tried(c_run("G01", [("od_ts808",), ("dist_distplus",)]), ("dist_distplus",)) == ("exact", 2)
+
+
+def test_solution_chain_rows_cover_b_targets_and_pool():
+    sol = {"G02": "dist_distplus -> od_ts808", "G09": "od_ts808 -> dist_distplus"}
+    runs = [c_run("G02", [("od_ts808",), ("dist_distplus", "od_ts808")]),
+            c_run("G02", [("od_ts808", "dist_distplus")]),
+            c_run("G09", [("od_ts808", "dist_distplus")])]
+    runs[0].benchmark.category = runs[1].benchmark.category = "B"
+    targets = [{"id": "G02", "category": "B"}, {"id": "G09", "category": "C"}, {"id": "G99", "category": "C"}]
+    rows = {(x["target"], x["method"]): x for x in S.solution_chain_rows(runs, ["agent"], targets, sol)}
+    g02 = rows[("G02", "agent")]
+    assert (g02["runs"], g02["exact"], g02["other_order"], g02["neither"], g02["first_sim_median"]) == (2, 1, 1, 0, 2)
+    assert rows[("pooled All", "agent")]["exact"] == 2 and rows[("pooled B", "agent")]["runs"] == 2
+    assert ("G99", "agent") not in rows                                     # no runs, no row
+    md = "\n".join(S.solution_chain_table("t", list(rows.values()), "`benchmarks/v2_solutions.yaml`"))
+    assert "| G02 | B | dist_distplus -> od_ts808 | agent | 2 | 1 | 1 | 0 | 2 (2–2) |" in md
+
+
+def test_v1_summary_has_no_solution_chain_table(tmp_path):
+    run = c_run("G01", [("dist_distplus",)])
+    run.benchmark = BenchmarkRef(set="v1", target_id="G01", category="A", start_chain=[])
+    run.stop_reason, run.seed, run.run_id = "budget", 1, "r1"
+    (tmp_path / "in").mkdir()
+    (tmp_path / "in" / "r1.json").write_text(run.model_dump_json(), encoding="utf-8")
+    assert S.main([str(tmp_path / "in"), "--set", "v1", "--out", str(tmp_path / "out")]) == 0
+    assert "Solution chain tried" not in (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
+    assert not (tmp_path / "out" / "solution_chain.csv").exists()
