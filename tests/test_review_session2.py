@@ -112,7 +112,17 @@ def set_clip(monkeypatch, name, sha):
     monkeypatch.setattr(audio, "cfg", lambda: {**base, "default_clip": name, "default_clip_sha256": sha})
 
 
+def test_committed_session_clip_matches_config():
+    """config.yaml names the session-2 clip; the committed file must have the recorded SHA-256."""
+    rec = audio.default_clip_record()
+    assert rec is not None and rec["file"] == "demo1_di.wav"
+    assert hashlib.sha256((audio.clips_dir() / rec["file"]).read_bytes()).hexdigest() == rec["sha256"]
+    fs, x = audio.load_clip(audio.default_clip())
+    assert fs == 48000 and abs(abs(x).max() - audio.cfg()["input_peak_v"]) < 1e-9
+
+
 def test_default_clip_is_checked_listed_first_and_recorded(clipdir, tmp_path, monkeypatch):
+    set_clip(monkeypatch, None, None)
     assert audio.default_clip() is None and audio.default_clip_record() is None   # not configured
     sha = hashlib.sha256((clipdir / "zz_my_clean_di.wav").read_bytes()).hexdigest()
     set_clip(monkeypatch, "zz_my_clean_di.wav", sha)

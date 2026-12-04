@@ -21,8 +21,17 @@ were written now, before any session-2 run.
   `audio.default_clip_sha256`). Its file name and SHA-256 are recorded here, in a separate commit before the
   first session-2 run, and in each run's record (`RunRecord.review_clip`, written when the project is created;
   project creation is refused if the file is missing or its SHA-256 differs).
-  - Clip file: _to be filled when the clip is committed_
-  - SHA-256: _to be filled when the clip is committed_
+  - Clip file: `audio/demo1_di.wav` (committed 2026-12-03)
+  - SHA-256: `fb60f5c900370f214f15adb40f2d73d73af07fb49f23776ef1366c60fe1226e1`
+  - Recording method (the reviewer's description): guitar plugged directly into an audio interface (instrument
+    input), recorded as a clean DI.
+  - Source and conversion: recorded as AAC (.m4a, **lossy**), then converted to mono 48 kHz 16-bit WAV. The WAV
+    therefore carries AAC coding artifacts; it is not a lossless DI. The file's metadata says it was written by
+    FFmpeg (Lavf60.16.100) and carries a C2PA content-credentials record signed by Anthropic ("Claude provided
+    this file at the request of a user and may have created or modified the file contents"), i.e. the conversion
+    was done with Claude's help; the audio is the reviewer's own playing.
+  - Properties (measured): 48000 Hz, mono, 16-bit, 15.04 s, peak -4.1 dBFS, RMS -21.1 dBFS. The demo sound uses
+    the first 8 s (config `audio.clip_s`), scaled to 0.3 V peak at the pickup (`audio.input_peak_v`).
 - **Review #1 (spec approval):** every target edit is recorded (the Tone Analyst draft `spec.draft_targets` vs
   the approved `spec.targets`, already logged), with the reviewer's reason in the "Reason" box (`Step.reason`).
 - **Review #2: at most 2 listening decisions per prompt.**
