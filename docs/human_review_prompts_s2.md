@@ -48,3 +48,48 @@ were written now, before any session-2 run.
 - Analysis: `python -m scripts.review_summary runs/<P4 run>.json runs/<P5 run>.json runs/<P6 run>.json
   runs/<P7 run>.json --out results/final/review_s2`. Run ids are added below after the session, in a separate
   commit; the prompts and protocol above are not edited.
+
+## Session status and deviations (recorded 2026-12-05 13:36 -0800)
+
+Recorded by Claude Code at the reviewer's request, from the run file, the dashboard worker log
+(`logs/worker-<run id>.log`), the render folders (`runs/audio/<run id>/`, `runs/sims/`) and the reviewer's account.
+Nothing was deleted, re-run or edited in any run record.
+
+**Pause point.** Session 2 is paused after P4; P5, P6, P7 not started. The reviewer will resume later in the same
+order (P5, P6, P7), listening with `synthetic_plucks.wav` (see the clip deviation below).
+
+**P4 run:** `20261203-205441-i-want-something-a-1f20` (real LLM, claude-opus-5-5, dashboard on 127.0.0.1:8502,
+commit fecb846). Times below are local (-08:00; step times in the run file are UTC).
+
+| Review #2 pause | Design shown (design of record) | Renders for that design (clip, finished at, render time) | Decision recorded |
+|---|---|---|---|
+| 1 (after step 4, 20:55) | step 3: od_ts808 drive 0.4, tone 0.5, level 0.5, si; 5/5 pass | `demo1_di.wav` 20:56:14 (13.3 s, finished); `synthetic_plucks.wav` 23:05:50 | step 5 feedback 23:07: "I'd like to dial back the highs a bit and bring out the low end more." |
+| 2 (after step 9, 23:08) | step 8: tone 0.4, C3 47 nF; 5/5 pass | `synthetic_plucks.wav` 23:36:18 | step 10 feedback 23:36, same text as step 5 |
+| 3 (after step 12, 23:37) | step 11: tone 0.33, C3 47 nF; 5/5 pass | `synthetic_plucks.wav` 02:53:06 (12-04) | **none in the run file** |
+
+- **Accept not in the record.** The reviewer reports P4 as accepted. The run file (last written 2026-12-03 23:37)
+  ends at review #2 pause 3: status `awaiting_feedback`, no `human_accept` step, no "Stop without accepting".
+  As recorded, P4 is not accepted. Not corrected here; the reviewer decides how to resolve it (e.g. Accept at
+  resume, which records the decision with its actual time). The 02:53 preview did not change the run file
+  (previews never do).
+- **Feedback rounds: 2, protocol limit 1.** Two feedback rounds with identical text (steps 5 and 10), i.e. three
+  review #2 pauses; the protocol allows at most one feedback round and 2 listening decisions. Reported as a
+  deviation, not removed.
+- A second dashboard (default port 8501, started 2026-12-03 20:54, not by Claude Code) was running alongside the
+  8502 dashboard during the session, on the same `runs/` folder; which one each action came from is not recorded.
+
+**Clip deviation.** The protocol fixes `demo1_di.wav` as the session clip. The reviewer reports that the
+`demo1_di.wav` preview did not finish for hours, so they listened with `synthetic_plucks.wav` (the generated test
+clip, not a DI recording) instead.
+- Which runs used which clip: P4 is the only session-2 run. Its only `demo1_di.wav` render is of step 3 (pause 1);
+  the files show it finished at 20:56:14 after 13.3 s, but the reviewer did not hear it. Every decision of P4 was
+  made after listening with `synthetic_plucks.wav` (pause 1: step 3; pause 2: step 8; pause 3: step 11).
+  The worker log lists exactly these 4 renders, all finished; no other `demo1_di.wav` render was started.
+- **Run record wrong about its listening clip: yes, P4.** `RunRecord.review_clip` of P4 says `demo1_di.wav`
+  (SHA-256 fb60f5c9…), written at project creation from config; the clip actually used for listening was
+  `synthetic_plucks.wav` (SHA-256 d5269f7d…, from its render meta.json). The run file is not edited; this note is
+  the correction.
+- config.yaml still sets `demo1_di.wav` as `audio.default_clip`, so P5-P7 created as configured would also record
+  `demo1_di.wav` while the reviewer listens with `synthetic_plucks.wav`. To be decided before resuming.
+- Cause of the "preview did not finish": under diagnosis (code reading only, no renders); the evidence above shows
+  the render itself finished in seconds, so the wait was in what the dashboard showed, not in ngspice.
