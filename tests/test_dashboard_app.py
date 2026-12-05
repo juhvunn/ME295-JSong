@@ -163,6 +163,8 @@ def accepted_with_clip(monkeypatch, tmp_path):
     clips = tmp_path / "audio"
     clips.mkdir()
     monkeypatch.setenv("PEDAL_CLIPS_DIR", str(clips))
+    base = audio.cfg()                                   # no session clip configured: clips in name order
+    monkeypatch.setattr(audio, "cfg", lambda: {**base, "default_clip": None, "default_clip_sha256": None})
     wavfile.write(clips / "di_riff.wav", 48000, (np.sin(np.arange(48000) / 20) * 9000).astype(np.int16))
     at, store, _, calls = live_app(monkeypatch, tmp_path)
     monkeypatch.setattr(actions, "render_audio", lambda *a, **k: calls.append(("render_audio", a, k)))

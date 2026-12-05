@@ -112,13 +112,17 @@ def set_clip(monkeypatch, name, sha):
     monkeypatch.setattr(audio, "cfg", lambda: {**base, "default_clip": name, "default_clip_sha256": sha})
 
 
-def test_committed_session_clip_matches_config():
-    """config.yaml names the session-2 clip; the committed file must have the recorded SHA-256."""
+def test_session_clip_matches_config_and_regenerates(tmp_path):
+    """Session 2 (amended 2026-12-05): config.yaml names synthetic_plucks.wav. It is generated (gitignored), so the
+    recorded SHA-256 must also be what a fresh generation gives; the reviewer's DI clip stays committed."""
     rec = audio.default_clip_record()
-    assert rec is not None and rec["file"] == "demo1_di.wav"
-    assert hashlib.sha256((audio.clips_dir() / rec["file"]).read_bytes()).hexdigest() == rec["sha256"]
+    assert rec is not None and rec["file"] == audio.SYNTH_NAME
+    assert hashlib.sha256(audio.synth(tmp_path / audio.SYNTH_NAME).read_bytes()).hexdigest() == rec["sha256"]
     fs, x = audio.load_clip(audio.default_clip())
-    assert fs == 48000 and abs(abs(x).max() - audio.cfg()["input_peak_v"]) < 1e-9
+    assert fs == 44100 and abs(abs(x).max() - audio.cfg()["input_peak_v"]) < 1e-9
+    demo = audio.clips_dir() / "demo1_di.wav"
+    assert hashlib.sha256(demo.read_bytes()).hexdigest() == \
+        "fb60f5c900370f214f15adb40f2d73d73af07fb49f23776ef1366c60fe1226e1"
 
 
 def test_default_clip_is_checked_listed_first_and_recorded(clipdir, tmp_path, monkeypatch):

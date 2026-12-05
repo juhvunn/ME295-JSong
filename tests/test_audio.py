@@ -28,6 +28,8 @@ def clips(tmp_path, monkeypatch):
     d = tmp_path / "audio"
     d.mkdir()
     monkeypatch.setenv("PEDAL_CLIPS_DIR", str(d))
+    base = audio.cfg()                                   # generic clip handling: no session clip configured
+    monkeypatch.setattr(audio, "cfg", lambda: {**base, "default_clip": None, "default_clip_sha256": None})
     return d
 
 
