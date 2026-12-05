@@ -81,3 +81,38 @@ def test_v1_summary_has_no_solution_chain_table(tmp_path):
     assert S.main([str(tmp_path / "in"), "--set", "v1", "--out", str(tmp_path / "out")]) == 0
     assert "Solution chain tried" not in (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
     assert not (tmp_path / "out" / "solution_chain.csv").exists()
+
+
+# ---------- one-shot LLM method in the summary ----------
+def write_runs(folder, runs):
+    folder.mkdir(parents=True)
+    for r in runs:
+        (folder / f"{r.run_id}.json").write_text(r.model_dump_json(), encoding="utf-8")
+
+
+def v2_run(mode, seed, chain, ok):
+    run = c_run("G09", [chain])
+    run.mode, run.seed, run.run_id = mode, seed, f"{mode}-{seed}"
+    run.stop_reason, run.sims_used = ("all_pass" if ok else "budget"), 1
+    if mode == "one_shot_llm":
+        run.sim_budget = 1
+    return run
+
+
+def test_one_shot_runs_are_summarized_with_their_budget_note(tmp_path):
+    sol = ("od_ts808", "dist_distplus")
+    write_runs(tmp_path / "in", [v2_run("one_shot_llm", 1, sol, True), v2_run("one_shot_llm", 2, sol[::-1], False),
+                                 v2_run("random_catalog", 1, ("od_ts808",), False)])
+    assert S.main([str(tmp_path / "in"), "--set", "v2", "--out", str(tmp_path / "out")]) == 0
+    md = (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
+    assert "methods: random_catalog, one_shot_llm" in md and "one-shot LLM: one Planner proposal" in md
+    assert "| G09 | C |  | – | 0/1 (–) | 1/2 (1) |" in md                                    # per-target table
+    assert "| G09 | C | od_ts808 -> dist_distplus | one-shot LLM | 2 | 1 | 1 | 0 | 1 (1–1) |" in md  # chain table
+    assert (tmp_path / "out" / "success_vs_sims.png").exists()
+
+
+def test_summary_without_one_shot_runs_has_no_one_shot_note(tmp_path):
+    write_runs(tmp_path / "in", [v2_run("random_catalog", 1, ("od_ts808",), False)])
+    assert S.main([str(tmp_path / "in"), "--set", "v2", "--out", str(tmp_path / "out")]) == 0
+    md = (tmp_path / "out" / "summary.md").read_text(encoding="utf-8")
+    assert "one-shot" not in md

@@ -31,12 +31,14 @@ from pedal_agent.router import best_valid_score, checked_steps
 from pedal_agent.schemas import RunRecord
 
 B = REPO_ROOT / "benchmarks"
-METHODS = ("agent", "baseline_fixed_topology", "random_catalog", "random_fixed_topology", "random_fixed_topology_oracle")
+METHODS = ("agent", "baseline_fixed_topology", "random_catalog", "random_fixed_topology", "random_fixed_topology_oracle",
+           "one_shot_llm")
 SHORT = {"agent": "agent", "baseline_fixed_topology": "agent fixed-topo", "random_catalog": "random catalog",
-         "random_fixed_topology": "random fixed-topo", "random_fixed_topology_oracle": "oracle"}
-# fixed method -> colour (dataviz reference categorical slots 1-5, light mode) and marker: colour follows the method
-COLOR = dict(zip(METHODS, ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4")))
-MARKER = dict(zip(METHODS, ("o", "s", "^", "D", "v")))
+         "random_fixed_topology": "random fixed-topo", "random_fixed_topology_oracle": "oracle", "one_shot_llm": "one-shot LLM"}
+# fixed method -> colour (dataviz reference categorical slots 1-5, light mode; one-shot: an extra purple, not from the
+# validated palette, told apart by its marker) and marker: colour follows the method
+COLOR = dict(zip(METHODS, ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#6b4fbb")))
+MARKER = dict(zip(METHODS, ("o", "s", "^", "D", "v", "P")))
 GROUPS = ("A", "B", "C", "D", "Hand", "All")
 
 
@@ -390,6 +392,9 @@ def main(argv=None) -> int:
         commits[r.mode][key] += 1
     L += ["Code commits per method (runs): " + "; ".join(
         f"{SHORT[m]}: " + ", ".join(f"{c} ×{n}" for c, n in commits[m].items()) for m in methods if m in commits), ""]
+    if "one_shot_llm" in methods:
+        L += ["one-shot LLM: one Planner proposal from the targets alone, simulated once (budget 1 simulation, no common "
+              "start step); success = that design passes every window and DC check.", ""]
     L += success_table("Full set", full, methods, ci=True)
     if subset:
         L += success_table(f"Subset view ({len(subset)} targets: {', '.join(sorted(subset))}); all methods on exactly "
