@@ -164,3 +164,60 @@ Not run (do not widen pot or capacitor ranges). Which end stops could be widened
   cannot adjust. A related check that is not a range change: re-simulate the 237 end-stop designs with the
   shorted leg at a stated end resistance instead of 1 ohm (237 simulations, about 2 min).
 Both need an analysis-only render override; `block.yaml`, the Checker and the evaluated agent stay unchanged.
+
+## 1e. Follow-ups run (final report F3, 2026-12-06)
+
+Run on 2026-12-06 with `python -m scripts.lr4_endstops_followup --workers 2` (no LLM calls; 555 simulations,
+181 s). Same 237 end-stop designs as 1c (`scripts.lr4_endstops.sensitivity_jobs`). Analysis-only render override
+inside the script; `block.yaml`, `build.py`, the Checker and the evaluated agent are unchanged (a test checks
+that the override with nothing changed renders exactly what `build.render` renders). Tables:
+[lr4_endstops/followup_end_resistance.csv](lr4_endstops/followup_end_resistance.csv),
+[lr4_endstops/followup_drive_pot.csv](lr4_endstops/followup_drive_pot.csv),
+[lr4_endstops/followup.json](lr4_endstops/followup.json).
+
+**Realistic pot end resistance instead of 1 ohm.** Value and source: the maximum residual resistance in a
+manufacturer specification for 16 mm rotary pots, Taiwan Alpha Electronic, specification SP08120136 (part
+RV16A01F-20-17K), section 2.3 "Residual resistance, terminal 1~2 / 2~3": **10 ohm** for pots up to 20 k (TS-808
+tone 20 k, Fuzz Face fuzz 1 k), **20 ohm** for 20 k-100 k (TS-808 level, Distortion+ level), **50 ohm** for
+100 k-1 M (TS-808 drive, Distortion+ gain, Fuzz Face volume, all 500 k). The same table is in Alpha
+SP26030164. These are maximum values (a real pot is at or below them); every pot leg below the value is raised
+to it, others are unchanged.
+
+| | Designs | Still pass |
+|---|---|---|
+| All end-stop designs | 237 | 230 = 97 % [94-99] |
+| TS-808 tone = 1 (shorted leg 10 ohm) | 68 | 67 |
+| TS-808 drive = 1 / = 0 | 53 / 21 | 53 / 21 |
+| TS-808 level = 1 | 45 | 44 |
+| Distortion+ gain = 1 / level = 1 | 40 / 41 | 40 / 41 |
+| Fuzz Face fuzz = 1 (1 k pot, 10 ohm = 1 % of the pot) | 11 | 5 |
+| Fuzz Face volume = 0 | 5 | 3 |
+
+The 7 that fail are all random-method designs (6 random_catalog, on G02, H3, H6, 5 of them with Fuzz Face fuzz
+= 1, failing mostly "ac_peak_hz low"; 1 random_fixed_topology on G15, "gain_1k_db high"); no agent,
+fixed-topology agent or oracle design fails. So the ideal-pot end stop matters only for the Fuzz Face fuzz pot,
+whose 1 k track makes 10 ohm a large fraction; elsewhere a realistic end resistance does not change the 1c
+picture. This replaces the open point "real end resistance is not modelled" below 1c for the passing designs
+themselves; the 1c inward moves were not repeated with the new floor.
+
+**TS-808 drive pot 1 M and 2 M** (R19; the block uses 500 k). Every design with drive = 1 (53), simulated at
+drive = 1 and 0.95 with R19 = 500 k, 1 M, 2 M:
+
+| R19 | Pass at drive = 1 | Pass at drive = 0.95 |
+|---|---|---|
+| 500 k (as rendered by build.py) | 53/53 = 100 % [93-100] | 42/53 = 79 % [67-88] |
+| 1 M | 24/53 = 45 % [33-59] | 29/53 = 55 % [41-67] |
+| 2 M | 18/53 = 34 % [23-47] | 21/53 = 40 % [28-53] |
+
+- Of the 11 designs that fail at 0.95 with 500 k (as in 1d), 9 pass at 0.95 with 1 M and 9 with 2 M.
+- With the larger pot at drive = 1 most failures are "too much": ac_peak_db high 49, gain_1k_db high 39 of the
+  failing metrics (then ac_peak_hz low 5, even_odd low 4, thd_pct high 1). Moving inward at 500 k failed the other
+  way ("low", 1c).
+- By source at drive = 1, 1 M: agent 3/11, fixed-topology agent 4/12, oracle 7/14, random_catalog 2/4,
+  random_fixed_topology 8/12 (2 M: 2/11, 3/12, 5/14, 1/4, 7/12).
+
+Reading: the pass region does not simply continue past 500 k; for most designs it lies around the end of the
+500 k pot (more drive overshoots, less undershoots). With a 1 M pot the designs that need the stop at 500 k
+mostly pass with the knob inside the range (0.95, about 800 k on the log taper), so for TS-808 drive the end stop
+reflects where the window sits relative to the pot's maximum, not a target the circuit cannot reach. This is an
+analysis of a modified circuit; the benchmark and the agent keep the 500 k pot.

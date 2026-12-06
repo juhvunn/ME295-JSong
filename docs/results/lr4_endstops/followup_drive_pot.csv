@@ -1,0 +1,319 @@
+design,target,found_by,position,drive,r19,pass,score,failing,gain_1k_db,ac_peak_db
+0,G12,agent (batch S),0,1.0,500k,True,0.0,,30.074249054926337,30.1739302
+0,G12,agent (batch S),0,1.0,1Meg,True,0.0,,34.67641869823309,34.7145435
+0,G12,agent (batch S),0,1.0,2Meg,False,0.011812589852008325,ac_peak_db high,38.28625976853026,38.2869884
+0,G12,agent (batch S),0,0.95,500k,False,0.04657327230359524,ac_peak_db low,28.52808815794494,28.6409389
+0,G12,agent (batch S),0,0.95,1Meg,True,0.0,,33.26014875903909,33.3234615
+0,G12,agent (batch S),0,0.95,2Meg,True,0.0,,37.29144543825338,37.2931874
+1,G12,agent (batch S),0,1.0,500k,True,0.0,,35.023263097847135,35.11933
+1,G12,agent (batch S),0,1.0,1Meg,False,0.04815872357293863,ac_peak_db high,39.62669285696503,39.6623261
+1,G12,agent (batch S),0,1.0,2Meg,False,0.14267966437632126,ac_peak_db high,43.2383338904982,43.2389985
+1,G12,agent (batch S),0,0.95,500k,True,0.0,,33.476828200864304,33.5860869
+1,G12,agent (batch S),0,0.95,1Meg,False,0.011385050211416422,ac_peak_db high,38.20994342828607,38.2708103
+1,G12,agent (batch S),0,0.95,2Meg,False,0.11640070031712461,ac_peak_db high,42.24292228124137,42.2446025
+2,G13,agent (batch S);agent fixed-topology (batch S),0,1.0,500k,True,0.0,,34.93484123022863,35.0417645
+2,G13,agent (batch S);agent fixed-topology (batch S),0,1.0,1Meg,True,0.0,,39.54040130510906,39.715696
+2,G13,agent (batch S);agent fixed-topology (batch S),0,1.0,2Meg,True,0.0,,43.1554746544834,43.520164
+2,G13,agent (batch S);agent fixed-topology (batch S),0,0.95,500k,True,0.0,,33.387989222730766,33.4877453
+2,G13,agent (batch S);agent fixed-topology (batch S),0,0.95,1Meg,True,0.0,,38.12280752906672,38.2665692
+2,G13,agent (batch S);agent fixed-topology (batch S),0,0.95,2Meg,True,0.0,,42.158884187300984,42.447213
+3,G13,agent (batch S),0,1.0,500k,True,0.0,,34.39306003661132,34.5072876
+3,G13,agent (batch S),0,1.0,1Meg,True,0.0,,38.99762607990377,39.1802674
+3,G13,agent (batch S),0,1.0,2Meg,True,0.0,,42.61119298712077,42.9857078
+3,G13,agent (batch S),0,0.95,500k,False,0.01487017040358759,ac_peak_db low,32.84640989227083,32.9525928
+3,G13,agent (batch S),0,0.95,1Meg,True,0.0,,37.580419303867146,37.7315227
+3,G13,agent (batch S),0,0.95,2Meg,True,0.0,,41.615109930487705,41.9133301
+4,G16,agent (batch S),1,1.0,500k,True,0.0,,12.75954240423122,24.1116963
+4,G16,agent (batch S),1,1.0,1Meg,False,0.1329490857916379,gain_1k_db high;ac_peak_db high,17.551305597557803,28.3154411
+4,G16,agent (batch S),1,1.0,2Meg,False,0.48749548871846704,gain_1k_db high;ac_peak_db high,21.572035478175195,31.2275226
+4,G16,agent (batch S),1,0.95,500k,True,0.0,,11.184677598663463,22.6321
+4,G16,agent (batch S),1,0.95,1Meg,False,0.015174827456864212,ac_peak_db high,16.052697369322974,27.0645609
+4,G16,agent (batch S),1,0.95,2Meg,False,0.3890924931062566,gain_1k_db high;ac_peak_db high,20.422989467938027,30.4731388
+5,G18,agent (batch S),0,1.0,500k,True,0.0,,31.30418173837544,36.9560049
+5,G18,agent (batch S),0,1.0,1Meg,False,0.0632415727081138,ac_peak_db high,36.1028199337856,40.3606501
+5,G18,agent (batch S),0,1.0,2Meg,False,0.21672492687551836,gain_1k_db high;ac_peak_db high,40.138600983190095,42.345471
+5,G18,agent (batch S),0,0.95,500k,True,0.0,,29.728245786111973,35.6334181
+5,G18,agent (batch S),0,0.95,1Meg,False,0.03822109062170697,ac_peak_db high,34.60124871203926,39.4108726
+5,G18,agent (batch S),0,0.95,2Meg,False,0.17262389428718156,gain_1k_db high;ac_peak_db high,38.98381380622509,41.8740219
+6,G18,agent (batch S),0,1.0,500k,True,0.0,,30.716488280475584,36.368431
+6,G18,agent (batch S),0,1.0,1Meg,False,0.0477624841938882,ac_peak_db high,35.5151450548371,39.7730639
+6,G18,agent (batch S),0,1.0,2Meg,False,0.18512319830676321,gain_1k_db high;ac_peak_db high,39.550935746353176,41.7578796
+6,G18,agent (batch S),0,0.95,500k,True,0.0,,29.140546859790085,35.0458466
+6,G18,agent (batch S),0,0.95,1Meg,False,0.022742197049525844,ac_peak_db high,34.013568022562865,38.8232938
+6,G18,agent (batch S),0,0.95,2Meg,False,0.14102216830741265,gain_1k_db high;ac_peak_db high,38.39614751149118,41.2864317
+7,G18,agent (batch S),0,1.0,500k,True,0.0,,32.21114616995912,37.8628308
+7,G18,agent (batch S),0,1.0,1Meg,False,0.10248770372669216,gain_1k_db high;ac_peak_db high,37.00974672325627,41.2674981
+7,G18,agent (batch S),0,1.0,2Meg,False,0.26549555573889483,gain_1k_db high;ac_peak_db high,41.04550729896407,43.2523277
+7,G18,agent (batch S),0,0.95,500k,True,0.0,,30.635221328223555,36.54024
+7,G18,agent (batch S),0,0.95,1Meg,False,0.062110305584826137,ac_peak_db high,35.508187406776024,40.3177072
+7,G18,agent (batch S),0,0.95,2Meg,False,0.22139454720732638,gain_1k_db high;ac_peak_db high,39.890722727266585,42.7808768
+8,G18,agent (batch S),0,1.0,500k,True,0.0,,30.518893566542737,34.8120888
+8,G18,agent (batch S),0,1.0,1Meg,False,0.005848282402528884,ac_peak_db high,35.30739487334526,38.1820008
+8,G18,agent (batch S),0,1.0,2Meg,False,0.13648765476175126,gain_1k_db high;ac_peak_db high,39.31837146364224,40.153873
+8,G18,agent (batch S),0,0.95,500k,True,0.0,,28.94432165507982,33.5036741
+8,G18,agent (batch S),0,0.95,1Meg,True,0.0,,33.81037570187654,37.2388054
+8,G18,agent (batch S),0,0.95,2Meg,False,0.09267111071850681,gain_1k_db high;ac_peak_db high,38.173262630842366,39.6831438
+9,G25,agent (batch S),0,1.0,500k,True,0.0,,29.91417642987137,30.4641425
+9,G25,agent (batch S),0,1.0,1Meg,False,0.2816952058802024,gain_1k_db high;ac_peak_db high,34.51634607317811,35.1553198
+9,G25,agent (batch S),0,1.0,2Meg,False,0.5260861967677505,gain_1k_db high;ac_peak_db high,38.126187043475284,39.0079973
+9,G25,agent (batch S),0,0.95,500k,True,0.0,,28.368015627626736,28.9092528
+9,G25,agent (batch S),0,0.95,1Meg,False,0.1875396841479156,gain_1k_db high;ac_peak_db high,33.100076133984125,33.696544
+9,G25,agent (batch S),0,0.95,2Meg,False,0.4578033422031338,gain_1k_db high;ac_peak_db high,37.13137271319842,37.9177791
+10,G25,agent (batch S),0,1.0,500k,True,0.0,,26.68708620971855,26.7508621
+10,G25,agent (batch S),0,1.0,1Meg,False,0.053621108876288,gain_1k_db high;ac_peak_db high,31.293945837162685,31.4133926
+10,G25,agent (batch S),0,1.0,2Meg,False,0.2959753502288345,gain_1k_db high;ac_peak_db high,34.911373191765946,35.1962789
+10,G25,agent (batch S),0,0.95,500k,True,0.0,,25.14000647065988,25.1969969
+10,G25,agent (batch S),0,0.95,1Meg,True,0.0,,29.87581621903735,29.9698064
+10,G25,agent (batch S),0,0.95,2Meg,False,0.22849370485725898,gain_1k_db high;ac_peak_db high,33.913947345637894,34.133142
+11,G08,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,40.632502874366935,44.5431623
+11,G08,agent fixed-topology (batch S),0,1.0,1Meg,True,0.0,,45.40334513670837,47.8976805
+11,G08,agent fixed-topology (batch S),0,1.0,2Meg,True,0.0,,49.38583072039055,49.8668498
+11,G08,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,39.06154307804034,43.2408659
+11,G08,agent fixed-topology (batch S),0,0.95,1Meg,True,0.0,,43.913224569417736,46.9584297
+11,G08,agent fixed-topology (batch S),0,0.95,2Meg,True,0.0,,48.25072789157719,49.3955016
+12,G08,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,41.55311287510037,45.3580857
+12,G08,agent fixed-topology (batch S),0,1.0,1Meg,True,0.0,,47.18249749464776,49.0883075
+12,G08,agent fixed-topology (batch S),0,1.0,2Meg,True,0.0,,52.870715286221326,52.9319575
+12,G08,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,39.81317233105726,43.9394966
+12,G08,agent fixed-topology (batch S),0,0.95,1Meg,True,0.0,,45.34718861434869,48.0218386
+12,G08,agent fixed-topology (batch S),0,0.95,2Meg,True,0.0,,51.06745204242612,51.067856
+13,G12,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,31.788978633048835,35.595994
+13,G12,agent fixed-topology (batch S),0,1.0,1Meg,False,0.8883945322331149,ac_peak_db high;even_odd low,37.41655210013403,39.3257524
+13,G12,agent fixed-topology (batch S),0,1.0,2Meg,False,0.14066327167019022,ac_peak_db high,43.097932365671646,43.1626982
+13,G12,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,30.049260531078705,34.1774902
+13,G12,agent fixed-topology (batch S),0,0.95,1Meg,False,0.4984273229636497,ac_peak_db high;even_odd low,35.58210622502956,38.2593652
+13,G12,agent fixed-topology (batch S),0,0.95,2Meg,False,0.09140547832980954,ac_peak_db high,41.297858763892236,41.2987833
+14,G12,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,32.91284481727629,36.7194815
+14,G12,agent fixed-topology (batch S),0,1.0,1Meg,False,0.8548253056292754,ac_peak_db high;even_odd low,38.54046909488366,40.4492601
+14,G12,agent fixed-topology (batch S),0,1.0,2Meg,False,0.17037022727272724,ac_peak_db high,44.22202620252,44.2868094
+14,G12,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,31.17311957846496,35.3009735
+14,G12,agent fixed-topology (batch S),0,0.95,1Meg,False,0.41042235249626846,ac_peak_db high;even_odd low,36.70599964083356,39.3828688
+14,G12,agent fixed-topology (batch S),0,0.95,2Meg,False,0.12111009513742066,ac_peak_db high,42.42187113758465,42.422806
+15,G12,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,33.91390980676126,37.7202489
+15,G12,agent fixed-topology (batch S),0,1.0,1Meg,False,0.7539193080260473,ac_peak_db high;even_odd low,39.541597705415846,41.4500492
+15,G12,agent fixed-topology (batch S),0,1.0,2Meg,False,0.19683209830866794,ac_peak_db high,45.223382897253906,45.2881266
+15,G12,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,32.17417613110873,36.3017367
+15,G12,agent fixed-topology (batch S),0,0.95,1Meg,False,0.28597191110283593,ac_peak_db high;even_odd low,37.70709859347305,40.3836536
+15,G12,agent fixed-topology (batch S),0,0.95,2Meg,False,0.1475702167019026,ac_peak_db high,43.42312232705818,43.424057
+16,G13,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,36.13237628745609,36.1918876
+16,G13,agent fixed-topology (batch S),0,1.0,1Meg,True,0.0,,40.73923481490022,40.8544169
+16,G13,agent fixed-topology (batch S),0,1.0,2Meg,True,0.0,,44.35666076424025,44.6351175
+16,G13,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,34.58529684839742,34.6381248
+16,G13,agent fixed-topology (batch S),0,0.95,1Meg,True,0.0,,39.32110559151165,39.4108311
+16,G13,agent fixed-topology (batch S),0,0.95,2Meg,True,0.0,,43.3592354181122,43.5730086
+17,G13,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,38.39422845929837,41.2085646
+17,G13,agent fixed-topology (batch S),0,1.0,1Meg,True,0.0,,42.97436182922245,43.321042
+17,G13,agent fixed-topology (batch S),0,1.0,2Meg,False,0.02427684928492846,ac_peak_db high,46.54525135382706,46.5533828
+17,G13,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,36.85196350318042,40.2487598
+17,G13,agent fixed-topology (batch S),0,0.95,1Meg,True,0.0,,41.56712407217141,42.79728
+17,G13,agent fixed-topology (batch S),0,0.95,2Meg,False,0.002538387238723765,ac_peak_db high,45.56413996351579,45.5653697
+18,G16,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,16.107697303395245,25.0462728
+18,G16,agent fixed-topology (batch S),0,1.0,1Meg,False,0.4116759067190488,gain_1k_db high;ac_peak_db high,21.739920377704355,28.9330907
+18,G16,agent fixed-topology (batch S),0,1.0,2Meg,False,0.8455933952404313,gain_1k_db high;ac_peak_db high,27.51491385054131,31.1077174
+18,G16,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,14.370610362751965,23.5636369
+18,G16,agent fixed-topology (batch S),0,0.95,1Meg,False,0.2585235612178368,gain_1k_db high;ac_peak_db high,19.900136526387353,27.8426445
+18,G16,agent fixed-topology (batch S),0,0.95,2Meg,False,0.714382481044507,gain_1k_db high;ac_peak_db high,25.664565678160432,30.6194137
+19,G16,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,15.955203242310478,21.5265481
+19,G16,agent fixed-topology (batch S),0,1.0,1Meg,False,0.3194504451818918,gain_1k_db high,21.625792796531208,25.3135948
+19,G16,agent fixed-topology (batch S),0,1.0,2Meg,False,0.7256007149159974,gain_1k_db high;ac_peak_db high,27.441021719573722,28.0289056
+19,G16,agent fixed-topology (batch S),0,0.95,500k,False,0.027863112294288502,ac_peak_db low,14.209049269081289,20.0843481
+19,G16,agent fixed-topology (batch S),0,0.95,1Meg,False,0.20634854599108712,gain_1k_db high,19.77205266879392,24.2340412
+19,G16,agent fixed-topology (batch S),0,0.95,2Meg,False,0.5720079199449375,gain_1k_db high;ac_peak_db high,25.5807506861796,26.9600415
+20,G18,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,31.64273109287463,35.9355739
+20,G18,agent fixed-topology (batch S),0,1.0,1Meg,False,0.03544531875658592,ac_peak_db high,36.4312441891464,39.3055043
+20,G18,agent fixed-topology (batch S),0,1.0,2Meg,False,0.19691865094275662,gain_1k_db high;ac_peak_db high,40.44226152154209,41.2773846
+20,G18,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,30.068158349833737,34.6271555
+20,G18,agent fixed-topology (batch S),0,0.95,1Meg,False,0.010597945205479499,ac_peak_db high,34.934218933468806,38.362298
+20,G18,agent fixed-topology (batch S),0,0.95,2Meg,False,0.153101589373286,gain_1k_db high;ac_peak_db high,39.29713584137598,40.8066533
+21,G18,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,31.992317390209532,35.9045988
+21,G18,agent fixed-topology (batch S),0,1.0,1Meg,False,0.04277306867665762,gain_1k_db high;ac_peak_db high,36.76201803687851,39.2587218
+21,G18,agent fixed-topology (batch S),0,1.0,2Meg,False,0.20383308021208374,gain_1k_db high;ac_peak_db high,40.74190628914141,41.2277983
+21,G18,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,30.421529209646902,34.6023729
+21,G18,agent fixed-topology (batch S),0,0.95,1Meg,False,0.00947631717597472,ac_peak_db high,35.272396669543554,38.319721
+21,G18,agent fixed-topology (batch S),0,0.95,2Meg,False,0.16030229014954675,gain_1k_db high;ac_peak_db high,39.607800460276586,40.7564575
+22,G18,agent fixed-topology (batch S),0,1.0,500k,True,0.0,,32.25601545077591,36.5486921
+22,G18,agent fixed-topology (batch S),0,1.0,1Meg,False,0.0679083229874978,gain_1k_db high;ac_peak_db high,37.04453631546543,39.918634
+22,G18,agent fixed-topology (batch S),0,1.0,2Meg,False,0.22989714730897934,gain_1k_db high;ac_peak_db high,41.05558291627742,41.8905191
+22,G18,agent fixed-topology (batch S),0,0.95,500k,True,0.0,,30.68144245510412,35.2402714
+22,G18,agent fixed-topology (batch S),0,0.95,1Meg,False,0.026749757639620682,ac_peak_db high,35.54750694399956,38.9754208
+22,G18,agent fixed-topology (batch S),0,0.95,2Meg,False,0.18607972234539327,gain_1k_db high;ac_peak_db high,39.91044504663922,41.4197867
+23,G03,random_catalog (full knobs),1,1.0,500k,True,0.0,,8.23041932307002,12.2661525
+23,G03,random_catalog (full knobs),1,1.0,1Meg,True,0.0,,10.831459455175837,17.0277449
+23,G03,random_catalog (full knobs),1,1.0,2Meg,True,0.0,,11.936015419306068,21.0772421
+23,G03,random_catalog (full knobs),1,0.95,500k,False,0.05404577502214346,ac_peak_db low,7.070563645746598,10.6798232
+23,G03,random_catalog (full knobs),1,0.95,1Meg,True,0.0,,10.178673191438143,15.5487602
+23,G03,random_catalog (full knobs),1,0.95,2Meg,True,0.0,,11.703616650144948,19.8834967
+24,G04,random_catalog (full knobs),1,1.0,500k,True,0.0,,27.564250945322097,34.7707292
+24,G04,random_catalog (full knobs),1,1.0,1Meg,False,0.16401007360692904,gain_1k_db high,32.92984498234002,38.4146502
+24,G04,random_catalog (full knobs),1,1.0,2Meg,False,0.33449215817718553,gain_1k_db high,37.75278315483258,40.2934137
+24,G04,random_catalog (full knobs),1,0.95,500k,True,0.0,,25.8581223801803,33.3442993
+24,G04,random_catalog (full knobs),1,0.95,1Meg,False,0.10349480040093605,gain_1k_db high,31.21786790334248,37.4181305
+24,G04,random_catalog (full knobs),1,0.95,2Meg,False,0.28424364829381465,gain_1k_db high,36.331252810232016,39.8757251
+25,G04,random_catalog (full knobs),0,1.0,500k,True,0.0,,19.765861012368386,21.890989
+25,G04,random_catalog (full knobs),0,1.0,1Meg,False,0.1914777232142857,ac_peak_hz low,25.33838410813168,25.9261981
+25,G04,random_catalog (full knobs),0,1.0,2Meg,False,0.41919732275199423,gain_1k_db high;ac_peak_hz low,30.88410415758472,31.1136643
+25,G04,random_catalog (full knobs),0,0.95,500k,True,0.0,,18.03591847622917,20.512048
+25,G04,random_catalog (full knobs),0,0.95,1Meg,True,0.0,,23.52720681734711,24.3781404
+25,G04,random_catalog (full knobs),0,0.95,2Meg,False,0.29270454718537176,gain_1k_db high;ac_peak_hz low,29.141122466325058,29.5031125
+26,H1,random_catalog (full knobs),0,1.0,500k,True,0.0,,24.69724186970497,24.6975202
+26,H1,random_catalog (full knobs),0,1.0,1Meg,True,0.0,,27.317803695855822,27.8502642
+26,H1,random_catalog (full knobs),0,1.0,2Meg,False,0.270746125,ac_peak_hz low,28.440124559837365,30.4746309
+26,H1,random_catalog (full knobs),0,0.95,500k,True,0.0,,23.533250658360352,23.5671385
+26,H1,random_catalog (full knobs),0,0.95,1Meg,True,0.0,,26.658151743037763,26.8987533
+26,H1,random_catalog (full knobs),0,0.95,2Meg,False,0.1627045233333333,ac_peak_hz low,28.202973580071145,29.6825943
+27,G03,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,16.767629461960077,20.8817111
+27,G03,random_fixed_topology (full knobs),0,1.0,1Meg,False,0.05438960532354298,ac_peak_db high,21.973901730188963,22.9751495
+27,G03,random_fixed_topology (full knobs),0,1.0,2Meg,False,0.21479660853602575,ac_peak_db high,26.374760171965598,26.4704181
+27,G03,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,15.083452795309945,19.9909951
+27,G03,random_fixed_topology (full knobs),0,0.95,1Meg,False,0.020073116108306678,ac_peak_db high,20.334087552062613,22.2273932
+27,G03,random_fixed_topology (full knobs),0,0.95,2Meg,False,0.16703379531895363,ac_peak_db high,25.1234303068659,25.4296664
+28,G03,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,16.53375728498543,16.7234669
+28,G03,random_fixed_topology (full knobs),0,1.0,1Meg,False,0.005786617714548073,ac_peak_db high,21.401357852058055,21.9160904
+28,G03,random_fixed_topology (full knobs),0,1.0,2Meg,False,0.22236447911886184,ac_peak_db high,25.022462650997184,26.635322
+28,G03,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,14.896394077092046,15.0520841
+28,G03,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,19.912893132304358,20.2684015
+28,G03,random_fixed_topology (full knobs),0,0.95,2Meg,False,0.1566810463515375,ac_peak_db high,24.064213155059168,25.20408
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,33.020968712728404,34.6747869
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,36.24648867316136,39.00015
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,37.979728872733546,42.3111693
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,31.738993315255254,33.1868897
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,35.364838417996665,37.686104
+29,G06,oracle (full knobs);random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,37.57642778819498,41.3993471
+30,G12,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,35.344976984138086,35.493653
+30,G12,random_fixed_topology (full knobs),0,1.0,1Meg,False,0.04592638477801258,ac_peak_db high,39.49833592992174,39.5778544
+30,G12,random_fixed_topology (full knobs),0,1.0,2Meg,False,0.14013578224101472,ac_peak_db high,42.00315799521984,43.142738
+30,G12,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,33.82702934753857,34.4283391
+30,G12,random_fixed_topology (full knobs),0,0.95,1Meg,False,0.012249447674418582,ac_peak_db high,38.30318600552773,38.3035191
+30,G12,random_fixed_topology (full knobs),0,0.95,2Meg,False,0.11181860200845652,ac_peak_db high,41.403930549236755,42.0712159
+31,G13,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,33.020968712728404,34.6747869
+31,G13,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,36.24648867316136,39.00015
+31,G13,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,37.979728872733546,42.3111693
+31,G13,random_fixed_topology (full knobs),0,0.95,500k,False,0.007865778774290014,ac_peak_db low,31.738993315255254,33.1868897
+31,G13,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,35.364838417996665,37.686104
+31,G13,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,37.57642778819498,41.3993471
+32,G13,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,35.89366921236253,37.5286314
+32,G13,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,40.28649105343981,42.2738439
+32,G13,random_fixed_topology (full knobs),0,1.0,2Meg,False,0.01756337733773369,ac_peak_db high,43.51102721570336,46.2482555
+32,G13,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,34.38191252737497,35.9657115
+32,G13,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,38.95796192282124,40.7913777
+32,G13,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,42.65182469956966,45.1122527
+33,G13,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,32.12789153657847,33.7679957
+33,G13,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,36.516489056283994,38.5056448
+33,G13,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,39.736266602201674,42.4755165
+33,G13,random_fixed_topology (full knobs),0,0.95,500k,False,0.03714359043348298,ac_peak_db low,30.617124641123063,32.2075469
+33,G13,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,35.18948722053229,37.0253104
+33,G13,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,38.878473454683025,41.3398508
+34,G13,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,33.169335991077325,33.5754256
+34,G13,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,37.50278320595567,38.1625716
+34,G13,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,40.625439616424686,41.8407715
+34,G13,random_fixed_topology (full knobs),0,0.95,500k,False,0.042235674140508245,ac_peak_db low,31.667526390508804,32.0372167
+34,G13,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,36.19883708041305,36.7457227
+34,G13,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,39.80095059481759,40.810035
+35,G18,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,35.344976984138086,35.493653
+35,G18,random_fixed_topology (full knobs),0,1.0,1Meg,False,0.1262505942865488,gain_1k_db high;ac_peak_db high,39.49833592992174,39.5778544
+35,G18,random_fixed_topology (full knobs),0,1.0,2Meg,False,0.2888815731226321,gain_1k_db high;ac_peak_db high,42.00315799521984,43.142738
+35,G18,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,33.82702934753857,34.4283391
+35,G18,random_fixed_topology (full knobs),0,0.95,1Meg,False,0.059891367828406844,gain_1k_db high;ac_peak_db high,38.30318600552773,38.3035191
+35,G18,random_fixed_topology (full knobs),0,0.95,2Meg,False,0.2442141993406004,gain_1k_db high;ac_peak_db high,41.403930549236755,42.0712159
+36,H1,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,38.21408913643577,38.5535245
+36,H1,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,42.73948927532018,43.6317827
+36,H1,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,45.75965272111893,48.161282
+36,H1,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,36.63031174541057,36.9026093
+36,H1,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,41.3957395331401,42.0322789
+36,H1,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,45.00325370148397,46.7991477
+37,H4,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,19.974038015795916,22.6484795
+37,H4,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,22.701883519445115,26.9962895
+37,H4,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,24.017056324558894,30.3626423
+37,H4,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,18.816446155847867,21.1598261
+37,H4,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,21.988101927470666,25.6725576
+37,H4,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,23.72240851780741,29.4325556
+38,H6,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,38.21408913643577,38.5535245
+38,H6,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,42.73948927532018,43.6317827
+38,H6,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,45.75965272111893,48.161282
+38,H6,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,36.63031174541057,36.9026093
+38,H6,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,41.3957395331401,42.0322789
+38,H6,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,45.00325370148397,46.7991477
+39,H6,random_fixed_topology (full knobs),0,1.0,500k,True,0.0,,36.48662208038289,37.9433635
+39,H6,random_fixed_topology (full knobs),0,1.0,1Meg,True,0.0,,42.11076051107009,43.6112122
+39,H6,random_fixed_topology (full knobs),0,1.0,2Meg,True,0.0,,47.75245012713931,49.6232799
+39,H6,random_fixed_topology (full knobs),0,0.95,500k,True,0.0,,34.74623879949285,36.20576
+39,H6,random_fixed_topology (full knobs),0,0.95,1Meg,True,0.0,,40.2790524725166,41.7486691
+39,H6,random_fixed_topology (full knobs),0,0.95,2Meg,True,0.0,,45.973120992260725,47.6539595
+40,G07,oracle (full knobs),1,1.0,500k,True,0.0,,3.108119617949348,10.4393208
+40,G07,oracle (full knobs),1,1.0,1Meg,True,0.0,,8.641060821076975,14.7205702
+40,G07,oracle (full knobs),1,1.0,2Meg,False,0.14862517060778224,gain_1k_db high;thd_pct high,13.963940148418732,17.3940157
+40,G07,oracle (full knobs),1,0.95,500k,True,0.0,,1.3793536385492577,8.90051416
+40,G07,oracle (full knobs),1,0.95,1Meg,True,0.0,,6.8522799132785135,13.4605397
+40,G07,oracle (full knobs),1,0.95,2Meg,False,0.02805385340053267,thd_pct high,12.329080981508962,16.7526037
+41,G07,oracle (full knobs),1,1.0,500k,True,0.0,,2.5523168758379833,8.48383858
+41,G07,oracle (full knobs),1,1.0,1Meg,True,0.0,,7.900843968070989,13.6391969
+41,G07,oracle (full knobs),1,1.0,2Meg,False,0.0157156845298092,gain_1k_db high,13.112889487279837,18.8794123
+41,G07,oracle (full knobs),1,0.95,500k,False,0.00467034257637767,gain_1k_db low,0.9054513893582692,6.89383782
+41,G07,oracle (full knobs),1,0.95,1Meg,True,0.0,,6.16139598243706,11.9578176
+41,G07,oracle (full knobs),1,0.95,2Meg,True,0.0,,11.507703340143417,17.2028863
+42,G11,oracle (full knobs),0,1.0,500k,True,0.0,,30.425555924284357,33.1480287
+42,G11,oracle (full knobs),0,1.0,1Meg,False,0.14334193663326142,gain_1k_db high;ac_peak_db high,35.423677073552405,36.0893853
+42,G11,oracle (full knobs),0,1.0,2Meg,False,0.3585631580675984,gain_1k_db high;ac_peak_db high,39.340419318664964,39.3530057
+42,G11,oracle (full knobs),0,0.95,500k,True,0.0,,28.77096667661409,32.4030926
+42,G11,oracle (full knobs),0,0.95,1Meg,False,0.06081807702908687,gain_1k_db high;ac_peak_db high,33.87644877973407,34.8834623
+42,G11,oracle (full knobs),0,0.95,2Meg,False,0.2979301485613484,gain_1k_db high;ac_peak_db high,38.27308041946244,38.3974091
+43,G11,oracle (full knobs),0,1.0,500k,True,0.0,,29.488184350799884,29.4991309
+43,G11,oracle (full knobs),0,1.0,1Meg,False,0.10504599028291173,gain_1k_db high;ac_peak_db high,35.10783139869176,35.127003
+43,G11,oracle (full knobs),0,1.0,2Meg,False,0.4455414165662208,gain_1k_db high;ac_peak_db high,40.73872952403509,40.8568025
+43,G11,oracle (full knobs),0,0.95,500k,True,0.0,,27.748635287515274,27.7594223
+43,G11,oracle (full knobs),0,0.95,1Meg,True,0.0,,33.27800276376971,33.2920257
+43,G11,oracle (full knobs),0,0.95,2Meg,False,0.33744740488815705,gain_1k_db high;ac_peak_db high,38.96391466405652,39.02502
+44,G21,oracle (full knobs),1,1.0,500k,True,0.0,,48.28019037434529,52.6348074
+44,G21,oracle (full knobs),1,1.0,1Meg,True,0.0,,51.542031847844854,53.7559111
+44,G21,oracle (full knobs),1,1.0,2Meg,True,0.0,,53.319557300967745,54.7308609
+44,G21,oracle (full knobs),1,0.95,500k,True,0.0,,46.99203697923829,52.0238444
+44,G21,oracle (full knobs),1,0.95,1Meg,True,0.0,,50.64624704247546,53.5050788
+44,G21,oracle (full knobs),1,0.95,2Meg,True,0.0,,52.90332946462465,54.0642027
+45,G22,oracle (full knobs),0,1.0,500k,True,0.0,,55.784724263292695,55.7915203
+45,G22,oracle (full knobs),0,1.0,1Meg,False,0.49573264841988823,gain_1k_db high;even_odd low,61.30610956849674,61.3579105
+45,G22,oracle (full knobs),0,1.0,2Meg,False,0.1368280015702,gain_1k_db high,66.58401605196661,66.9915444
+45,G22,oracle (full knobs),0,0.95,500k,True,0.0,,54.05703244495526,54.0606206
+45,G22,oracle (full knobs),0,0.95,1Meg,False,0.016858728161696784,gain_1k_db high;even_odd low,59.52307473221269,59.549852
+45,G22,oracle (full knobs),0,0.95,2Meg,False,0.5945481057978594,gain_1k_db high;even_odd low,64.96960857196457,65.1875166
+46,G22,oracle (full knobs),0,1.0,500k,True,0.0,,48.47788032383424,48.8838893
+46,G22,oracle (full knobs),0,1.0,1Meg,True,0.0,,53.215319484876574,53.5634053
+46,G22,oracle (full knobs),0,1.0,2Meg,True,0.0,,57.12009355137702,57.3401345
+46,G22,oracle (full knobs),0,0.95,500k,False,0.024093642325344014,gain_1k_db low,46.911818613420714,47.3241519
+46,G22,oracle (full knobs),0,0.95,1Meg,True,0.0,,51.739938509326976,52.1159384
+46,G22,oracle (full knobs),0,0.95,2Meg,True,0.0,,56.014905166605345,56.2828701
+47,G22,oracle (full knobs),0,1.0,500k,True,0.0,,51.62356661038469,52.6775
+47,G22,oracle (full knobs),0,1.0,1Meg,True,0.0,,54.46705398570414,56.9225556
+47,G22,oracle (full knobs),0,1.0,2Meg,True,0.0,,55.72593048522343,60.2131781
+47,G22,oracle (full knobs),0,0.95,500k,True,0.0,,50.39477223018627,51.1958429
+47,G22,oracle (full knobs),0,0.95,1Meg,True,0.0,,53.73899568760913,55.642106
+47,G22,oracle (full knobs),0,0.95,2Meg,True,0.0,,55.45838315044299,59.2831253
+48,G22,oracle (full knobs),0,1.0,500k,True,0.0,,48.955214884750326,49.5598847
+48,G22,oracle (full knobs),0,1.0,1Meg,True,0.0,,53.65183932076653,54.3738674
+48,G22,oracle (full knobs),0,1.0,2Meg,True,0.0,,57.47301955153658,58.4586709
+48,G22,oracle (full knobs),0,0.95,500k,False,0.014026409770724748,gain_1k_db low,47.39575048232126,47.9823482
+48,G22,oracle (full knobs),0,0.95,1Meg,True,0.0,,52.19379784071766,52.8649566
+48,G22,oracle (full knobs),0,0.95,2Meg,True,0.0,,56.39889920851813,57.2814617
+49,G22,oracle (full knobs),0,1.0,500k,True,0.0,,57.83027788032564,59.7263167
+49,G22,oracle (full knobs),0,1.0,1Meg,False,0.08048185666775315,gain_1k_db high,63.2838223450303,65.3966831
+49,G22,oracle (full knobs),0,1.0,2Meg,False,0.1672186072857767,gain_1k_db high,68.36399382872794,71.4026273
+49,G22,oracle (full knobs),0,0.95,500k,True,0.0,,56.11223447125511,57.9889969
+49,G22,oracle (full knobs),0,0.95,1Meg,False,0.050563669125577825,gain_1k_db high,61.531514100685094,63.534954
+49,G22,oracle (full knobs),0,0.95,2Meg,False,0.14109655676425092,gain_1k_db high,66.83402532968218,69.4384075
+50,G24,oracle (full knobs),1,1.0,500k,True,0.0,,48.28019037434529,52.6348074
+50,G24,oracle (full knobs),1,1.0,1Meg,False,0.02550799538091635,gain_1k_db high,51.542031847844854,53.7559111
+50,G24,oracle (full knobs),1,1.0,2Meg,False,0.06087459810918716,gain_1k_db high,53.319557300967745,54.7308609
+50,G24,oracle (full knobs),1,0.95,500k,True,0.0,,46.99203697923829,52.0238444
+50,G24,oracle (full knobs),1,0.95,1Meg,False,0.007684978958922811,gain_1k_db high,50.64624704247546,53.5050788
+50,G24,oracle (full knobs),1,0.95,2Meg,False,0.05259310514573517,gain_1k_db high,52.90332946462465,54.0642027
+51,G25,oracle (full knobs),0,1.0,500k,True,0.0,,24.232426621466384,25.3955785
+51,G25,oracle (full knobs),0,1.0,1Meg,False,0.12327591755530795,ac_peak_hz low,27.677120140504897,30.1452167
+51,G25,oracle (full knobs),0,1.0,2Meg,False,0.38920630527631384,ac_peak_hz low;ac_peak_db high,29.417316143462553,34.1569632
+51,G25,oracle (full knobs),0,0.95,500k,False,0.03269543135892786,gain_1k_db low,22.857406956988534,23.8058105
+51,G25,oracle (full knobs),0,0.95,1Meg,False,0.0819571844660194,ac_peak_hz low,26.746076914044966,28.6732452
+51,G25,oracle (full knobs),0,0.95,2Meg,False,0.3161269747817965,ac_peak_hz low;ac_peak_db high,29.03002549665639,32.9747016
+52,G25,oracle (full knobs),0,1.0,500k,True,0.0,,29.488184350799884,29.4991309
+52,G25,oracle (full knobs),0,1.0,1Meg,False,0.3001419074049426,gain_1k_db high;ac_peak_db high,35.10783139869176,35.127003
+52,G25,oracle (full knobs),0,1.0,2Meg,False,0.6721963280763181,gain_1k_db high;ac_peak_db high,40.73872952403509,40.8568025
+52,G25,oracle (full knobs),0,0.95,500k,True,0.0,,27.748635287515274,27.7594223
+52,G25,oracle (full knobs),0,0.95,1Meg,False,0.18012208784999945,gain_1k_db high;ac_peak_db high,33.27800276376971,33.2920257
+52,G25,oracle (full knobs),0,0.95,2Meg,False,0.5540830767768613,gain_1k_db high;ac_peak_db high,38.96391466405652,39.02502

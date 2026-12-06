@@ -1,0 +1,128 @@
+{
+ "source": "Taiwan Alpha Electronic Co., specification SP08120136 (part RV16A01F-20-17K), section 2.3 residual resistance, terminals 1-2 / 2-3",
+ "residual_ohms": {
+  "<=20k": 10,
+  "20k-100k": 20,
+  "100k-1M": 50
+ },
+ "A": {
+  "designs": 237,
+  "still_pass": {
+   "k": 230,
+   "n": 237,
+   "p": 0.9704641350210971,
+   "lo": 0.9402989622664644,
+   "hi": 0.9856208123904056
+  },
+  "per_end_knob_designs_pass": {
+   "dist_distplus.gain=0": {
+    "designs": 12,
+    "pass": 12
+   },
+   "dist_distplus.gain=1": {
+    "designs": 40,
+    "pass": 40
+   },
+   "dist_distplus.level=0": {
+    "designs": 1,
+    "pass": 1
+   },
+   "dist_distplus.level=1": {
+    "designs": 41,
+    "pass": 41
+   },
+   "fuzz_ff_si.fuzz=0": {
+    "designs": 4,
+    "pass": 4
+   },
+   "fuzz_ff_si.fuzz=1": {
+    "designs": 11,
+    "pass": 5
+   },
+   "fuzz_ff_si.volume=0": {
+    "designs": 5,
+    "pass": 3
+   },
+   "fuzz_ff_si.volume=1": {
+    "designs": 10,
+    "pass": 10
+   },
+   "od_ts808.drive=0": {
+    "designs": 21,
+    "pass": 21
+   },
+   "od_ts808.drive=1": {
+    "designs": 53,
+    "pass": 53
+   },
+   "od_ts808.level=0": {
+    "designs": 3,
+    "pass": 3
+   },
+   "od_ts808.level=1": {
+    "designs": 45,
+    "pass": 44
+   },
+   "od_ts808.tone=0": {
+    "designs": 23,
+    "pass": 23
+   },
+   "od_ts808.tone=1": {
+    "designs": 68,
+    "pass": 67
+   }
+  }
+ },
+ "B": {
+  "designs": 53,
+  "by": {
+   "drive=1,R19=500k": {
+    "k": 53,
+    "n": 53,
+    "p": 1.0,
+    "lo": 0.9324156955469234,
+    "hi": 1.0
+   },
+   "drive=1,R19=1Meg": {
+    "k": 24,
+    "n": 53,
+    "p": 0.4528301886792453,
+    "lo": 0.3265736816014746,
+    "hi": 0.585462573535608
+   },
+   "drive=1,R19=2Meg": {
+    "k": 18,
+    "n": 53,
+    "p": 0.33962264150943394,
+    "lo": 0.22686862857429074,
+    "hi": 0.4740546388917903
+   },
+   "drive=0.95,R19=500k": {
+    "k": 42,
+    "n": 53,
+    "p": 0.7924528301886793,
+    "lo": 0.6654199754433079,
+    "hi": 0.8799552427067794
+   },
+   "drive=0.95,R19=1Meg": {
+    "k": 29,
+    "n": 53,
+    "p": 0.5471698113207547,
+    "lo": 0.41453742646439184,
+    "hi": 0.6734263183985253
+   },
+   "drive=0.95,R19=2Meg": {
+    "k": 21,
+    "n": 53,
+    "p": 0.39622641509433965,
+    "lo": 0.27589211919038936,
+    "hi": 0.5305876421111926
+   }
+  },
+  "fail_at_0.95_with_500k": 11,
+  "fail_at_0.95_500k_pass_at_0.95_1Meg": 9,
+  "fail_at_0.95_500k_pass_at_0.95_2Meg": 9
+ },
+ "simulations": 555,
+ "wall_s": 181.0
+}
