@@ -1,5 +1,6 @@
 """The Streamlit page runs without errors (streamlit.testing, no browser, no simulations)."""
 import json
+import re
 
 import pytest
 
@@ -52,7 +53,7 @@ def test_benchmark_run_page_renders_without_badge():
     at.radio[0].set_value("Benchmark runs").run()
     assert not at.exception, at.exception
     text = html(at)
-    assert data.ILLUSTRATIVE_BADGE not in text and "Benchmark v1" in text
+    assert data.ILLUSTRATIVE_BADGE not in text and re.search(r"Benchmark v\d", text)   # newest local set first
 
 
 # ---------- live mode (actions stubbed: no worker, no simulation) ----------
