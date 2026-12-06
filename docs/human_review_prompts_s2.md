@@ -109,3 +109,21 @@ Decided by the reviewer; recorded by Claude Code.
   Accepts or Stops without accepting. That decision is recorded with its actual time.
 - Example clips the reviewer added to `audio/` were moved to `audio_examples/` (untracked) so they are not offered
   as clips in the dashboard; only `demo1_di.wav` and `synthetic_plucks.wav` remain in `audio/`.
+
+## Session completed (recorded 2026-12-06 by Claude Code, from the run files and the reviewer's notes)
+
+Resumed 2026-12-06 with the dashboard on 127.0.0.1:8502, real LLM, commit d138359 (clean tree, no batch or other
+job running; dashboard stopped after the session). Run ids (the analysis command above uses these):
+
+| Prompt | Run id | Outcome |
+|---|---|---|
+| P4 | `20261203-205441-i-want-something-a-1f20` | previewed step 11, then **Accept** 02:22:35 -08:00 (no further feedback, as the amendment set) |
+| P5 | `20261206-023414-i-want-a-nasty-01bb` | 3 feedback rounds, then **Accept** of step 13, 02:45:29 |
+| P6 | `20261206-024640-i-want-my-guitar-8203` | **Accept** of step 3 at the first pause, 02:49:54 |
+| P7 | `20261206-025031-i-want-a-smooth-d922` | **Accept** of step 10 at the first pause, 02:54:39 |
+
+Deviation, P5: 3 feedback rounds with the same text ("higher high frequency gain"), protocol limit 1. Reviewer's
+note: "I gave the feedback 'higher high frequency gain' and had to send it about twice before the sound and I/O
+graphs changed, then accepted." Rounds 1-2 changed only C1 (gain at 1-10 kHz moved by at most 0.17 dB); round 3
+added dist_distplus. Reviewer's notes on P6 and P7: "sounded good, accepted." Analysis and the per-round
+numbers: `docs/results/lr4_review_s2.md`. No run was deleted, re-run or edited.

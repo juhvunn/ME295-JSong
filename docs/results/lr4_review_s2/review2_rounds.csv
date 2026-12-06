@@ -1,0 +1,10 @@
+run_id,pause,stop,best_score_at_pause,sims_at_pause,design_step,checker_pass,design_dc_ok,best_score_step,best_score_step_pass,decision,human_accept,decided_before_f1,feedback_text,reason,round_sims,round_best_score,best_score_after_round,taken_step,taken_step_pass
+20261203-205441-i-want-something-a-1f20,1,all_pass,0.0,1,3,True,True,3,True,feedback,False,False,I'd like to dial back the highs a bit and bring out the low end more.,,3,0.0,0.0,3,True
+20261203-205441-i-want-something-a-1f20,2,all_pass,0.0,4,8,True,True,3,True,feedback,False,False,I'd like to dial back the highs a bit and bring out the low end more.,,1,0.0,0.0,8,True
+20261203-205441-i-want-something-a-1f20,3,all_pass,0.0,5,11,True,True,3,True,accept,True,False,,,,,,11,True
+20261206-023414-i-want-a-nasty-01bb,1,all_pass,0.0,2,4,True,True,4,True,feedback,False,False,higher high frequency gain,,1,0.0,0.0,4,True
+20261206-023414-i-want-a-nasty-01bb,2,all_pass,0.0,3,7,True,True,4,True,feedback,False,False,higher high frequency gain,,1,0.0,0.0,7,True
+20261206-023414-i-want-a-nasty-01bb,3,all_pass,0.0,4,10,True,True,4,True,feedback,False,False,higher high frequency gain,,1,0.0,0.0,10,True
+20261206-023414-i-want-a-nasty-01bb,4,all_pass,0.0,5,13,True,True,4,True,accept,True,False,,,,,,13,True
+20261206-024640-i-want-my-guitar-8203,1,all_pass,0.0,1,3,True,True,3,True,accept,True,False,,,,,,3,True
+20261206-025031-i-want-a-smooth-d922,1,all_pass,0.0,8,10,True,True,10,True,accept,True,False,,,,,,10,True
