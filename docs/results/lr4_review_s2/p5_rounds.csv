@@ -1,0 +1,5 @@
+pause,design_step,agent,action,change,checker_pass,decision,peak_hz,peak_db,gain_20hz_db,gain_1000hz_db,gain_2000hz_db,gain_5000hz_db,gain_10000hz_db,gain_10k_minus_1k_db,out_pk_pk_v
+1,4,planner,adjust_params,volume 0.2 → 0.4,True,feedback,151.7,1.54,-10.5,-5.54,-11.01,-18.8,-24.79,-19.25,0.0226
+2,7,planner,adjust_params,C1 2.2e-06 → 4.7e-07,True,feedback,174.2,1.94,-18.21,-5.42,-10.98,-18.8,-24.79,-19.37,0.0224
+3,10,planner,adjust_params,C1 4.7e-07 → 2.2e-07,True,feedback,219.3,2.13,-24.43,-5.25,-10.94,-18.8,-24.8,-19.56,0.0224
+4,13,planner,add_block,Added dist_distplus,True,accept,331.9,9.16,-38.78,4.01,-2.05,-13.04,-25.55,-29.56,0.0771

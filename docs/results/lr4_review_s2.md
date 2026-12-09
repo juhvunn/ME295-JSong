@@ -5,7 +5,7 @@ and earlier deviations: `docs/human_review_prompts_s2.md`. Generated tables:
 `python -m scripts.review_summary runs/20261203-205441-i-want-something-a-1f20.json runs/20261206-023414-i-want-a-nasty-01bb.json runs/20261206-024640-i-want-my-guitar-8203.json runs/20261206-025031-i-want-a-smooth-d922.json --out results/final/review_s2`
 (output copied to `docs/results/lr4_review_s2/`: summary.md, runs.csv, review1_targets.csv, review2_rounds.csv).
 The P5 frequency-response numbers below come from the AC sweep stored in each step's CheckReport
-(`report.plots.freq_hz`, `report.plots.mag_db`), interpolated linearly in log-frequency at 1, 2, 5 and 10 kHz.
+(`report.plots.freq_hz`, `report.plots.mag_db`), interpolated linearly in log-frequency at 1, 2, 5 and 10 kHz. Script (added 2026-12-08): `python -m scripts.review_rounds_response runs/20261206-023414-i-want-a-nasty-01bb.json --out docs/results/lr4_review_s2/p5_rounds.csv`; the P5 table below matches its output (one cell, step 10 "10 kHz minus 1 kHz", corrected from -19.55 to the script value -19.56 on 2026-12-08: the first version subtracted rounded values).
 
 All times are local (-08:00). Real LLM (claude-opus-5-5). The reviewer's notes, in their words, are quoted where used.
 
@@ -57,7 +57,7 @@ the stored sweep). Output peak-to-peak: the 1 kHz, 0.3 V test tone (stored trans
 |---|---|---|---|---|---|---|---|---|---|---|
 | step 4 (pause 1) | before feedback | – | 152, 1.54 | -5.54 dB | -11.01 | -18.80 | -24.79 | -10.50 | -19.25 dB | 0.0226 V |
 | step 7 (pause 2) | round 1: adjust_params | C1 2.2 µF → 470 nF | 174, 1.94 | -5.42 | -10.98 | -18.80 | -24.79 | -18.21 | -19.37 | 0.0224 |
-| step 10 (pause 3) | round 2: adjust_params | C1 470 nF → 220 nF | 219, 2.13 | -5.25 | -10.94 | -18.80 | -24.80 | -24.43 | -19.55 | 0.0224 |
+| step 10 (pause 3) | round 2: adjust_params | C1 470 nF → 220 nF | 219, 2.13 | -5.25 | -10.94 | -18.80 | -24.80 | -24.43 | -19.56 | 0.0224 |
 | step 13 (pause 4, accepted) | round 3: add_block | added dist_distplus after the fuzz (gain 0.8, level 0.35, no clipping, C7 470 pF) | 332, 9.16 | +4.01 | -2.05 | -13.04 | -25.55 | -38.78 | -29.56 | 0.0771 |
 
 Each round simulated 1 design; duplicates not simulated: 0; Validate rejections: 0. Each round's design passed
@@ -70,7 +70,7 @@ What this shows:
   The Planner's stated reason was "This cuts bass going into the fuzz so the highs come forward."
 - Round 3 (topology change) raised the gain by +9.3 dB at 1 kHz, +8.9 dB at 2 kHz and +5.8 dB at 5 kHz, but
   -0.7 dB at 10 kHz, and the output level about 3.4× (0.0224 → 0.0771 V pk-pk). Relative to 1 kHz the 10 kHz
-  response is 10.3 dB lower than before (-19.6 → -29.6 dB): the change is mostly more level and upper-mid gain, not
+  response is 10.0 dB lower than before (-19.56 → -29.56 dB; corrected 2026-12-08 from "10.3 dB", which compared with step 4 instead of step 10): the change is mostly more level and upper-mid gain, not
   more treble. The reviewer accepted this design.
 - "Higher high frequency gain" is not a metric in the approved spec (targets: THD, even/odd, gain at 1 kHz, peak
   frequency 60-800 Hz, output level), so the Checker could not tell whether a round met the request; every design

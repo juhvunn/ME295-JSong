@@ -1,0 +1,13 @@
+# Conda environment for this project (name me295). ngspice 41 from conda-forge (the version every result used:
+# conda-forge ngspice 41, builds h57928b3_0 / h295a5eb_0 on Windows); Python packages pinned in
+# requirements.txt (top level) and requirements-lock.txt (full lock).
+#   conda env create -f environment.yml
+name: me295
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.15
+  - ngspice=41
+  - pip
+  - pip:
+      - -r requirements-lock.txt

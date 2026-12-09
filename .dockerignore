@@ -1,0 +1,12 @@
+# Never send secrets or local data into an image.
+.env
+.env.*
+**/.env
+runs/
+results/
+logs/
+audio_examples/
+projects/
+**/__pycache__/
+.git/
+.claude/
