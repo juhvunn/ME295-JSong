@@ -11,3 +11,6 @@ projects/
 exports/
 # synthetic test clip, generated on first use by pedal_agent/audio.py (python -m pedal_agent.audio synth)
 audio/synthetic_plucks.wav
+# T5 A/B listening renders: derived from the DI recording, regenerate with python -m scripts.ab_listening
+docs/results/ab_listening/**/*.wav
+docs/results/ab_listening/levels.csv
