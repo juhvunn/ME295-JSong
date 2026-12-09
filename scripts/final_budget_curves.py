@@ -21,6 +21,15 @@ Groups: All, and checked categories (benchmarks/v1_labels_check.yaml) A/B/C/D, H
 Outputs (default results/final/budget_curves/): curves.csv (view, method, group, k, runs, solved, rate,
 wilson_lo, wilson_hi, target_weighted_rate), first_proposal.csv, curves_<view>.png, summary.md.
 Usage: python -m scripts.final_budget_curves [--out DIR]
+
+Benchmark v2 (--set v2, added 2026-12-06; the v1 output above is unchanged): one view with all six methods on the
+15 v2 targets (runs/bench/v2/<method>, every method at the full knob range [0, 1]); groups All, B, C from
+benchmarks/v2.yaml. Simulation 1 is od_ts808 at defaults for the agent, fixed-topology agent and both random
+methods, the hidden solution chain at defaults for the oracle. The one-shot LLM (budget 1, no start step) has
+one simulation, its only proposal: it is drawn as a single point at k = 2 (the first proposal of the other methods;
+unlike them it saw no simulation result). Outputs (default results/final/budget_curves_v2/): curves.csv,
+first_proposal.csv (incl. one-shot), curves_v2.png, paper_v2.png (single column, 3.5 in wide, 300 dpi), summary.md.
+Usage: python -m scripts.final_budget_curves --set v2 [--out DIR]
 """
 import argparse
 import csv
@@ -171,11 +180,139 @@ def summary(data: dict, fp: list[dict]) -> str:
     return "\n".join(L)
 
 
+# ---------- benchmark v2 ----------
+V2_LOOP = ("agent", "baseline_fixed_topology", "random_catalog", "random_fixed_topology", "random_fixed_topology_oracle")
+V2_TITLE = "Benchmark v2 (15 targets: B 7, C 8); every method full knob range [0, 1]"
+V2_OUT = REPO_ROOT / "results" / "final" / "budget_curves_v2"
+
+
+def v2_view() -> dict:
+    return {"key": "v2", "title": V2_TITLE, "targets": None, "folders": {m: f"runs/bench/v2/{m}" for m in V2_LOOP}}
+
+
+def v2_groups() -> dict[str, str]:
+    return {t["id"]: t["category"] for t in yaml.safe_load((B / "v2.yaml").read_text(encoding="utf-8"))["targets"]}
+
+
+def one_shot_points(root: Path = REPO_ROOT, groups=None) -> dict[str, dict]:
+    """One-shot LLM on v2: solved / runs per group (its single simulation is its only proposal)."""
+    groups = groups or v2_groups()
+    runs = load_runs(root / "runs/bench/v2/one_shot_llm")
+    assert all(r.mode == "one_shot_llm" and r.sim_budget == 1 for r in runs)
+    out = {}
+    for g in ("All", "B", "C"):
+        rs = [r for r in runs if g == "All" or groups.get(r.benchmark.target_id) == g]
+        if rs:
+            k = sum(success(r) for r in rs)
+            lo, hi = wilson(k, len(rs))
+            out[g] = {"runs": len(rs), "targets": len({r.benchmark.target_id for r in rs}), "solved": k,
+                      "rate": k / len(rs), "wilson_lo": lo, "wilson_hi": hi}
+    return out
+
+
+def plot_paper(path: Path, d: dict, one_shot: dict | None, group: str = "All") -> None:
+    """Single-column figure: 3.5 in wide, 6.5-7.5 pt text at print size, 300 dpi."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    with plt.rc_context({"font.size": 7, "axes.labelsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
+                         "legend.fontsize": 6.5, "font.family": "DejaVu Sans"}):
+        fig, ax = plt.subplots(figsize=(3.5, 2.9))
+        ks = list(range(1, BUDGET + 1))
+        for m in [m for m in V2_LOOP if (m, group) in d["curves"]]:
+            c = d["curves"][(m, group)]
+            ax.fill_between(ks, [100 * r["wilson_lo"] for r in c], [100 * r["wilson_hi"] for r in c],
+                            color=COLOR[m], alpha=0.10, linewidth=0)
+            both_zero = m in ("baseline_fixed_topology", "random_fixed_topology")   # both 0 %: alternate markers
+            ax.plot(ks, [100 * r["rate"] for r in c], color=COLOR[m], marker=MARKER[m], markersize=3, linewidth=1.4,
+                    linestyle="--" if m == "baseline_fixed_topology" else "-",
+                    markevery=((0 if m == "random_fixed_topology" else 1), 2) if both_zero else None,
+                    zorder=4 if m == "baseline_fixed_topology" else 3, label=f"{SHORT[m]} (n={c[0]['runs']})")
+        if one_shot and group in one_shot:
+            p = one_shot[group]
+            y = 100 * p["rate"]
+            ax.errorbar([2], [y], yerr=[[y - 100 * p["wilson_lo"]], [100 * p["wilson_hi"] - y]],
+                        color=COLOR["one_shot_llm"], marker=MARKER["one_shot_llm"], markersize=5, linewidth=0,
+                        elinewidth=1, capsize=2, label=f"{SHORT['one_shot_llm']}, 1 sim (n={p['runs']})", zorder=5)
+        ax.axvline(2, color="#999999", linewidth=0.7, linestyle=":")
+        ax.set_xlim(0.6, BUDGET + 0.4)
+        ax.set_ylim(-2, 100)
+        ax.set_xticks(ks)
+        ax.set_xlabel("simulations used (k)")
+        ax.set_ylabel("runs solved by k (%)")
+        ax.grid(color="#e5e5e2", linewidth=0.5)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, handlelength=1.6,
+                  columnspacing=1.0, borderaxespad=0)
+        fig.tight_layout(pad=0.3)
+        fig.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.02)
+        plt.close(fig)
+
+
+def summary_v2(d: dict, fp: list[dict], one_shot: dict) -> str:
+    L = ["# Success vs simulation budget, benchmark v2", "",
+         "Generated by `python -m scripts.final_budget_curves --set v2` from existing runs (no LLM calls). Solved by "
+         "k = stopped all_pass with sims_used <= k. Intervals: 95 % Wilson over pooled runs. k = 1 is the start "
+         "(od_ts808 at defaults; oracle: the hidden solution chain at defaults), not chosen by the method; k = 2 is "
+         "the first proposal. One-shot LLM: one proposal, one simulation, no start step (shown in the k = 2 column).",
+         "", "| Method | Group | Runs (targets) | Solved by k = 1 | by k = 2 (first proposal) | by k = 12 | "
+         "Target-weighted k = 2 / k = 12 |", "|---|---|---|---|---|---|---|"]
+    for r in fp:
+        if r["method"] == "one_shot_llm":
+            p = one_shot[r["group"]]
+            L.append(f"| {SHORT['one_shot_llm']} | {r['group']} | {p['runs']} ({p['targets']}) | – | {pct(p)} | – | – |")
+            continue
+        c = d["curves"][(r["method"], r["group"])]
+        L.append(f"| {SHORT[r['method']]} | {r['group']} | {r['runs']} ({r['targets']}) | {pct(c[0])} | "
+                 f"{pct(c[1])} | {pct(c[-1])} | {100 * r['target_weighted_k2']:.0f} % / "
+                 f"{100 * r['target_weighted_k12']:.0f} % |")
+    L += ["", "![v2](curves_v2.png)", "", "Paper figure (single column): ![v2 paper](paper_v2.png)", ""]
+    return "\n".join(L)
+
+
+def main_v2(out: Path, plots: bool = True) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    groups = v2_groups()
+    data = collect(view_list=[v2_view()], groups=groups)
+    d = data["v2"]
+    one_shot = one_shot_points(groups=groups)
+    with (out / "curves.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["view", "method", "group", "k", "runs", "targets", "solved", "rate", "wilson_lo", "wilson_hi",
+                    "target_weighted_rate"])
+        for (m, g), c in d["curves"].items():
+            for r in c:
+                w.writerow(["v2", m, g, r["k"], r["runs"], r["targets"], r["solved"], f"{r['rate']:.6g}",
+                            f"{r['wilson_lo']:.6g}", f"{r['wilson_hi']:.6g}", f"{r['target_weighted_rate']:.6g}"])
+    fp = first_proposal_rows(data)
+    for g, p in one_shot.items():
+        fp.append({"view": "v2", "method": "one_shot_llm", "group": g, "runs": p["runs"], "targets": p["targets"],
+                   "solved_k1": "", "solved_k2": p["solved"], "solved_k12": "", "rate_k2": p["rate"],
+                   "wilson_lo_k2": p["wilson_lo"], "wilson_hi_k2": p["wilson_hi"], "rate_k12": "", "wilson_lo_k12": "",
+                   "wilson_hi_k12": "", "target_weighted_k2": "", "target_weighted_k12": ""})
+    with (out / "first_proposal.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(fp[0]))
+        w.writeheader()
+        w.writerows(fp)
+    if plots:
+        plot(out / "curves_v2.png", d)
+        plot_paper(out / "paper_v2.png", d, one_shot)
+    md = summary_v2(d, fp, one_shot)
+    (out / "summary.md").write_text(md, encoding="utf-8")
+    print(md)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "final" / "budget_curves")
+    ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--no-plots", action="store_true")
+    ap.add_argument("--set", choices=("v1", "v2"), default="v1")
     args = ap.parse_args(argv)
+    if args.set == "v2":
+        return main_v2(args.out or V2_OUT, not args.no_plots)
+    args.out = args.out or REPO_ROOT / "results" / "final" / "budget_curves"
     args.out.mkdir(parents=True, exist_ok=True)
     data = collect()
     with (args.out / "curves.csv").open("w", newline="", encoding="utf-8") as f:

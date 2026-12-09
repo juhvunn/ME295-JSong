@@ -130,3 +130,27 @@ Random baselines, full knob range [0, 1]:
 - **k = 2 is a proxy** for the single-LLM baseline (see above).
 - **Batch S tests parameter search, not topology**: with the checked labels, 10 of 12 subset targets are A.
   The targeted set and benchmark v2 (F7) address topology-requiring targets.
+
+## Benchmark v2: all six methods (added 2026-12-06, overnight T2)
+
+From `python -m scripts.final_budget_curves --set v2` (no LLM calls; existing runs in `runs/bench/v2`; the v1
+output above is unchanged, checked by `tests/test_final_budget_curves_v2.py`). Files:
+[curves_v2.csv](final_budget_curves/curves_v2.csv), [first_proposal_v2.csv](final_budget_curves/first_proposal_v2.csv),
+[tables_v2.md](final_budget_curves/tables_v2.md) (All, B, C), [curves_v2.png](final_budget_curves/curves_v2.png), and the
+paper figure [paper_v2.png](final_budget_curves/paper_v2.png) (single column: 3.5 in wide at 300 dpi, text 6.5-7.5 pt).
+
+Every v2 method uses the full knob range [0, 1]. k = 1 is od_ts808 at defaults for agent, fixed-topology agent and
+both random methods, and the hidden solution chain at defaults for the oracle. The one-shot LLM has one
+simulation (its only proposal, no start step); it is shown at k = 2, the first proposal of the other methods, which
+unlike it had seen the start result.
+
+| Method | Runs (targets) | k = 1 | k = 2 (first proposal) | k = 12 |
+|---|---|---|---|---|
+| agent | 75 (15) | 0/75 | 1/75 = 1 % [0–7] | 62/75 = 83 % [73–90] |
+| agent fixed-topo | 45 (15) | 0/45 | 0/45 = 0 % [0–8] | 0/45 = 0 % [0–8] |
+| random catalog | 300 (15) | 0/300 | 3/300 = 1 % [0–3] | 43/300 = 14 % [11–19] |
+| random fixed-topo | 300 (15) | 0/300 | 0/300 = 0 % [0–1] | 0/300 = 0 % [0–1] |
+| oracle | 300 (15) | 0/300 | 9/300 = 3 % [2–6] | 119/300 = 40 % [34–45] |
+| one-shot LLM | 75 (15) | – | 1/75 = 1 % [0–7] (its one simulation) | – |
+
+![v2 paper figure](final_budget_curves/paper_v2.png)
