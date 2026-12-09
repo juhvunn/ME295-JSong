@@ -265,3 +265,29 @@ def test_review2_reason_and_stop_without_accepting(monkeypatch, tmp_path):
     next(b for b in at.button if b.label == "Stop without accepting").click().run()
     assert calls[-1] == ("stop_review", (run.run_id,), {"store": calls[-1][2]["store"],
                                                         "reason": "too thin on the low strings"})
+
+
+def test_render_finishing_mid_page_does_not_freeze_on_rendering(monkeypatch, tmp_path):
+    """T6: the lock is held when the page starts drawing and released before it ends (the worker finished
+    meanwhile). The page must re-run once more and leave the "Rendering…" view, not stay on it."""
+    import time
+    at, store, run, calls = live_app(monkeypatch, tmp_path, status="awaiting_feedback")
+    looks = iter([{"run_id": run.run_id, "pid": 1, "task": "audio"}])      # 1st reading: held; later: free
+    monkeypatch.setattr(actions, "active", lambda s: next(looks, None))
+    slept, real_sleep = [], time.sleep
+    monkeypatch.setattr(time, "sleep", lambda s: slept.append(s) if s == 2 else real_sleep(s))   # only the page refresh
+    at.run()
+    assert not at.exception, at.exception
+    assert slept == [2]                                                    # one refresh after "Rendering…"
+    assert not any("Rendering the demo sound" in i.value for i in at.info)
+
+
+def test_no_refresh_loop_when_nothing_is_working(monkeypatch, tmp_path):
+    import time
+    at, store, run, calls = live_app(monkeypatch, tmp_path, status="awaiting_feedback")
+    monkeypatch.setattr(actions, "active", lambda s: None)
+    slept, real_sleep = [], time.sleep
+    monkeypatch.setattr(time, "sleep", lambda s: slept.append(s) if s == 2 else real_sleep(s))   # only the page refresh
+    at.run()
+    assert not at.exception, at.exception
+    assert slept == []

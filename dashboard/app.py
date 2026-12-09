@@ -158,9 +158,11 @@ def do(action, *args, **kw) -> bool:
 
 
 def refresh_while_working(run) -> None:
-    """Re-run the page every REFRESH_S while this run's worker holds the lock."""
-    a = actions.active(STORE)
-    if a and a.get("run_id") == run.run_id:
+    """Re-run the page every REFRESH_S while this page run shows `run` as working. Uses the same lock reading the
+    page drew from (BUSY, read once at the top): reading the lock again here could find it just released after
+    "Rendering…"/"Agent working…" was drawn, and the page would then stay on that message until a widget is
+    touched (docs/t6_preview_stuck_diagnosis.md). The extra re-run finds the lock free and shows the result."""
+    if BUSY and BUSY.get("run_id") == run.run_id:
         time.sleep(REFRESH_S)
         st.rerun()
 
